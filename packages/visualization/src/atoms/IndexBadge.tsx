@@ -1,7 +1,5 @@
 import React from 'react';
 import { vvar } from '../tokens/contract';
-import { pickOnInk, surfacesFor } from '../tokens/onInk';
-import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
 
 export type IndexBadgeVariant = 'circle' | 'square' | 'pill';
 
@@ -20,10 +18,9 @@ export interface IndexBadgeProps {
 export const IndexBadge = React.forwardRef<SVGGElement, IndexBadgeProps>(
   ({ cx, cy, index, radius = 14, variant = 'circle', fill, textFill }, ref) => {
     const bgFill = fill ?? vvar('shape', 'stroke');
-    // 기본 배지(도형 선색) 위 번호는 그 면으로 글자색을 고른다(KAN-075). 배지 색을 넘기면 textFill 도 함께 넘긴다.
-    const foundation = useVizFoundation();
-    const numFill =
-      textFill ?? (fill === undefined ? pickOnInk(foundation, surfacesFor(foundation, foundation.shape.stroke)) : vvar('canvas', 'bg'));
+    // 기본 배지(도형 선색) 위 번호는 진한 면 글자색(--bbangto-viz-on-shape-stroke)이다 — 가이드가 on.shape.stroke 에 적으면
+    // 그 색, 아니면 그 면과 4.5:1 로 계산한 색(KAN-075 · KAN-084). 배지 색을 넘기면 textFill 도 함께 넘긴다.
+    const numFill = textFill ?? (fill === undefined ? vvar('on', 'shape', 'stroke') : vvar('canvas', 'bg'));
     const label = String(index).padStart(2, '0');
 
     return (
