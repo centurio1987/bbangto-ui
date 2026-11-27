@@ -239,6 +239,7 @@
         "packages/visualization/src/atoms/MilestoneMarker.tsx",
         "packages/visualization/src/atoms/VsDivider.tsx",
         "packages/visualization/src/atoms/onShapeStrokeInk.test.tsx",
+        "apps/storybook/src/stories/visualization/Atoms.stories.tsx",
         ".changeset/kan-084-*.md"
       ]
     },
@@ -1942,6 +1943,7 @@
     "KAN-077-0YAFWG",
     "KAN-078-0TF6NT",
     "KAN-080-RN47PY",
+    "KAN-084-QGNC19",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2024,8 +2026,7 @@
     "KAN-082.3-TJ665Y",
     "KAN-082.4-FSH2T1",
     "KAN-082.5-WPS4DX",
-    "KAN-082-MD50S0",
-    "KAN-084-QGNC19"
+    "KAN-082-MD50S0"
   ],
   "recent": [
     {

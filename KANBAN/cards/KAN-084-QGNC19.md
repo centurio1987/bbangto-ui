@@ -2,7 +2,7 @@
 card: KAN-084-QGNC19
 title: 가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다
 created: 2026-11-27
-scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/src/atoms/MilestoneMarker.tsx, packages/visualization/src/atoms/VsDivider.tsx, packages/visualization/src/atoms/onShapeStrokeInk.test.tsx, .changeset/kan-084-*.md
+scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/src/atoms/MilestoneMarker.tsx, packages/visualization/src/atoms/VsDivider.tsx, packages/visualization/src/atoms/onShapeStrokeInk.test.tsx, apps/storybook/src/stories/visualization/Atoms.stories.tsx, .changeset/kan-084-*.md
 ---
 
 # KAN-084-QGNC19 — 가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다

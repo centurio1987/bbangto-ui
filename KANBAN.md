@@ -56,6 +56,7 @@
   - 목표: 가이드가 적은 진한 면 글자색이 모든 부품에 같게 나온다
   - 메모: KAN-083 이 main 에 들어간 뒤 시작한다. 고칠 곳 packages/visualization/src/atoms/ 는 KAN-082 범위와 겹치므로 계획 때 순서를 정한다
   - 실행 문서: KANBAN/cards/KAN-084-QGNC19.md (3/3 · 최근 11-27)
+  - 검토 문서: KANBAN/reviews/KAN-084-QGNC19.review.md (승인 0/1 · 검토 대기)
   - 원문:
     ```text
     KAN-083-JSQKF4 검토 3번 「세 부품을 어떻게 할까요?」 — 고름: 별도 카드로 할 일에 올린다 (2026-11-24, 검토 화면)
