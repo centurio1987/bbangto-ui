@@ -1,6 +1,6 @@
 {
   "next_id": 85,
-  "next_seq": 348,
+  "next_seq": 349,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -216,12 +216,12 @@
       "parent": "KAN-082-MD50S0"
     },
     "KAN-084-QGNC19": {
-      "col": "todo",
+      "col": "doing",
       "title": "가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다",
       "verbatim": "KAN-083-JSQKF4 검토 3번 「세 부품을 어떻게 할까요?」 — 고름: 별도 카드로 할 일에 올린다 (2026-11-24, 검토 화면)",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-11-24",
+      "갱신": "2026-11-27",
       "title_hash": "281c592a3931546af418c70f08dd3a127d1056e4",
       "verbatim_hash": "2dcbc8397b342c39a4ee83b0d9ffcd1efecc5bde",
       "short": "세 부품 진한 면 글자색",
@@ -233,7 +233,14 @@
       "goal": "가이드가 적은 진한 면 글자색이 모든 부품에 같게 나온다",
       "goal_hash": "3d2233e8ef055aca1e21b5071bf731d9432bce71",
       "memo": "KAN-083 이 main 에 들어간 뒤 시작한다. 고칠 곳 packages/visualization/src/atoms/ 는 KAN-082 범위와 겹치므로 계획 때 순서를 정한다",
-      "memo_hash": "7ec982032db54aae1444a13e8a44ac3d10dd2472"
+      "memo_hash": "7ec982032db54aae1444a13e8a44ac3d10dd2472",
+      "scope": [
+        "packages/visualization/src/atoms/IndexBadge.tsx",
+        "packages/visualization/src/atoms/MilestoneMarker.tsx",
+        "packages/visualization/src/atoms/VsDivider.tsx",
+        "packages/visualization/src/atoms/onShapeStrokeInk.test.tsx",
+        ".changeset/kan-084-*.md"
+      ]
     },
     "KAN-020": {
       "col": "done",
@@ -1935,7 +1942,6 @@
     "KAN-077-0YAFWG",
     "KAN-078-0TF6NT",
     "KAN-080-RN47PY",
-    "KAN-084-QGNC19",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2018,9 +2024,20 @@
     "KAN-082.3-TJ665Y",
     "KAN-082.4-FSH2T1",
     "KAN-082.5-WPS4DX",
-    "KAN-082-MD50S0"
+    "KAN-082-MD50S0",
+    "KAN-084-QGNC19"
   ],
   "recent": [
+    {
+      "seq": 348,
+      "t": "2026-11-27T22:32",
+      "a": "ai",
+      "id": "KAN-084-QGNC19",
+      "op": "move",
+      "w": "QRC462",
+      "from": "todo",
+      "to": "doing"
+    },
     {
       "seq": 347,
       "t": "2026-11-27T13:35",
@@ -2613,16 +2630,6 @@
       "w": "451TXT",
       "from": "review",
       "to": "done"
-    },
-    {
-      "seq": 301,
-      "t": "2026-10-12T16:09",
-      "a": "ai",
-      "id": "KAN-079-CFS73T",
-      "op": "move",
-      "w": "451TXT",
-      "from": "doing",
-      "to": "review"
     }
   ],
   "waivers": [
