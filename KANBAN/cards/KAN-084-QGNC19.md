@@ -17,7 +17,7 @@ scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/s
 ## 실행 계획
 - [x] `S1` 시험을 먼저 쓴다 — 세 부품을 그려 기본(색을 안 넘김) 글자색이 `var(--bbangto-viz-on-shape-stroke)` 인지, 색을 넘기면 지금처럼 캔버스 바탕색 · `textFill` 인지 본다(vitest). Storybook 에 가이드가 `on.shape.stroke` 를 적은 예시를 더해 실제 브라우저에서 세 부품 글자색이 그 색인지 잰다. 완료 기준: 고치기 전에 빨갛다
 - [x] `S2` 세 부품의 글자색을 `vvar('on', 'shape', 'stroke')` 로 바꾼다(IndexBadge.tsx · MilestoneMarker.tsx · VsDivider.tsx). 완료 기준: S1 시험이 초록이고 기존 viz 시험 · 스토리가 그대로 초록
-- [ ] `S3` 변경셋(visualization patch)과 품질 게이트 다섯, KAN-084 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
+- [x] `S3` 변경셋(visualization patch)과 품질 게이트 다섯, KAN-084 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
 
 ## 검증
 - 세 부품의 기본 글자색이 `var(--bbangto-viz-on-shape-stroke)` 다(vitest `atoms/onShapeStrokeInk.test.tsx`).
@@ -34,3 +34,5 @@ scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/s
 - 2026-11-27T22:34 · s:272f0026 · S1 done — 시험 먼저 — atoms/onShapeStrokeInk.test.tsx(기본 글자색 3건 빨강, 색을 넘긴 경우 1건 초록) · Atoms 스토리 StrongFaceInkFollowsGuide(가이드 #FFEE00 인데 배지 글자 rgb(249,248,246) 로 빨강)
 - 2026-11-27T22:34 · s:272f0026 · S2 doing — 시작
 - 2026-11-27T22:34 · s:272f0026 · S2 done — 세 부품 글자색을 vvar('on', 'shape', 'stroke') 로 — pickOnInk · surfacesFor · useVizFoundation 가져오기도 지움. viz 단위 시험 492 초록(새 4 포함)
+- 2026-11-27T22:34 · s:272f0026 · S3 doing — 시작
+- 2026-11-27T22:39 · s:272f0026 · S3 done — 변경셋 kan-084-strong-face-ink-parts(visualization patch). 게이트 다섯 초록(test 1332 · viz 492, LANG=en_US). Storybook 미리 묶은 캐시(node_modules/.cache/storybook)가 S1 때 옛 dist 를 잡고 있어 첫 test 에서 새 스토리가 빨갛게 남았다 — 지우고 다시 돌려 초록
