@@ -1,6 +1,6 @@
 {
   "next_id": 85,
-  "next_seq": 349,
+  "next_seq": 350,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -216,7 +216,7 @@
       "parent": "KAN-082-MD50S0"
     },
     "KAN-084-QGNC19": {
-      "col": "doing",
+      "col": "review",
       "title": "가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다",
       "verbatim": "KAN-083-JSQKF4 검토 3번 「세 부품을 어떻게 할까요?」 — 고름: 별도 카드로 할 일에 올린다 (2026-11-24, 검토 화면)",
       "생성": "ai",
@@ -1943,7 +1943,6 @@
     "KAN-077-0YAFWG",
     "KAN-078-0TF6NT",
     "KAN-080-RN47PY",
-    "KAN-084-QGNC19",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2026,9 +2025,20 @@
     "KAN-082.3-TJ665Y",
     "KAN-082.4-FSH2T1",
     "KAN-082.5-WPS4DX",
-    "KAN-082-MD50S0"
+    "KAN-082-MD50S0",
+    "KAN-084-QGNC19"
   ],
   "recent": [
+    {
+      "seq": 349,
+      "t": "2026-11-27T22:40",
+      "a": "ai",
+      "id": "KAN-084-QGNC19",
+      "op": "move",
+      "w": "QRC462",
+      "from": "doing",
+      "to": "review"
+    },
     {
       "seq": 348,
       "t": "2026-11-27T22:32",
@@ -2621,16 +2631,6 @@
       "reason": "2.0.0에도 템플릿 64/65가 자기 Canvas를 소유하고 wrapper resolver를 거치는 템플릿이 0개이며 estimateWidth가 글자 수×0.55em이라, 소비자(~/resume 도식 45개 중 44개)가 템플릿을 버리고 atom 위에 중간층을 직접 짓고 있다. KAN-042·043은 1차(P1~P4·I1~I7)만 처리했다",
       "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 합성하고 Edge로 이을 수 있으며, 가이드의 wrapper 등록과 선언 필드가 템플릿에서도 렌더되고, 한글 라벨 폭이 과소평가되지 않는다. 내용 기반 크기 노드가 생긴다",
       "memo": "보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다"
-    },
-    {
-      "seq": 302,
-      "t": "2026-10-12T16:27",
-      "a": "ai",
-      "id": "KAN-079-CFS73T",
-      "op": "move",
-      "w": "451TXT",
-      "from": "review",
-      "to": "done"
     }
   ],
   "waivers": [
