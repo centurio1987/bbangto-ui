@@ -10,7 +10,11 @@ import {
   Tag,
   EdgeLabel,
   contentBox,
+  IndexBadge,
+  MilestoneMarker,
+  VsDivider,
   type NodeShape,
+  type VisualizationStyleGuide,
 } from '@centurio1987/bbangto-ui-visualization';
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect, within } from 'storybook/test';
@@ -767,3 +771,61 @@ export const LargeCanvas: Story = {
     await expect(edges.length).toBe(LARGE_EDGE_COUNT);
   },
 };
+
+// ──────────────────────────────────────────────
+// 진한 면 위 글자색 — 가이드가 on.shape.stroke 에 적은 색을 세 부품이 따른다(KAN-084)
+//   번호 배지 · 이정표 표시 · VS 구분선은 도형 선 색(shape.stroke)으로 칠한 면 위에 글자를 쓴다. 그 글자색은
+//   `--bbangto-viz-on-shape-stroke` 이고, 가이드가 `on.shape.stroke` 에 적으면 그 색이다(KAN-083 · KAN-084).
+// ──────────────────────────────────────────────
+const STRONG_INK = '#FFEE00';
+const strongInkGuide: VisualizationStyleGuide = {
+  ...blueprintTechnical01VizStyleGuide,
+  name: 'strong-face-ink-probe',
+  foundationPresets: undefined,
+  defaultFoundationKey: undefined,
+  foundations: {
+    ...blueprintTechnical01VizStyleGuide.foundations,
+    on: { ...blueprintTechnical01VizStyleGuide.foundations.on, shape: { stroke: STRONG_INK } },
+  },
+};
+
+function StrongFaceParts() {
+  return (
+    <Canvas viewBox="0 0 360 120" width={360} height={120} title="진한 면 위 글자 — 번호 배지 · 이정표 · VS">
+      <IndexBadge cx={30} cy={60} index={3} />
+      <MilestoneMarker x={130} y={70} period="2026 Q1" />
+      <VsDivider x={280} y1={10} y2={110} />
+    </Canvas>
+  );
+}
+
+export const StrongFaceInkFollowsGuide: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <div data-probe="guide-ink">
+        <VisualizationStyleGuideProvider styleGuide={strongInkGuide}>
+          <StrongFaceParts />
+        </VisualizationStyleGuideProvider>
+      </div>
+      <div data-probe="derived-ink">
+        <StrongFaceParts />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const textsIn = (probe: string) => Array.from(canvasElement.querySelectorAll(`[data-probe="${probe}"] text`)) as SVGTextElement[];
+    // 가이드가 적은 진한 면 글자색을 세 부품 모두 쓴다
+    const guided = textsIn('guide-ink');
+    await expect(guided).toHaveLength(3);
+    for (const t of guided) await expect({ text: t.textContent, fill: getComputedStyle(t).fill }).toEqual({ text: t.textContent, fill: 'rgb(255, 238, 0)' });
+    // 가이드가 적지 않으면 계산한 변수 값 그대로다(세 부품이 같은 색)
+    const derived = textsIn('derived-ink');
+    await expect(derived).toHaveLength(3);
+    const host = canvasElement.querySelector('[data-probe="derived-ink"] [data-bbangto-viz-canvas]')!;
+    const want = getComputedStyle(host).getPropertyValue('--bbangto-viz-on-shape-stroke').trim();
+    await expect(want).not.toBe('');
+    const fills = new Set(derived.map((t) => getComputedStyle(t).fill));
+    await expect(fills.size).toBe(1);
+  },
+};
+

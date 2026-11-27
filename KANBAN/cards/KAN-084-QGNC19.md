@@ -15,7 +15,7 @@ scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/s
 - 버린 대안: `pickOnInk` 에 `on.shape.stroke` 후보를 더한다 — 같은 규칙이 두 곳(deriveOnInk · 부품)에 생겨 언젠가 갈라진다.
 
 ## 실행 계획
-- [ ] `S1` 시험을 먼저 쓴다 — 세 부품을 그려 기본(색을 안 넘김) 글자색이 `var(--bbangto-viz-on-shape-stroke)` 인지, 색을 넘기면 지금처럼 캔버스 바탕색 · `textFill` 인지 본다(vitest). Storybook 에 가이드가 `on.shape.stroke` 를 적은 예시를 더해 실제 브라우저에서 세 부품 글자색이 그 색인지 잰다. 완료 기준: 고치기 전에 빨갛다
+- [x] `S1` 시험을 먼저 쓴다 — 세 부품을 그려 기본(색을 안 넘김) 글자색이 `var(--bbangto-viz-on-shape-stroke)` 인지, 색을 넘기면 지금처럼 캔버스 바탕색 · `textFill` 인지 본다(vitest). Storybook 에 가이드가 `on.shape.stroke` 를 적은 예시를 더해 실제 브라우저에서 세 부품 글자색이 그 색인지 잰다. 완료 기준: 고치기 전에 빨갛다
 - [ ] `S2` 세 부품의 글자색을 `vvar('on', 'shape', 'stroke')` 로 바꾼다(IndexBadge.tsx · MilestoneMarker.tsx · VsDivider.tsx). 완료 기준: S1 시험이 초록이고 기존 viz 시험 · 스토리가 그대로 초록
 - [ ] `S3` 변경셋(visualization patch)과 품질 게이트 다섯, KAN-084 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
 
@@ -30,3 +30,5 @@ scope: packages/visualization/src/atoms/IndexBadge.tsx, packages/visualization/s
 - 2026-11-27T22:32 · s:272f0026 — 「전략」 고침
 - 2026-11-27T22:32 · s:272f0026 — 「실행 계획」 고침
 - 2026-11-27T22:32 · s:272f0026 — 「검증」 고침
+- 2026-11-27T22:32 · s:272f0026 · S1 doing — 시작
+- 2026-11-27T22:34 · s:272f0026 · S1 done — 시험 먼저 — atoms/onShapeStrokeInk.test.tsx(기본 글자색 3건 빨강, 색을 넘긴 경우 1건 초록) · Atoms 스토리 StrongFaceInkFollowsGuide(가이드 #FFEE00 인데 배지 글자 rgb(249,248,246) 로 빨강)
