@@ -1,6 +1,7 @@
 import React from 'react';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
+import { labelTextWidth } from './EdgeLabel';
 
 export interface MilestoneMarkerProps {
   /** 축 위의 지점. */
@@ -21,7 +22,8 @@ export const MilestoneMarker = React.forwardRef<SVGGElement, MilestoneMarkerProp
     // 기본 알약(도형 선색) 위 글자는 진한 면 글자색(--bbangto-viz-on-shape-stroke)이다(KAN-075 · KAN-084). 색을 넘기면
     // 계산할 수 없어 캔버스 바탕색이다.
     const periodFill = fill === undefined ? vvar('on', 'shape', 'stroke') : vvar('canvas', 'bg');
-    const badgeW = Math.max(44, period.length * 9 + 16);
+    // 굵은 글자(700)는 보통 굵기보다 조금 넓어 라벨 폭 어림에 1.1 을 곱한다. 좌우 여백은 8씩이다.
+    const badgeW = Math.max(44, labelTextWidth(period, 11) * 1.1 + 16);
     const dir = side === 'above' ? -1 : 1;
     const badgeCenterY = y + dir * (radius + 19);
 

@@ -23,7 +23,7 @@ const MARKER_ROOM = 8;
 const SWATCH = 36;
 const GAP = 8;
 
-const textWidth = labelTextWidth;
+const legendTextWidth = labelTextWidth;
 
 /** 범례 상자 크기 — 템플릿이 범례를 놓고 viewBox 를 넓힐 때 같은 값을 쓴다. */
 export function legendBlockSize({
@@ -34,9 +34,9 @@ export function legendBlockSize({
 }: Pick<LegendBlockProps, 'kinds' | 'names' | 'title' | 'fontSize'>): { width: number; height: number } {
   const rowH = fontSize + 8;
   const labels = kinds.map((k) => names?.[k] ?? RELATION_KIND_NAMES[k]);
-  const body = MARKER_ROOM + SWATCH + GAP + Math.max(0, ...labels.map((l) => textWidth(l, fontSize)));
+  const body = MARKER_ROOM + SWATCH + GAP + Math.max(0, ...labels.map((l) => legendTextWidth(l, fontSize)));
   return {
-    width: Math.ceil(PAD * 2 + Math.max(textWidth(title, fontSize), body)),
+    width: Math.ceil(PAD * 2 + Math.max(legendTextWidth(title, fontSize), body)),
     height: PAD * 2 + rowH * (kinds.length + 1),
   };
 }

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
 import { vvar } from '../tokens/contract';
+import { labelTextWidth } from '../atoms/EdgeLabel';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
 
@@ -90,10 +91,10 @@ function renderGeo(data: { regions: GeoRegion[]; pins?: GeoPin[] }): ReactNode {
   );
 }
 
-/** 핀 이름 칩 너비 — 글자 수 × 11px × 0.6 + 좌우 여백(EdgeLabel 과 같은 어림). */
+/** 핀 이름 칩 너비 — 라벨 폭 어림(EdgeLabel 과 같은 어림, 한글 · 한자 · 가나 1em) + 좌우 여백. */
 function pinLabelWidth(p: GeoPin): number {
   const text = p.value != null ? `${p.label} (${p.value})` : p.label;
-  return text.length * 11 * 0.6 + 8;
+  return labelTextWidth(text, 11) + 8;
 }
 
 function GeoRegionLabel({ region, index }: { region: GeoRegion; index: number }): ReactNode {

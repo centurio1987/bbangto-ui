@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { estimateWidth, textWidth, truncateText, wrapText } from './text';
 import { edgeLabelBox, labelTextWidth } from '../atoms/EdgeLabel';
-import { hasNonAsciiScript } from '../tokens/labelFont';
 
 /**
  * 글자 폭 어림 — 상류 이슈 P10(KAN-080 S1).
@@ -85,18 +86,48 @@ describe('truncateText — 한글 폭으로 자른다', () => {
 });
 
 describe('폭 계산은 한 곳에서 — 연결선 라벨도 같은 함수를 쓴다', () => {
-  // 연결선 라벨은 라틴만 있으면 고정폭 서체, 한글 · 한자 · 가나가 있으면 제목 서체로 그린다(tokens/labelFont.ts).
+  // 연결선 라벨 바탕은 라틴을 0.6em(고정폭 비율)으로 넉넉히 잡는다 — 섞인 라벨의 대문자가 0.55em 을 넘어도 선이 비치지 않게.
+  // KAN-082 가 `templates/edgeLabels.test.tsx` 에서 고정한 값이다.
   const samples = ['createOrder()', '주문 생성', 'HTTP 요청', '注文処理', 'PENDING', 'API Gateway 게이트웨이'];
 
   it('labelTextWidth 는 textWidth 와 같은 값을 낸다', () => {
     for (const s of samples) {
-      expect({ s, w: labelTextWidth(s, 11) }).toEqual({ s, w: textWidth(s, 11, !hasNonAsciiScript(s)) });
+      expect({ s, w: labelTextWidth(s, 11) }).toEqual({ s, w: textWidth(s, 11, true) });
     }
   });
 
   it('edgeLabelBox 의 폭은 가장 긴 줄의 textWidth + 안쪽 여백이다', () => {
     const box = edgeLabelBox('주문 생성\nPOST /orders', 11, 3);
-    const widest = Math.max(textWidth('주문 생성', 11, false), textWidth('POST /orders', 11, true));
+    const widest = Math.max(textWidth('주문 생성', 11, true), textWidth('POST /orders', 11, true));
     expect(box.width).toBeCloseTo(widest + 6);
+  });
+});
+
+describe('정적 검사 — text.ts 밖에서 글자 수로 폭을 세지 않는다', () => {
+  const SRC = join(__dirname, '..');
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) return walk(p);
+      return /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name) ? [p] : [];
+    });
+  // 「글자 수 × 수(또는 글자 크기)」와, 글자마다 문자 번호를 보는 폭 계산. 줄 수 × 줄 높이 같은 것은 걸리지 않는다.
+  const PATTERNS: { name: string; re: RegExp }[] = [
+    { name: '글자 수 × 상수', re: /\.length\s*\*\s*(?:\d|fontSize\b|fs\b|[A-Z_]*FS\b)/ },
+    { name: '글자마다 문자 번호로 폭 세기', re: /codePointAt/ },
+  ];
+
+  it('걸리는 곳이 없다', () => {
+    const hits: string[] = [];
+    for (const file of walk(SRC)) {
+      const rel = relative(SRC, file);
+      if (rel === join('geometry', 'text.ts')) continue;
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          for (const { name, re } of PATTERNS) if (re.test(line)) hits.push(`${rel}:${i + 1} ${name} — ${line.trim()}`);
+        });
+    }
+    expect(hits).toEqual([]);
   });
 });

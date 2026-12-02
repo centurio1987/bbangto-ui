@@ -1,6 +1,7 @@
 import React from 'react';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
+import { textWidth } from '../geometry/text';
 
 export interface EdgeLabelProps {
   x: number;
@@ -14,13 +15,12 @@ export interface EdgeLabelProps {
 }
 
 /**
- * 라벨 글자 폭 어림 — 한글 · 한자 · 가나(U+1100 이상)는 1em, 그 밖은 0.6em. 모두 0.6em 으로 어림하면 한글 라벨의
- * 바탕이 글자보다 좁아 그 밑 선이 글자 양 끝에 비친다(KAN-082 에서 확인).
+ * 라벨 글자 폭 어림 — `geometry/text.ts` 의 `textWidth` 를 고정폭 비율로 부른다(KAN-080). 한글 · 한자 · 가나는 1em,
+ * 그 밖은 0.6em 이다. 섞인 라벨은 제목 서체로 그려 라틴이 0.55em 보다 넓을 수 있어(대문자 등) 0.6em 으로 넉넉히 잡는다 —
+ * 바탕이 글자보다 좁으면 그 밑 선이 글자 양 끝에 비친다(KAN-082 에서 확인).
  */
 export function labelTextWidth(label: string, fontSize: number): number {
-  let w = 0;
-  for (const ch of label) w += (ch.codePointAt(0) ?? 0) >= 0x1100 ? fontSize : fontSize * 0.6;
-  return w;
+  return textWidth(label, fontSize, true);
 }
 
 /**

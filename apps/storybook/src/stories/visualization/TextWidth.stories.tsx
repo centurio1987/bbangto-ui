@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Canvas, EdgeLabel, estimateWidth, vvar } from '@centurio1987/bbangto-ui-visualization';
+import { Canvas, EdgeLabel, MilestoneMarker, estimateWidth, vvar } from '@centurio1987/bbangto-ui-visualization';
 import { expect } from 'storybook/test';
 
 /**
@@ -34,6 +34,9 @@ const SAMPLES: Sample[] = [
 /** 연결선 라벨 — 바탕 상자가 글자를 덮어야 그 밑 선이 글자 양 끝에 비치지 않는다. */
 const EDGE_LABELS = ['주문 생성', 'HTTP 요청', 'createOrder()', '注文処理', 'API 게이트웨이'];
 
+/** 타임라인 기간 배지 — 굵은 글자(700)라 보통 굵기보다 넓다. 배지가 글자를 덮어야 한다. */
+const PERIODS = ['2026 Q1', 'FY2026', '1분기', '상반기 출시', '2026년 3월'];
+
 const meta = {
   title: 'VISUALIZATION/TextWidth',
   component: Canvas,
@@ -45,7 +48,7 @@ type Story = StoryObj<typeof meta>;
 
 export const EstimateCoversRenderedWidth: Story = {
   render: () => (
-    <Canvas viewBox="0 0 640 520" width={640} height={520} title="Text width estimate">
+    <Canvas viewBox="0 0 640 620" width={640} height={620} title="Text width estimate">
       {SAMPLES.map((s, i) => (
         <text
           key={s.id}
@@ -61,6 +64,11 @@ export const EstimateCoversRenderedWidth: Story = {
       {EDGE_LABELS.map((label, i) => (
         <g key={label} data-edge-case={label}>
           <EdgeLabel x={480} y={40 + i * 40} label={label} />
+        </g>
+      ))}
+      {PERIODS.map((period, i) => (
+        <g key={period} data-period-case={period}>
+          <MilestoneMarker x={70 + i * 120} y={590} period={period} />
         </g>
       ))}
     </Canvas>
@@ -92,5 +100,15 @@ export const EstimateCoversRenderedWidth: Story = {
       if (bg + 1 < actual) uncovered.push(`「${label}」 바탕 ${bg.toFixed(1)} < 글자 ${actual.toFixed(1)}`);
     }
     await expect(uncovered).toEqual([]);
+
+    // 3. 기간 배지가 굵은 글자를 덮는다.
+    const tight: string[] = [];
+    for (const period of PERIODS) {
+      const g = canvasElement.querySelector(`[data-period-case="${period}"]`)!;
+      const badge = Number(g.querySelector('rect')!.getAttribute('width'));
+      const actual = (g.querySelector('text') as SVGTextElement).getComputedTextLength();
+      if (badge < actual + 4) tight.push(`「${period}」 배지 ${badge.toFixed(1)} < 글자 ${actual.toFixed(1)} + 4`);
+    }
+    await expect(tight).toEqual([]);
   },
 };
