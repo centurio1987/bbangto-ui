@@ -23,3 +23,6 @@ packages/style-guide-catalog/manifest/
 packages/visualization-style-guide-catalog/manifest/
 packages/foundations/manifest/
 packages/visualization/manifest/
+
+# manage-kanban 로컬 전용(다중 세션 잠금 · 실행 표시)
+.kanban/run.json
