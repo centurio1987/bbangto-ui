@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCanvasContext } from '../context/CanvasContext';
-import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
+import { useTextMeasurer, useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
 import type { Point } from '../geometry/anchors';
 import { nearestAnchors, getAnchor, type AnchorSide } from '../geometry/anchors';
 import { buildPath, pathMidpoint, terminalDirections, endLabelCenter, type EdgeRouting } from '../geometry/routing';
@@ -104,6 +104,7 @@ export const Edge = React.forwardRef<SVGPathElement, EdgeProps>(
   ) => {
     const { registry, uid } = useCanvasContext();
     const foundation = useVizFoundation();
+    const measurer = useTextMeasurer();
     // 앵커/라우팅 기하는 실제 선 두께 값이 필요 — prop 미지정 시 foundation 값 사용.
     const kw = typeof strokeWidth === 'number' ? strokeWidth : foundation.edge.width;
     // 선 끝(앵커)은 노드 테두리에서 이만큼의 절반 바깥이다. 선 굵기만 쓰면 굵기 1.5 선의 끝이 테두리 굵기 2 의
@@ -165,7 +166,8 @@ export const Edge = React.forwardRef<SVGPathElement, EdgeProps>(
     // 끝 라벨은 그린 경로의 양 끝 방향을 읽어 선과 끝 노드를 비킨 자리(`terminalDirections` · `endLabelCenter`).
     const mid = label ? pathMidpoint(fromPt, resolvedTo, routing, waypoints) : null;
     const dirs = fromLabel || toLabel ? terminalDirections(d) : null;
-    const endAt = (pt: Point, dir: Point, text: string) => endLabelCenter(pt, dir, edgeLabelBox(text, labelFontSize), 6);
+    const endAt = (pt: Point, dir: Point, text: string) =>
+      endLabelCenter(pt, dir, edgeLabelBox(text, labelFontSize, undefined, measurer), 6);
     const fromAt = fromLabel && dirs ? endAt(fromPt, dirs.start, fromLabel) : null;
     const toAt = toLabel && dirs ? endAt(resolvedTo, dirs.end, toLabel) : null;
     return (

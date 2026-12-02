@@ -56,6 +56,7 @@ export {
   useVizFoundation,
   useVizDefsPrefix,
   useVizWrapperComponent,
+  useTextMeasurer,
 } from './styleGuide/VisualizationStyleGuideProvider';
 export type { VisualizationStyleGuideProviderProps } from './styleGuide/VisualizationStyleGuideProvider';
 export { CanvasContext, useCanvasContext } from './context/CanvasContext';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { wrapText, truncateText, estimateWidth } from '../geometry/text';
+import { wrapTextBy, truncateTextBy, estimateWidth } from '../geometry/text';
+import { useTextMeasurer } from '../styleGuide/VisualizationStyleGuideProvider';
 import { contentBox, type NodeShape } from '../geometry/shapes';
 import { vvar } from '../tokens/contract';
 
@@ -52,6 +53,10 @@ export const NodeLabel = React.forwardRef<SVGGElement, NodeLabelProps>(
     const effectiveFill = fill ?? vvar('on', 'shape', 'fill');
     const effectiveFont = fontFamily ?? vvar('typography', 'titleFont');
     const lineHeight = fontSize * 1.25;
+    // 줄 폭 — Provider 가 측정기를 주면 그 값(여유분 없이 잰 폭), 아니면 어림(여유분 1em 포함). 제목은 제목 서체다.
+    const measurer = useTextMeasurer();
+    const widthOf = (s: string) =>
+      measurer ? measurer({ text: s, fontSize, mono: false, fontWeight }) : estimateWidth(s, fontSize);
 
     // height를 주면 도형의 콘텐츠 박스가 배치 기준이 된다(y는 노드 세로 중심).
     const box =
@@ -75,20 +80,20 @@ export const NodeLabel = React.forwardRef<SVGGElement, NodeLabelProps>(
 
     let titleLines: string[];
     if (mode === 'wrap') {
-      titleLines = wrapText(title, box.width - 8, fontSize, false, effectiveMaxLines);
+      titleLines = wrapTextBy(title, box.width - 8, widthOf, effectiveMaxLines);
       // 세로 여유 때문에 줄을 줄였고 그 바람에 뒤쪽 낱말이 빠졌으면 말줄임으로 드러낸다.
       // (height를 주지 않은 종전 호출은 이 분기에 들어오지 않는다 — 동작 불변.)
       const dropped =
         height !== undefined && titleLines.join(' ') !== title.trim().replace(/\s+/g, ' ');
       if (dropped) {
         let last = `${titleLines[titleLines.length - 1]}…`;
-        while (last.length > 1 && estimateWidth(last, fontSize) > box.width - 8) {
+        while (last.length > 1 && widthOf(last) > box.width - 8) {
           last = `${last.slice(0, -2)}…`;
         }
         titleLines[titleLines.length - 1] = last;
       }
     } else if (mode === 'truncate') {
-      titleLines = [truncateText(title, box.width - 8, fontSize)];
+      titleLines = [truncateTextBy(title, box.width - 8, widthOf)];
     } else {
       // fit mode: single line with SVG lengthAdjust
       titleLines = [title];
@@ -112,7 +117,7 @@ export const NodeLabel = React.forwardRef<SVGGElement, NodeLabelProps>(
             style={{ fill: effectiveFill }}
             {...(mode === 'fit'
               ? {
-                  textLength: estimateWidth(line, fontSize) > width - 8 ? width - 8 : undefined,
+                  textLength: widthOf(line) > width - 8 ? width - 8 : undefined,
                   lengthAdjust: 'spacingAndGlyphs' as const,
                 }
               : {})}

@@ -47,6 +47,25 @@ export function estimateWidth(text: string, fontSize: number, mono = false): num
   return mono ? w : w + fontSize * SAFE_PADDING;
 }
 
+/** 측정기가 받는 것 — 잴 글, 글자 크기, 고정폭 서체로 그리는가, 굵기. */
+export interface TextMeasureRequest {
+  text: string;
+  fontSize: number;
+  /** 참이면 `monoFont`, 거짓이면 `titleFont` 로 그리는 글이다. */
+  mono: boolean;
+  fontWeight?: number | string;
+}
+
+/**
+ * 글자 폭을 실제로 재는 함수 — 서체를 아는 소비자가 `VisualizationStyleGuideProvider` 의 `measureText` 로 넘긴다
+ * (브라우저의 canvas `measureText`, 서버의 글꼴 표 등). 여유분 없이 그린 폭(user unit)을 돌려준다. 넘기지 않으면
+ * 이 파일의 어림을 쓴다(KAN-080).
+ */
+export type TextMeasurer = (req: TextMeasureRequest) => number;
+
+/** 글 한 줄의 폭을 돌려주는 함수 — 줄바꿈 · 말줄임이 이것으로 잰다. */
+export type WidthOf = (text: string) => number;
+
 /**
  * 공백에서 줄을 나눈다. 한 어절이 폭을 넘고 전각 글자가 있으면(공백 없는 한글 어절) 글자 단위로 나눈다.
  * 라틴 어절은 예전처럼 나누지 않고 한 줄에 둔다. 한 글자는 폭을 넘어도 한 줄에 둔다.
@@ -58,7 +77,12 @@ export function wrapText(
   mono = false,
   maxLines = Infinity,
 ): string[] {
-  const fits = (s: string) => estimateWidth(s, fontSize, mono) <= maxWidth;
+  return wrapTextBy(text, maxWidth, (s) => estimateWidth(s, fontSize, mono), maxLines);
+}
+
+/** `wrapText` 와 같되 폭을 `widthOf` 로 잰다 — 측정기를 받은 부품이 쓴다. */
+export function wrapTextBy(text: string, maxWidth: number, widthOf: WidthOf, maxLines = Infinity): string[] {
+  const fits = (s: string) => widthOf(s) <= maxWidth;
   const words = text.split(/\s+/);
   const lines: string[] = [];
   let current = '';
@@ -104,9 +128,14 @@ export function truncateText(
   mono = false,
   ellipsis = '…',
 ): string {
-  if (estimateWidth(text, fontSize, mono) <= maxWidth) return text;
+  return truncateTextBy(text, maxWidth, (s) => estimateWidth(s, fontSize, mono), ellipsis);
+}
+
+/** `truncateText` 와 같되 폭을 `widthOf` 로 잰다. */
+export function truncateTextBy(text: string, maxWidth: number, widthOf: WidthOf, ellipsis = '…'): string {
+  if (widthOf(text) <= maxWidth) return text;
   const chars = Array.from(text);
-  while (chars.length > 0 && estimateWidth(chars.join('') + ellipsis, fontSize, mono) > maxWidth) {
+  while (chars.length > 0 && widthOf(chars.join('') + ellipsis) > maxWidth) {
     chars.pop();
   }
   return chars.join('') + ellipsis;

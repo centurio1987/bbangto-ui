@@ -1,7 +1,8 @@
 import React from 'react';
 import { vvar } from '../tokens/contract';
-import { resolveLabelFont } from '../tokens/labelFont';
-import { textWidth } from '../geometry/text';
+import { hasNonAsciiScript, resolveLabelFont } from '../tokens/labelFont';
+import { textWidth, type TextMeasurer } from '../geometry/text';
+import { useTextMeasurer } from '../styleGuide/VisualizationStyleGuideProvider';
 
 export interface EdgeLabelProps {
   x: number;
@@ -24,16 +25,24 @@ export function labelTextWidth(label: string, fontSize: number): number {
 }
 
 /**
- * EdgeLabel 이 그리는 바탕 상자의 크기 — 글자 폭 어림(`labelTextWidth`) + 안쪽 여백.
- * 라벨을 선 끝에 놓는 쪽(Edge 의 fromLabel · toLabel)이 상자가 선과 노드를 비키도록 같은 값을 쓴다.
+ * EdgeLabel 이 그리는 바탕 상자의 크기 — 글자 폭 + 안쪽 여백. 글자 폭은 측정기(`measure`, Provider 의 `measureText`)가
+ * 있으면 그 값, 없으면 어림(`labelTextWidth`)이다. 측정기에는 라벨을 그리는 서체(`resolveLabelFont` 와 같은 판정)를
+ * 넘긴다. 라벨을 선 끝에 놓는 쪽(Edge 의 fromLabel · toLabel)이 상자가 선과 노드를 비키도록 같은 값을 쓴다.
  */
 /** 여러 줄 라벨의 줄 간격(글자 크기 배수). 라벨 글에 줄바꿈(`\n`)이 있으면 줄마다 한 줄씩 그린다. */
 const LINE_HEIGHT = 1.2;
 
-export function edgeLabelBox(label: string, fontSize = 11, padding = 3): { width: number; height: number } {
+export function edgeLabelBox(
+  label: string,
+  fontSize = 11,
+  padding = 3,
+  measure?: TextMeasurer,
+): { width: number; height: number } {
   const lines = label.split('\n');
+  const mono = !hasNonAsciiScript(label);
+  const widthOf = (l: string) => (measure ? measure({ text: l, fontSize, mono }) : labelTextWidth(l, fontSize));
   return {
-    width: Math.max(...lines.map((l) => labelTextWidth(l, fontSize))) + padding * 2,
+    width: Math.max(...lines.map(widthOf)) + padding * 2,
     height: fontSize + (lines.length - 1) * fontSize * LINE_HEIGHT + padding * 2,
   };
 }
@@ -56,7 +65,7 @@ export const EdgeLabel = React.forwardRef<SVGGElement, EdgeLabelProps>(
     const effectiveFill = fill ?? (bgFill === undefined ? vvar('on', 'canvas', 'bg') : vvar('edge', 'stroke'));
     const effectiveBg = bgFill ?? vvar('canvas', 'bg');
     const effectiveFont = resolveLabelFont(label, fontFamily);
-    const box = edgeLabelBox(label, fontSize, padding);
+    const box = edgeLabelBox(label, fontSize, padding, useTextMeasurer());
     const lines = label.split('\n');
     const step = fontSize * LINE_HEIGHT;
 

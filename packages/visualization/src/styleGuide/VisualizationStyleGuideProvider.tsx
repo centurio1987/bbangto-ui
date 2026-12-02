@@ -6,6 +6,7 @@ import { useVizDefs } from '../provider/defs';
 import { useVizContractCss } from '../provider/contractCss';
 import { useExternalFonts, type ExternalFontsMode } from '../internal/ExternalFonts';
 import type { VisualizationStyleGuide } from './VisualizationStyleGuide';
+import type { TextMeasurer } from '../geometry/text';
 import { resolveVizFoundationPreset } from './VisualizationStyleGuide';
 
 interface VizContextValue {
@@ -13,6 +14,7 @@ interface VizContextValue {
   foundations: VisualizationFoundation;
   /** SVG <defs> id 충돌 방지용 Provider 인스턴스 고유 prefix (useId 기반). */
   defsPrefix: string;
+  measureText?: TextMeasurer;
 }
 
 const VizContext = createContext<VizContextValue | undefined>(undefined);
@@ -35,6 +37,11 @@ export interface VisualizationStyleGuideProviderProps {
    * core Provider 와 겹쳐도 글꼴은 `document.head` 에 한 번만 들어간다.
    */
   fonts?: ExternalFontsMode;
+  /**
+   * 선택. 글자 폭을 실제로 재는 함수(KAN-080). 주면 NodeLabel 의 줄바꿈 · 말줄임, EdgeLabel 바탕 폭, Edge 끝 라벨 자리가
+   * 이 값을 쓴다. 안 주면 글자 수로 세는 어림(`geometry/text.ts`)이다. 그리는 서체를 아는 소비자가 넘긴다.
+   */
+  measureText?: TextMeasurer;
 }
 
 /**
@@ -50,6 +57,7 @@ export function VisualizationStyleGuideProvider({
   className,
   style,
   fonts = 'external',
+  measureText,
 }: VisualizationStyleGuideProviderProps) {
   const { foundations, extendedFoundations, activeKey } = resolveVizFoundationPreset(
     styleGuide,
@@ -73,8 +81,8 @@ export function VisualizationStyleGuideProvider({
   useExternalFonts(fonts);
 
   const ctx = useMemo(
-    () => ({ styleGuide, foundations, defsPrefix }),
-    [styleGuide, foundations, defsPrefix],
+    () => ({ styleGuide, foundations, defsPrefix, measureText }),
+    [styleGuide, foundations, defsPrefix, measureText],
   );
 
   return (
@@ -110,6 +118,11 @@ export function useVizFoundation(): VisualizationFoundation {
  */
 export function useVizDefsPrefix(): string {
   return useContext(VizContext)?.defsPrefix ?? 'viz';
+}
+
+/** Provider 에 넘긴 글자 폭 측정기. 없거나 Provider 밖이면 undefined — 부르는 쪽이 어림으로 돌아간다. */
+export function useTextMeasurer(): TextMeasurer | undefined {
+  return useContext(VizContext)?.measureText;
 }
 
 /**
