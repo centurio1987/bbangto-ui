@@ -2,10 +2,11 @@
 card: KAN-084-QGNC19
 title: 가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다
 created: 2026-11-27
-branch: KAN-084-QGNC19
-worktree: /home/centurio/orca/workspaces/bbangto-ui/KAN-084-QGNC19
+branch: main
+worktree: /home/centurio/bbangto-ui
 base: a5797bce8edcefe9046fff62fc73f37de5af6e44
 status: 검토 대기
+merged: 19989902cf53
 ---
 
 # KAN-084-QGNC19 검토 요청 — 가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다
@@ -19,10 +20,10 @@ status: 검토 대기
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `KAN-084-QGNC19` |
-| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-084-QGNC19` |
+| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-084-QGNC19` 의 끝 `19989902cf53` 을 main 에 병합), 대상은 아래 고정 범위 |
+| 워크트리 | `/home/centurio/bbangto-ui` |
 | 베이스 | `a5797bce8edcefe9046fff62fc73f37de5af6e44` |
-| 변경 훑기 | `git diff a5797bce8edcefe9046fff62fc73f37de5af6e44...HEAD` |
+| 변경 훑기 | `git diff a5797bce8edcefe9046fff62fc73f37de5af6e44..19989902cf53` |
 
 **커밋 5건**
 

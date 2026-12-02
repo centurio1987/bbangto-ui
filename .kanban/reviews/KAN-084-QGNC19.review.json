@@ -2,20 +2,20 @@
  "card": "KAN-084-QGNC19",
  "front": {
   "base": "a5797bce8edcefe9046fff62fc73f37de5af6e44",
-  "branch": "KAN-084-QGNC19",
+  "branch": "main",
   "card": "KAN-084-QGNC19",
   "created": "2026-11-27",
   "inherits": null,
-  "merged": null,
+  "merged": "19989902cf53",
   "status": "검토 대기",
   "title": "가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다",
-  "worktree": "/home/centurio/orca/workspaces/bbangto-ui/KAN-084-QGNC19"
+  "worktree": "/home/centurio/bbangto-ui"
  },
  "inherited_md": "",
- "md_fp": "b4d423fc0e0c1d734031c3087c4e18ae66a56d5a",
- "md_src_fp": "6f28082f7793b65f3042af1aa41e7da99bdb1a71",
+ "md_fp": "e65f3d27208c681361d42b080105b102eb7368f6",
+ "md_src_fp": "4a473ebb9c2789a83602a1355ee057f73bad21ba",
  "schema": 1,
- "target_md": "| 항목 | 값 |\n|---|---|\n| 브랜치 | `KAN-084-QGNC19` |\n| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-084-QGNC19` |\n| 베이스 | `a5797bce8edcefe9046fff62fc73f37de5af6e44` |\n| 변경 훑기 | `git diff a5797bce8edcefe9046fff62fc73f37de5af6e44...HEAD` |\n\n**커밋 5건**\n\n```text\n01eed8f kanban: KAN-084-QGNC19 scope 에 Atoms 스토리 파일을 더함(S1 에서 고친 파일)\nb3cec2e chore(visualization): KAN-084 변경셋(patch) · 게이트 다섯 (KAN-084 S3)\n9245658 fix(visualization): 번호 배지 · 이정표 표시 · VS 구분선의 진한 면 글자가 --bbangto-viz-on-shape-stroke 를 읽는다 (KAN-084 S2)\n1917fd5 test(visualization): 세 부품 진한 면 글자색이 --bbangto-viz-on-shape-stroke 를 읽는지 — 시험 먼저 (KAN-084 S1)\n3caa993 kanban: KAN-084-QGNC19 진행 중으로 이동 — 카드 문서(전략 · 단계 셋 · 검증), 인스턴트 예외(유저 동의)\n```\n\n**변경 파일 12개 (+191 −36)**\n\n| 파일 | 상태 | 추가 | 삭제 |\n|---|:--:|---:|---:|\n| `.changeset/kan-084-strong-face-ink-parts.md` | M | 12 | 0 |\n| `.kanban/archive.jsonl` | M | 1 | 0 |\n| `.kanban/log.md` | M | 1 | 1 |\n| `.kanban/state.json` | M | 22 | 14 |\n| `KANBAN.board.html` | M | 2 | 2 |\n| `KANBAN.md` | M | 5 | 3 |\n| `KANBAN/cards/KAN-084-QGNC19.md` | M | 38 | 0 |\n| `apps/storybook/src/stories/visualization/Atoms.stories.tsx` | M | 62 | 0 |\n| `packages/visualization/src/atoms/IndexBadge.tsx` | M | 3 | 6 |\n| `packages/visualization/src/atoms/MilestoneMarker.tsx` | M | 3 | 5 |\n| `packages/visualization/src/atoms/VsDivider.tsx` | M | 2 | 5 |\n| `packages/visualization/src/atoms/onShapeStrokeInk.test.tsx` | M | 40 | 0 |\n\n**롤백 태그 3개**\n\n```text\nkan/KAN-084-QGNC19/S1\nkan/KAN-084-QGNC19/S2\nkan/KAN-084-QGNC19/S3\n```",
+ "target_md": "| 항목 | 값 |\n|---|---|\n| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-084-QGNC19` 의 끝 `19989902cf53` 을 main 에 병합), 대상은 아래 고정 범위 |\n| 워크트리 | `/home/centurio/bbangto-ui` |\n| 베이스 | `a5797bce8edcefe9046fff62fc73f37de5af6e44` |\n| 변경 훑기 | `git diff a5797bce8edcefe9046fff62fc73f37de5af6e44..19989902cf53` |\n\n**커밋 5건**\n\n```text\n01eed8f kanban: KAN-084-QGNC19 scope 에 Atoms 스토리 파일을 더함(S1 에서 고친 파일)\nb3cec2e chore(visualization): KAN-084 변경셋(patch) · 게이트 다섯 (KAN-084 S3)\n9245658 fix(visualization): 번호 배지 · 이정표 표시 · VS 구분선의 진한 면 글자가 --bbangto-viz-on-shape-stroke 를 읽는다 (KAN-084 S2)\n1917fd5 test(visualization): 세 부품 진한 면 글자색이 --bbangto-viz-on-shape-stroke 를 읽는지 — 시험 먼저 (KAN-084 S1)\n3caa993 kanban: KAN-084-QGNC19 진행 중으로 이동 — 카드 문서(전략 · 단계 셋 · 검증), 인스턴트 예외(유저 동의)\n```\n\n**변경 파일 12개 (+191 −36)**\n\n| 파일 | 상태 | 추가 | 삭제 |\n|---|:--:|---:|---:|\n| `.changeset/kan-084-strong-face-ink-parts.md` | M | 12 | 0 |\n| `.kanban/archive.jsonl` | M | 1 | 0 |\n| `.kanban/log.md` | M | 1 | 1 |\n| `.kanban/state.json` | M | 22 | 14 |\n| `KANBAN.board.html` | M | 2 | 2 |\n| `KANBAN.md` | M | 5 | 3 |\n| `KANBAN/cards/KAN-084-QGNC19.md` | M | 38 | 0 |\n| `apps/storybook/src/stories/visualization/Atoms.stories.tsx` | M | 62 | 0 |\n| `packages/visualization/src/atoms/IndexBadge.tsx` | M | 3 | 6 |\n| `packages/visualization/src/atoms/MilestoneMarker.tsx` | M | 3 | 5 |\n| `packages/visualization/src/atoms/VsDivider.tsx` | M | 2 | 5 |\n| `packages/visualization/src/atoms/onShapeStrokeInk.test.tsx` | M | 40 | 0 |\n\n**롤백 태그 3개**\n\n```text\nkan/KAN-084-QGNC19/S1\nkan/KAN-084-QGNC19/S2\nkan/KAN-084-QGNC19/S3\n```",
  "verdicts": [
   {
    "at": "2026-12-02",
