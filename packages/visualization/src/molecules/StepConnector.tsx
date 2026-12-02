@@ -1,5 +1,5 @@
 import React from 'react';
-import { Edge } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
 import type { Point } from '../geometry/anchors';
 
 export type StepConnectorVariant = 'arrow' | 'dashed' | 'none';

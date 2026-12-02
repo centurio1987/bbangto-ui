@@ -1,4 +1,4 @@
-import { Edge } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
 import { labelTextWidth } from '../atoms/EdgeLabel';

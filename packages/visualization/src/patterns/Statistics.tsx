@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { StatCard } from '../molecules/StatCard';
-import { PictographUnit } from '../atoms/PictographUnit';
-import { ProportionBlock } from '../atoms/ProportionBlock';
-import { StatNumber } from '../atoms/StatNumber';
+import { StatCard } from '../internal/parts/StatCard';
+import { PictographUnit } from '../internal/parts/PictographUnit';
+import { ProportionBlock } from '../internal/parts/ProportionBlock';
+import { StatNumber } from '../internal/parts/StatNumber';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
 import { parseViewBox } from '../geometry/layout';

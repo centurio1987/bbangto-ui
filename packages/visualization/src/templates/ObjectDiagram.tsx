@@ -1,8 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { ClassBox } from '../molecules/ClassBox';
+import { Edge } from '../internal/parts/Edge';
+import { ClassBox } from '../internal/parts/ClassBox';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 
 /** 객체의 속성 값 하나 — 「속성 = 값」 으로 그린다. */
 export interface ObjectSlotSpec {

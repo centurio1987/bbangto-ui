@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { MilestoneMarker } from '../atoms/MilestoneMarker';
+import { Edge } from '../internal/parts/Edge';
+import { MilestoneMarker } from '../internal/parts/MilestoneMarker';
 import { vvar } from '../tokens/contract';
 import { distributeCenters, parseViewBox } from '../geometry/layout';
 

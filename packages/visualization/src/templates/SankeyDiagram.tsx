@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { BandEdge } from '../atoms/BandEdge';
+import { BandEdge } from '../internal/parts/BandEdge';
 import { vvar } from '../tokens/contract';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';

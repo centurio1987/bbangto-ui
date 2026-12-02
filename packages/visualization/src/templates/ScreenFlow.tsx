@@ -1,8 +1,8 @@
 import React, { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { MockupNode } from '../molecules/MockupNode';
-import { Edge } from '../atoms/Edge';
-import { EdgeLabel } from '../atoms/EdgeLabel';
+import { MockupNode } from '../internal/parts/MockupNode';
+import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
 
 export interface ScreenSpec {
   id: string;

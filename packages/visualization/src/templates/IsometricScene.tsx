@@ -1,6 +1,6 @@
 import { compositeOver, parseColor } from '@centurio1987/bbangto-ui-tokens';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { IsoPrism } from '../atoms/IsoPrism';
+import { IsoPrism } from '../internal/parts/IsoPrism';
 import { vvar } from '../tokens/contract';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import type { VisualizationFoundation } from '../tokens/types';

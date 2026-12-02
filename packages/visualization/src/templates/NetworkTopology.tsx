@@ -1,9 +1,11 @@
 import React, { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { LegendBlock, relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Edge } from '../internal/parts/Edge';
+import { LegendBlock } from '../internal/parts/LegendBlock';
+import { type EdgeLabelOffset } from '../atoms/Edge';
+import { relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
 import { relationEdgeProps, usedRelationKinds, type RelationKind } from '../atoms/relationKind';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';

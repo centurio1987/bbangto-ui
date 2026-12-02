@@ -1,9 +1,9 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Edge } from '../atoms/Edge';
-import { NodeLabel } from '../atoms/NodeLabel';
+import { Node } from '../internal/parts/Node';
+import { Edge } from '../internal/parts/Edge';
+import { NodeLabel } from '../internal/parts/NodeLabel';
 import { vvar } from '../tokens/contract';
 
 export interface MindmapNodeSpec {

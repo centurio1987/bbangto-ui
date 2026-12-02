@@ -1,6 +1,6 @@
 import React from 'react';
 import { vvar } from '../tokens/contract';
-import { StatNumber } from '../atoms/StatNumber';
+import { StatNumber } from '../internal/parts/StatNumber';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
 
 export interface StatCardProps {

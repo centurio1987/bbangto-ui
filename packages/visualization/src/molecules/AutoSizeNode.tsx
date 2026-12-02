@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
 import type { VizBoxesFn } from '../atoms/Canvas';
 import { autoNodeSize, type AutoNodeSizeInput } from '../geometry/nodeSize';
 import { useTextMeasurer } from '../styleGuide/VisualizationStyleGuideProvider';

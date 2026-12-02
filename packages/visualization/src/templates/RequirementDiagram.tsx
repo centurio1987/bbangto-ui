@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
 import { compositeOver } from '@centurio1987/bbangto-ui-tokens';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';

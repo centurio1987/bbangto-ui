@@ -1,15 +1,16 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { LegendBlock, relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
+import { Edge } from '../internal/parts/Edge';
+import { LegendBlock } from '../internal/parts/LegendBlock';
+import { Boundary } from '../internal/parts/Boundary';
+import { PersonNode } from '../internal/parts/PersonNode';
+import { ExternalNode } from '../internal/parts/ExternalNode';
+import { C4Box } from '../internal/parts/C4Box';
+import { DatabaseNode } from '../internal/parts/DatabaseNode';
+import { QueueNode } from '../internal/parts/QueueNode';
+import { relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
 import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
-import { Boundary } from '../atoms/Boundary';
-import { PersonNode } from '../molecules/PersonNode';
-import { ExternalNode } from '../molecules/ExternalNode';
-import { C4Box } from '../molecules/C4Box';
-import { DatabaseNode } from '../molecules/DatabaseNode';
-import { QueueNode } from '../molecules/QueueNode';
 import type { C4PersonSpec, C4ContainerSpec, C4RelationshipSpec, C4BoundarySpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';
 

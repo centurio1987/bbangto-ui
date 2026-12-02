@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Edge } from '../atoms/Edge';
-import { RingSegment } from '../atoms/RingSegment';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Edge } from '../internal/parts/Edge';
+import { RingSegment } from '../internal/parts/RingSegment';
 import { vvar } from '../tokens/contract';
 import { radialPositions, parseViewBox } from '../geometry/layout';
 

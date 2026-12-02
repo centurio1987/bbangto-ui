@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { VsDivider } from '../atoms/VsDivider';
-import { ProportionBlock } from '../atoms/ProportionBlock';
-import { StatNumber } from '../atoms/StatNumber';
+import { VsDivider } from '../internal/parts/VsDivider';
+import { ProportionBlock } from '../internal/parts/ProportionBlock';
+import { StatNumber } from '../internal/parts/StatNumber';
 import { vvar } from '../tokens/contract';
 import { parseViewBox } from '../geometry/layout';
 

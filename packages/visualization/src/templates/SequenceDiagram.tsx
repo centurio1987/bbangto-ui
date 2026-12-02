@@ -1,9 +1,9 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { Lifeline } from '../atoms/Lifeline';
-import { Boundary } from '../atoms/Boundary';
+import { Edge } from '../internal/parts/Edge';
+import { Lifeline } from '../internal/parts/Lifeline';
+import { Boundary } from '../internal/parts/Boundary';
 import { vvar } from '../tokens/contract';
 
 export type SeqMessageKind = 'sync' | 'async' | 'return' | 'create' | 'destroy';

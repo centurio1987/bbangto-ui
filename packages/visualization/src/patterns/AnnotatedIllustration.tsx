@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { CalloutLeader } from '../molecules/CalloutLeader';
+import { CalloutLeader } from '../internal/parts/CalloutLeader';
 import { parseViewBox } from '../geometry/layout';
 
 export interface IllustrationAnnotation {

@@ -1,9 +1,10 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { NodeLabel } from '../atoms/NodeLabel';
+import { Node } from '../internal/parts/Node';
+import { Edge } from '../internal/parts/Edge';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 import type { EdgeRouting } from '../geometry/routing';
 import type { MarkerVariant } from '../atoms/Marker';
 

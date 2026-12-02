@@ -1,8 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { LegendBlock, relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
+import { Edge } from '../internal/parts/Edge';
+import { LegendBlock } from '../internal/parts/LegendBlock';
+import { relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
 import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';

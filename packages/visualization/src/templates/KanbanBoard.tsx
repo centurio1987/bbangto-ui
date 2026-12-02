@@ -1,9 +1,9 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Lane } from '../atoms/Lane';
-import { NodeLabel } from '../atoms/NodeLabel';
+import { Node } from '../internal/parts/Node';
+import { Lane } from '../internal/parts/Lane';
+import { NodeLabel } from '../internal/parts/NodeLabel';
 
 export interface KanbanColumnSpec {
   id: string;

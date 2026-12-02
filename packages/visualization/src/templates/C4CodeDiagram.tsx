@@ -1,11 +1,12 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { LegendBlock, relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
+import { Edge } from '../internal/parts/Edge';
+import { LegendBlock } from '../internal/parts/LegendBlock';
+import { ClassBox } from '../internal/parts/ClassBox';
+import { EntityTable } from '../internal/parts/EntityTable';
+import { relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
 import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
-import { ClassBox } from '../molecules/ClassBox';
-import { EntityTable } from '../molecules/EntityTable';
 import type { EntityAttribute } from '../molecules/EntityTable';
 import type { C4RelationshipSpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';

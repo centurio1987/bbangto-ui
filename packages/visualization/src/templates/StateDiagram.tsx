@@ -1,8 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { StateNode } from '../molecules/StateNode';
+import { Edge } from '../internal/parts/Edge';
+import { StateNode } from '../internal/parts/StateNode';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 import type { StateVariant } from '../molecules/StateNode';
 
 export type { StateVariant };

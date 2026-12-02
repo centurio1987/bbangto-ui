@@ -1,11 +1,11 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Edge } from '../atoms/Edge';
-import { EdgeLabel } from '../atoms/EdgeLabel';
-import { Boundary } from '../atoms/Boundary';
-import { ActorGlyph } from '../molecules/ActorGlyph';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
+import { Boundary } from '../internal/parts/Boundary';
+import { ActorGlyph } from '../internal/parts/ActorGlyph';
 
 export interface UseCaseActor {
   id: string;

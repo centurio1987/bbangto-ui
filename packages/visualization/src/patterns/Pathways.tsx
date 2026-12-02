@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { IndexBadge } from '../atoms/IndexBadge';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { IndexBadge } from '../internal/parts/IndexBadge';
 import { vvar } from '../tokens/contract';
 import { parseViewBox, distributeCenters } from '../geometry/layout';
 

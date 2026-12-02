@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
 import { vvar } from '../tokens/contract';
 
 export interface SequenceParticipantSpec {

@@ -1,11 +1,13 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { LegendBlock, relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
+import { Node } from '../internal/parts/Node';
+import { Edge } from '../internal/parts/Edge';
+import { LegendBlock } from '../internal/parts/LegendBlock';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { type EdgeLabelOffset } from '../atoms/Edge';
+import { relationLegendBox, type RelationLegendOption } from '../molecules/LegendBlock';
 import { relationEdgeProps, usedRelationKinds, type RelationKind } from '../atoms/relationKind';
-import { NodeLabel } from '../atoms/NodeLabel';
 import { vvar } from '../tokens/contract';
 
 export interface UMLInterfaceSpec {

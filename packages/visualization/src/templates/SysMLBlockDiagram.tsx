@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
+import { ClassBox } from '../internal/parts/ClassBox';
 import type { MarkerVariant } from '../atoms/Marker';
-import { ClassBox } from '../molecules/ClassBox';
 
 export interface SysMLBlockSpec {
   id: string;

@@ -1,11 +1,12 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { EdgeLabel } from '../atoms/EdgeLabel';
-import { Boundary } from '../atoms/Boundary';
-import { C4Box, type C4Level } from '../molecules/C4Box';
-import { PersonNode } from '../molecules/PersonNode';
-import { ExternalNode } from '../molecules/ExternalNode';
+import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
+import { Boundary } from '../internal/parts/Boundary';
+import { C4Box } from '../internal/parts/C4Box';
+import { PersonNode } from '../internal/parts/PersonNode';
+import { ExternalNode } from '../internal/parts/ExternalNode';
+import { type C4Level } from '../molecules/C4Box';
 import { vvar } from '../tokens/contract';
 import type { C4BoundarySpec } from './c4Types';
 

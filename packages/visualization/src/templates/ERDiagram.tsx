@@ -1,9 +1,10 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
+import { EntityTable } from '../internal/parts/EntityTable';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 import { erCardinalityMarker, type ERCardinality } from '../atoms/relationKind';
-import { EntityTable } from '../molecules/EntityTable';
 import type { EntityAttribute } from '../molecules/EntityTable';
 
 export type { EntityAttribute };

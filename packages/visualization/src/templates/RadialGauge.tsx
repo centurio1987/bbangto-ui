@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { StatNumber } from '../atoms/StatNumber';
+import { StatNumber } from '../internal/parts/StatNumber';
 import { vvar } from '../tokens/contract';
 import { parseViewBox, donutSegmentPath, radialPositions } from '../geometry/layout';
 import { linearScale, niceTicks } from '../geometry/scale';

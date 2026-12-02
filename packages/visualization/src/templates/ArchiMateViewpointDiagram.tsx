@@ -1,9 +1,9 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Edge } from '../atoms/Edge';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Tag } from '../atoms/Tag';
+import { Node } from '../internal/parts/Node';
+import { Edge } from '../internal/parts/Edge';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Tag } from '../internal/parts/Tag';
 import { vvar } from '../tokens/contract';
 import type { ArchiMateRelKind } from './ArchiMateDiagram';
 

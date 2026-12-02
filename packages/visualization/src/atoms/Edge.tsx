@@ -5,7 +5,8 @@ import type { Point } from '../geometry/anchors';
 import { nearestAnchors, getAnchor, type AnchorSide } from '../geometry/anchors';
 import { buildPath, pathMidpoint, terminalDirections, endLabelCenter, type EdgeRouting } from '../geometry/routing';
 import { type MarkerVariant, markerRef } from './Marker';
-import { EdgeLabel, edgeLabelBox } from './EdgeLabel';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
+import { edgeLabelBox } from './EdgeLabel';
 import type { BBox } from '../types/data';
 
 export type { EdgeRouting, MarkerVariant, AnchorSide };

@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge } from '../atoms/Edge';
-import { ClassBox } from '../molecules/ClassBox';
+import { Edge } from '../internal/parts/Edge';
+import { ClassBox } from '../internal/parts/ClassBox';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
 

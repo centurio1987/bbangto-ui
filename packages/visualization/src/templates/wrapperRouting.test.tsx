@@ -22,7 +22,7 @@ import { baseVisualizationFoundation } from '../tokens/base';
 
 const SRC = join(__dirname, '..');
 
-/** atoms · molecules 가 내는 공개 컴포넌트 이름(값 export 중 대문자로 시작하는 것). */
+/** atoms · molecules 가 내는 공개 컴포넌트 이름(값 export 중 PascalCase 인 것). */
 function exportedComponents(): string[] {
   const names = new Set<string>();
   for (const idx of ['atoms/index.ts', 'molecules/index.ts']) {
@@ -31,7 +31,7 @@ function exportedComponents(): string[] {
         const spec = raw.trim();
         if (!spec || spec.startsWith('type ')) continue;
         const name = spec.split(/\s+as\s+/).pop()!.trim();
-        if (/^[A-Z]\w*$/.test(name)) names.add(name);
+        if (/^[A-Z](?=\w*[a-z])\w*$/.test(name)) names.add(name); // 컴포넌트(PascalCase)만 — 상수(RELATION_KINDS)는 뺀다
       }
     }
   }
@@ -47,7 +47,7 @@ const EXCLUDED: Record<string, string> = {
 const PRIMS = exportedComponents().filter((n) => !(n in EXCLUDED));
 
 /** 원형 → 그 원형이 그림에 남기는 뿌리 표시(한 번 그리면 하나). 서버 렌더는 불리언 data 속성을 ="true" 로 쓴다. */
-const MARK: Record<string, string> = {
+const MARK: Record<string, string | RegExp> = {
   ActorGlyph: 'data-bbangto-viz-actor="',
   AutoSizeNode: 'data-bbangto-viz-molecule="auto-size"',
   Axis: 'data-bbangto-viz-axis="',
@@ -89,6 +89,34 @@ const MARK: Record<string, string> = {
   VsDivider: 'data-viz-vs-divider="',
 };
 
+/**
+ * 원형을 쓰지 않고 원형과 같은 뿌리 표시를 단 제 부품을 그리는 곳 — 파일 이름 → 원형 이름 · 그 부품의 표시 · 까닭.
+ * 원형이 아니므로 wrapper 를 거칠 대상도 아니어서 셈에서 뺀다. 가이드 wrapper 가 닿지 않는 자리이므로 검토서에 적는다.
+ */
+const LOOKALIKE: Record<string, { name: string; mark: RegExp; why: string }[]> = {
+  SitemapTree: [
+    {
+      name: 'Edge',
+      mark: /<path data-bbangto-viz-edge="true" data-viz-part="connector" d="[^"]*" style="fill:none"><\/path>/,
+      why: '가지 선을 path 로 직접 그린다',
+    },
+  ],
+  WorkBreakdownStructure: [
+    {
+      name: 'Edge',
+      mark: /<path data-bbangto-viz-edge="true" data-viz-part="connector" d="[^"]*" style="fill:none"><\/path>/,
+      why: '가지 선을 path 로 직접 그린다',
+    },
+  ],
+  UMLSequenceDiagram: [
+    {
+      name: 'Lifeline',
+      mark: /data-bbangto-viz-lifeline="true" data-bbangto-viz-lifeline-id=/,
+      why: '파일 안의 제 Lifeline 을 그린다. props(participant · lifelineHeight)가 원자 Lifeline 과 달라 원자 wrapper 에 넘길 수 없다',
+    },
+  ],
+};
+
 const RAW = Viz as unknown as Record<string, React.ComponentType<Record<string, unknown>>>;
 
 /** 원형을 그대로 그리고 둘레에 「이 이름의 wrapper 를 거쳤다」 표시만 남기는 wrapper. 원형 이름 전부에 등록한다. */
@@ -111,12 +139,13 @@ const guide: VisualizationStyleGuide = {
   wrapperComponents: wrappers,
 };
 
-function count(hay: string, needle: string): number {
-  return hay.split(needle).length - 1;
+function count(hay: string, needle: string | RegExp): number {
+  if (typeof needle === 'string') return hay.split(needle).length - 1;
+  return (hay.match(new RegExp(needle.source, 'g')) ?? []).length;
 }
 
 /** 원형 이름 → 그려진 수(0 은 뺀다). */
-function tally(html: string, mark: (name: string) => string): Record<string, number> {
+function tally(html: string, mark: (name: string) => string | RegExp): Record<string, number> {
   const out: Record<string, number> = {};
   for (const n of Object.keys(MARK)) {
     const c = count(html, mark(n));
@@ -683,7 +712,8 @@ const CASES: Record<string, React.ReactElement> = {
     },
   }),
   ...Object.fromEntries(
-    (['cards', 'isotype', 'mosaic', 'waffle'] as const).map((mode) => [
+    // waffle 은 칸을 rect 로 직접 채워 원형을 그리지 않는다
+    (['cards', 'isotype', 'mosaic'] as const).map((mode) => [
       `Statistics · ${mode}`,
       el('Statistics', {
         mode,
@@ -721,7 +751,12 @@ const CASES: Record<string, React.ReactElement> = {
 const fileOf = (key: string) => key.split(' · ')[0]!;
 
 function drawnBy(key: string): Record<string, number> {
-  const drawn = tally(renderToStaticMarkup(CASES[key]!), (n) => MARK[n]!);
+  const html = renderToStaticMarkup(CASES[key]!);
+  const drawn = tally(html, (n) => MARK[n]!);
+  for (const { name, mark } of LOOKALIKE[fileOf(key)] ?? []) {
+    drawn[name] = (drawn[name] ?? 0) - count(html, mark);
+    if (drawn[name] === 0) delete drawn[name];
+  }
   // 분자 · 원자 재료는 그 원형 자신을 원형 그대로 그린다 — 안에서 그린 것만 본다
   const self = fileOf(key);
   if (PRIMS.includes(self) && drawn[self]) {
@@ -759,14 +794,25 @@ function sourceFiles(dir: string): string[] {
 const FILES = DIRS.flatMap(sourceFiles);
 const JSX_OF = new RegExp(`<(${PRIMS.join('|')})\\b`, 'g');
 
-/** 파일 이름 → 그 파일이 JSX 로 그리는 원형 이름. */
+/** 파일 이름 → 그 파일이 JSX 로 그리는 원형 이름. 파일 안에서 같은 이름으로 선언한 부품(원형이 아니다)은 뺀다. */
 const DRAWS: Record<string, string[]> = {};
 for (const f of FILES) {
-  const names = [...new Set([...readFileSync(f, 'utf8').matchAll(JSX_OF)].map((m) => m[1]!))].sort();
+  const src = readFileSync(f, 'utf8');
+  const own = (n: string) => new RegExp(`(?:function|const|let|class)\\s+${n}\\b`).test(src);
+  const names = [...new Set([...src.matchAll(JSX_OF)].map((m) => m[1]!))].filter((n) => !own(n)).sort();
   if (names.length) DRAWS[basename(f).replace(/\.tsx?$/, '')] = names;
 }
 
 describe('덮개 — 원형을 그리는 파일은 모두 재료가 있다', () => {
+  it('LOOKALIKE 목록이 낡지 않았다 — 적은 곳마다 그 부품이 재료에서 나온다', () => {
+    const stale = Object.entries(LOOKALIKE).flatMap(([file, items]) =>
+      items
+        .filter(({ mark }) => !Object.keys(CASES).some((k) => fileOf(k) === file && count(renderToStaticMarkup(CASES[k]!), mark) > 0))
+        .map(({ name }) => `${file}: ${name}`),
+    );
+    expect(stale).toEqual([]);
+  });
+
   it('그려지는 원형마다 뿌리 표시가 있다', () => {
     const drawnNames = new Set([...Object.values(DRAWS).flat(), ...Object.keys(CASES).map(fileOf).filter((n) => PRIMS.includes(n))]);
     expect([...drawnNames].filter((n) => !(n in MARK))).toEqual([]);

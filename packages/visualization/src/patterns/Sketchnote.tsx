@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Edge } from '../atoms/Edge';
+import { Node } from '../internal/parts/Node';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Edge } from '../internal/parts/Edge';
 import type { NodeShape } from '../geometry/shapes';
 
 export interface SketchNode {

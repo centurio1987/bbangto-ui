@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Boundary } from '../atoms/Boundary';
+import { Boundary } from '../internal/parts/Boundary';
 import { vvar } from '../tokens/contract';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';

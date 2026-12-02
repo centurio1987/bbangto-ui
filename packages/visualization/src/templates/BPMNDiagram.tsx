@@ -1,10 +1,11 @@
 import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Node } from '../atoms/Node';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
-import { NodeLabel } from '../atoms/NodeLabel';
-import { Lane } from '../atoms/Lane';
+import { Node } from '../internal/parts/Node';
+import { Edge } from '../internal/parts/Edge';
+import { NodeLabel } from '../internal/parts/NodeLabel';
+import { Lane } from '../internal/parts/Lane';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 import { vvar } from '../tokens/contract';
 
 export type BPMNEventKind = 'start' | 'end' | 'intermediate';

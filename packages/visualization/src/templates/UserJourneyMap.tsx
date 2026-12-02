@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { Axis } from '../atoms/Axis';
+import { Axis } from '../internal/parts/Axis';
 import { vvar } from '../tokens/contract';
 import { parseViewBox } from '../geometry/layout';
 import { linearScale, bandScale } from '../geometry/scale';

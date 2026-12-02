@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
-import { IndexBadge } from '../atoms/IndexBadge';
-import { StepConnector } from '../molecules/StepConnector';
-import { CalloutLeader } from '../molecules/CalloutLeader';
+import { IndexBadge } from '../internal/parts/IndexBadge';
+import { StepConnector } from '../internal/parts/StepConnector';
+import { CalloutLeader } from '../internal/parts/CalloutLeader';
 import { vvar } from '../tokens/contract';
 import { distributeCenters, parseViewBox } from '../geometry/layout';
 

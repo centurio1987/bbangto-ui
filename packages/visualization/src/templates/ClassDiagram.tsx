@@ -1,9 +1,10 @@
 import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
-import { Edge, type EdgeLabelOffset } from '../atoms/Edge';
+import { Edge } from '../internal/parts/Edge';
+import { ClassBox } from '../internal/parts/ClassBox';
+import { type EdgeLabelOffset } from '../atoms/Edge';
 import { classRelationshipLineStyle, type ClassRelationshipKind } from '../atoms/relationKind';
-import { ClassBox } from '../molecules/ClassBox';
 
 export interface ClassSpec {
   id: string;
