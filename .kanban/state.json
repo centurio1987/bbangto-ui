@@ -1,6 +1,6 @@
 {
   "next_id": 85,
-  "next_seq": 351,
+  "next_seq": 352,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -68,17 +68,17 @@
       "verbatim": "resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-11-24",
+      "갱신": "2026-12-02",
       "title_hash": "d06312e46698f55f8da0954c3f7c22ba53790794",
       "verbatim_hash": "e8e2302bcd27fed25ad17862dc25f6c74f2e7683",
-      "short": "템플릿 조립 가능성(P5~P11)",
-      "short_hash": "10c0b019b99b47697935ca47a0f5e362993988bd",
-      "purpose": "~/resume가 2026-09-01 보고한 상류 이슈 2차 P5~P11(템플릿이 자기 Canvas를 소유 · wrapper resolver 우회 · 선언 필드 미렌더 · estimateWidth가 스크립트를 안 봄 등)을 진단하고 WBS를 세워 해소한다",
-      "purpose_hash": "187090f1078e9ad32592b49733364538eee47c47",
-      "reason": "2.0.0에도 템플릿 64/65가 자기 Canvas를 소유하고 wrapper resolver를 거치는 템플릿이 0개이며 estimateWidth가 글자 수×0.55em이라, 소비자(~/resume 도식 45개 중 44개)가 템플릿을 버리고 atom 위에 중간층을 직접 짓고 있다. KAN-042·043은 1차(P1~P4·I1~I7)만 처리했다",
-      "reason_hash": "f3c0f8739082b893b1ea35774402b2b0756e5943",
-      "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 합성하고 Edge로 이을 수 있으며, 가이드의 wrapper 등록과 선언 필드가 템플릿에서도 렌더되고, 한글 라벨 폭이 과소평가되지 않는다. 내용 기반 크기 노드가 생긴다",
-      "goal_hash": "b124d690373363dcec90982f421324114513ba2d",
+      "short": "템플릿 조립 가능성(P5 · P6 · P10)",
+      "short_hash": "39e4f64fec1644fe50988adb6338ee1e6c5a647d",
+      "purpose": "KAN-082 가 고치지 않고 남긴 P5 · P6 · P10 을 고쳐 viz 템플릿을 큰 그림의 부품으로 쓸 수 있게 한다",
+      "purpose_hash": "0a9e8241d126ac905fc1688c8b4a55c8244c8df3",
+      "reason": "템플릿이 자기 Canvas 를 갖고 가이드 wrapper 를 건너뛰며 한글 폭을 절반으로 잡아, 소비자(~/resume 도식 45개)가 템플릿 대신 atom 위에 중간층을 직접 짓는다",
+      "reason_hash": "b47b165a09d202256c17fa6bbc3d5f2a237dc4a6",
+      "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 넣고 Edge 로 이을 수 있으며, 가이드의 wrapper 등록이 템플릿에서도 렌더되고, 한글 라벨 폭이 실제보다 작게 나오지 않는다. 내용 기반 크기 노드가 생긴다",
+      "goal_hash": "e2dc664c8bb81de8a20359fa7b4f87caa10ac352",
       "memo": "보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다",
       "memo_hash": "d3f7ae4ebcc0b2cb28bb02924c1b93959b9201e7",
       "scope": [
@@ -2038,6 +2038,26 @@
   ],
   "recent": [
     {
+      "seq": 351,
+      "t": "2026-12-02T22:21",
+      "a": "ai",
+      "id": "KAN-080-RN47PY",
+      "op": "brief",
+      "w": "CN8DDC",
+      "fields": {
+        "short": "템플릿 조립 가능성(P5 · P6 · P10)",
+        "purpose": "KAN-082 가 고치지 않고 남긴 P5 · P6 · P10 을 고쳐 viz 템플릿을 큰 그림의 부품으로 쓸 수 있게 한다",
+        "reason": "템플릿이 자기 Canvas 를 갖고 가이드 wrapper 를 건너뛰며 한글 폭을 절반으로 잡아, 소비자(~/resume 도식 45개)가 템플릿 대신 atom 위에 중간층을 직접 짓는다",
+        "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 넣고 Edge 로 이을 수 있으며, 가이드의 wrapper 등록이 템플릿에서도 렌더되고, 한글 라벨 폭이 실제보다 작게 나오지 않는다. 내용 기반 크기 노드가 생긴다"
+      },
+      "before": {
+        "short": "템플릿 조립 가능성(P5~P11)",
+        "purpose": "~/resume가 2026-09-01 보고한 상류 이슈 2차 P5~P11(템플릿이 자기 Canvas를 소유 · wrapper resolver 우회 · 선언 필드 미렌더 · estimateWidth가 스크립트를 안 봄 등)을 진단하고 WBS를 세워 해소한다",
+        "reason": "2.0.0에도 템플릿 64/65가 자기 Canvas를 소유하고 wrapper resolver를 거치는 템플릿이 0개이며 estimateWidth가 글자 수×0.55em이라, 소비자(~/resume 도식 45개 중 44개)가 템플릿을 버리고 atom 위에 중간층을 직접 짓고 있다. KAN-042·043은 1차(P1~P4·I1~I7)만 처리했다",
+        "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 합성하고 Edge로 이을 수 있으며, 가이드의 wrapper 등록과 선언 필드가 템플릿에서도 렌더되고, 한글 라벨 폭이 과소평가되지 않는다. 내용 기반 크기 노드가 생긴다"
+      }
+    },
+    {
       "seq": 350,
       "t": "2026-12-02T22:07",
       "a": "ai",
@@ -2615,23 +2635,6 @@
         "purpose": "visualization(필요하면 core도)이 런타임에 useInsertionEffect로 주입하는 계약·모티프 스타일시트를 문자열로 export해, renderToStaticMarkup 결과에 붙이면 색·선이 칠해진 정적 HTML이 나오게 한다",
         "goal": "export된 CSS와 renderToStaticMarkup으로 구운 HTML이 브라우저 마운트 직렬화 결과와 같은 그림을 낸다. 소비자가 Playwright 없이 결정적인 HTML을 만든다"
       }
-    },
-    {
-      "seq": 304,
-      "t": "2026-10-23T22:07",
-      "a": "ai",
-      "id": "KAN-081-33245K",
-      "op": "create",
-      "w": "S7030N",
-      "col": "backlog",
-      "title": "계약 CSS export — 브라우저 없이 정적 렌더할 수 있는 길",
-      "verbatim": "html로 시각화된 보고서를 생성해달라고 요청할 때 ... bbangto-ui repo의 카탈로그를 이용해서 빠르고 정확하며, 일관성 있는 결과물을 얻고 싶은데 ... 해당 repo의 개정이 필요한지 / (제안에 대한 답) 진행해",
-      "parent": null,
-      "short": "계약 CSS export(정적 렌더)",
-      "purpose": "visualization(필요하면 core도)이 런타임에 useInsertionEffect로 주입하는 계약·모티프 스타일시트를 문자열로 export해, renderToStaticMarkup 결과에 붙이면 색·선이 칠해진 정적 HTML이 나오게 한다",
-      "reason": "지금은 계약 CSS가 provider/contractCss.ts 안에서만 주입돼 서버 문자열 렌더가 무채색이 된다. 그래서 자급 HTML을 내려면 Playwright로 브라우저를 띄워 DOM을 직렬화하는 길뿐이고(~/resume scripts/render-core.ts · business-strategy 배포본 엔진), manage-kanban 리포트는 토큰 값을 CSS로 옮겨 적는 사본(REPORT_STYLE.css)을 두었다",
-      "goal": "export된 CSS와 renderToStaticMarkup으로 구운 HTML이 브라우저 마운트 직렬화 결과와 같은 그림을 낸다. 소비자가 Playwright 없이 결정적인 HTML을 만든다",
-      "memo": "소비 측 계획: ~/.claude/plans/publish-report-skill.md M5(정적 렌더 전환). core가 런타임 주입하는 스타일이 더 있는지(motion/keyframes.ts 외) 확인 안 함. ExternalFonts는 'none' 모드가 있어 대상 아님. 2026-10-23 확인: visualization/src/index.ts 는 contractCss 를 export 하지 않는다"
     }
   ],
   "waivers": [
