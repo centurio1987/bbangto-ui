@@ -1,6 +1,6 @@
 {
   "next_id": 85,
-  "next_seq": 350,
+  "next_seq": 351,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -216,12 +216,12 @@
       "parent": "KAN-082-MD50S0"
     },
     "KAN-084-QGNC19": {
-      "col": "review",
+      "col": "done",
       "title": "가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다",
       "verbatim": "KAN-083-JSQKF4 검토 3번 「세 부품을 어떻게 할까요?」 — 고름: 별도 카드로 할 일에 올린다 (2026-11-24, 검토 화면)",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-11-27",
+      "갱신": "2026-12-02",
       "title_hash": "281c592a3931546af418c70f08dd3a127d1056e4",
       "verbatim_hash": "2dcbc8397b342c39a4ee83b0d9ffcd1efecc5bde",
       "short": "세 부품 진한 면 글자색",
@@ -2030,6 +2030,16 @@
   ],
   "recent": [
     {
+      "seq": 350,
+      "t": "2026-12-02T22:07",
+      "a": "ai",
+      "id": "KAN-084-QGNC19",
+      "op": "move",
+      "w": "QRC462",
+      "from": "review",
+      "to": "done"
+    },
+    {
       "seq": 349,
       "t": "2026-11-27T22:40",
       "a": "ai",
@@ -2614,23 +2624,6 @@
       "reason": "지금은 계약 CSS가 provider/contractCss.ts 안에서만 주입돼 서버 문자열 렌더가 무채색이 된다. 그래서 자급 HTML을 내려면 Playwright로 브라우저를 띄워 DOM을 직렬화하는 길뿐이고(~/resume scripts/render-core.ts · business-strategy 배포본 엔진), manage-kanban 리포트는 토큰 값을 CSS로 옮겨 적는 사본(REPORT_STYLE.css)을 두었다",
       "goal": "export된 CSS와 renderToStaticMarkup으로 구운 HTML이 브라우저 마운트 직렬화 결과와 같은 그림을 낸다. 소비자가 Playwright 없이 결정적인 HTML을 만든다",
       "memo": "소비 측 계획: ~/.claude/plans/publish-report-skill.md M5(정적 렌더 전환). core가 런타임 주입하는 스타일이 더 있는지(motion/keyframes.ts 외) 확인 안 함. ExternalFonts는 'none' 모드가 있어 대상 아님. 2026-10-23 확인: visualization/src/index.ts 는 contractCss 를 export 하지 않는다"
-    },
-    {
-      "seq": 303,
-      "t": "2026-10-23T22:06",
-      "a": "ai",
-      "id": "KAN-080-RN47PY",
-      "op": "create",
-      "w": "S7030N",
-      "col": "backlog",
-      "title": "P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성",
-      "verbatim": "resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해",
-      "parent": null,
-      "short": "템플릿 조립 가능성(P5~P11)",
-      "purpose": "~/resume가 2026-09-01 보고한 상류 이슈 2차 P5~P11(템플릿이 자기 Canvas를 소유 · wrapper resolver 우회 · 선언 필드 미렌더 · estimateWidth가 스크립트를 안 봄 등)을 진단하고 WBS를 세워 해소한다",
-      "reason": "2.0.0에도 템플릿 64/65가 자기 Canvas를 소유하고 wrapper resolver를 거치는 템플릿이 0개이며 estimateWidth가 글자 수×0.55em이라, 소비자(~/resume 도식 45개 중 44개)가 템플릿을 버리고 atom 위에 중간층을 직접 짓고 있다. KAN-042·043은 1차(P1~P4·I1~I7)만 처리했다",
-      "goal": "템플릿을 큰 그림 안에 조각(<g>)으로 합성하고 Edge로 이을 수 있으며, 가이드의 wrapper 등록과 선언 필드가 템플릿에서도 렌더되고, 한글 라벨 폭이 과소평가되지 않는다. 내용 기반 크기 노드가 생긴다",
-      "memo": "보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다"
     }
   ],
   "waivers": [
