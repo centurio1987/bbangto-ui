@@ -6,6 +6,7 @@ import { NodeLabel } from '../internal/parts/NodeLabel';
 import { Tag } from '../internal/parts/Tag';
 import { vvar } from '../tokens/contract';
 import type { ArchiMateRelKind } from './ArchiMateDiagram';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type ArchiMateViewpoint = 'motivation' | 'strategy' | 'implementation';
 
@@ -158,3 +159,5 @@ export function ArchiMateViewpointDiagram({
 }
 
 ArchiMateViewpointDiagram.displayName = 'ArchiMateViewpointDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchiMateViewpointDiagram.vizBoxes = groupVizBoxes(ArchiMateViewpointDiagram);

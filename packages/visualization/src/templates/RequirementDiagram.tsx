@@ -7,6 +7,7 @@ import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface RequirementNodeSpec {
   id: string;
@@ -181,3 +182,5 @@ export function RequirementDiagram({
 }
 
 RequirementDiagram.displayName = 'RequirementDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+RequirementDiagram.vizBoxes = groupVizBoxes(RequirementDiagram);

@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface LineageNode {
   id: string;
@@ -95,3 +96,5 @@ export function DataLineage({
 }
 
 DataLineage.displayName = 'DataLineage';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+DataLineage.vizBoxes = groupVizBoxes(DataLineage);

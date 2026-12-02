@@ -11,6 +11,7 @@ import { relationLegendBox, type RelationLegendOption } from '../molecules/Legen
 import { relationEdgeProps, usedRelationKinds, type RelationKind } from '../atoms/relationKind';
 import type { NodeShape } from '../geometry/shapes';
 import type { EdgeRouting } from '../geometry/routing';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface ArchServiceSpec {
   id: string;
@@ -147,3 +148,5 @@ export function ArchitectureDiagram({
 }
 
 ArchitectureDiagram.displayName = 'ArchitectureDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchitectureDiagram.vizBoxes = groupVizBoxes(ArchitectureDiagram);

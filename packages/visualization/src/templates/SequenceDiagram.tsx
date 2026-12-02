@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { Lifeline } from '../internal/parts/Lifeline';
 import { Boundary } from '../internal/parts/Boundary';
 import { vvar } from '../tokens/contract';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type SeqMessageKind = 'sync' | 'async' | 'return' | 'create' | 'destroy';
 export type SeqFragmentKind = 'loop' | 'alt' | 'opt' | 'ref' | 'par';
@@ -103,8 +104,12 @@ export function SequenceDiagram({
     return `0 0 ${maxX} ${maxY}`;
   })();
 
+  // 참여자 머리 상자를 노드 위치 목록에 올린다 — 끼워 넣은(`as="group"`) 그림에서 바깥 Edge 가 `그룹id/참여자id` 로
+  // 머리에 닿는다(KAN-080). 안의 메시지는 점으로 그리므로 이 목록을 보지 않는다.
+  const heads = participants.map((p) => ({ id: p.id, x: p.x, y: lifelineY, width: p.width ?? 80, height: HEAD_HEIGHT }));
+
   return (
-    <Canvas data-viz-notation viewBox={autoViewBox} width={width} height={height} title={title} {...props}>
+    <Canvas data-viz-notation data={{ nodes: heads }} viewBox={autoViewBox} width={width} height={height} title={title} {...props}>
       {/* Fragments (behind lifelines) */}
       {fragments.map((f) => (
         <React.Fragment key={f.id}>
@@ -202,3 +207,5 @@ export function SequenceDiagram({
 }
 
 SequenceDiagram.displayName = 'SequenceDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+SequenceDiagram.vizBoxes = groupVizBoxes(SequenceDiagram);

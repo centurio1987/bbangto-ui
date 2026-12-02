@@ -11,6 +11,7 @@ import { relationLegendBox, type RelationLegendOption } from '../molecules/Legen
 import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
 import type { C4PersonSpec, C4SystemSpec, C4RelationshipSpec, C4BoundarySpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type { C4PersonSpec, C4SystemSpec, C4RelationshipSpec, C4BoundarySpec };
 
@@ -119,3 +120,5 @@ export function C4ContextDiagram({
 }
 
 C4ContextDiagram.displayName = 'C4ContextDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+C4ContextDiagram.vizBoxes = groupVizBoxes(C4ContextDiagram);

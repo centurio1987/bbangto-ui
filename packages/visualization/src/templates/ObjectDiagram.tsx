@@ -4,6 +4,7 @@ import type { CanvasProps } from '../atoms/Canvas';
 import { Edge } from '../internal/parts/Edge';
 import { ClassBox } from '../internal/parts/ClassBox';
 import { type EdgeLabelOffset } from '../atoms/Edge';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 /** 객체의 속성 값 하나 — 「속성 = 값」 으로 그린다. */
 export interface ObjectSlotSpec {
@@ -128,3 +129,5 @@ export function ObjectDiagram({
 }
 
 ObjectDiagram.displayName = 'ObjectDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ObjectDiagram.vizBoxes = groupVizBoxes(ObjectDiagram);

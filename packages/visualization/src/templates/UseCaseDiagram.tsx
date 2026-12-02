@@ -6,6 +6,7 @@ import { Edge } from '../internal/parts/Edge';
 import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { Boundary } from '../internal/parts/Boundary';
 import { ActorGlyph } from '../internal/parts/ActorGlyph';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface UseCaseActor {
   id: string;
@@ -119,3 +120,5 @@ export function UseCaseDiagram({
 }
 
 UseCaseDiagram.displayName = 'UseCaseDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+UseCaseDiagram.vizBoxes = groupVizBoxes(UseCaseDiagram);

@@ -7,6 +7,7 @@ import { Lane } from '../internal/parts/Lane';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type BPMNCollabEventKind = 'start' | 'end' | 'intermediate';
 export type BPMNCollabGatewayKind = 'exclusive' | 'parallel' | 'inclusive';
@@ -213,3 +214,5 @@ export function BPMNCollaborationDiagram({
 }
 
 BPMNCollaborationDiagram.displayName = 'BPMNCollaborationDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+BPMNCollaborationDiagram.vizBoxes = groupVizBoxes(BPMNCollaborationDiagram);

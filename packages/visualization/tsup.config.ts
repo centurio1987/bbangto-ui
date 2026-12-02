@@ -35,6 +35,8 @@ export default defineConfig({
     '!src/**/*.d.ts',
     '!src/typeMeta/jsdocSource.ts',
     '!src/typeMeta/jsdocTags.ts',
+    // 시험 재료(KAN-080) — 시험 여럿이 함께 쓰는 템플릿 재료라 배포물에 넣지 않는다.
+    '!src/internal/testing/**',
   ],
   format: ['esm'],
   splitting: true,

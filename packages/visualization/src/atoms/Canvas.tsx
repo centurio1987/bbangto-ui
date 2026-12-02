@@ -55,6 +55,19 @@ export function parseViewBox(viewBox: string | undefined): BBox | null {
   return { x: n[0]!, y: n[1]!, width: n[2]!, height: n[3]! };
 }
 
+/**
+ * `as="group"` 인 Canvas 가 `<g>` 를 옮기는 거리 — viewBox 의 왼쪽 위가 `x` · `y` 에 오게 한다. viewBox 가 없으면 원점이 온다.
+ * 템플릿의 `vizBoxes`(internal/templateBoxes)도 이 함수로 상자를 옮긴다 — 그린 자리와 상자가 갈리지 않게 한다.
+ */
+export function groupShift(
+  viewBox: string | undefined,
+  x: number | string | undefined,
+  y: number | string | undefined,
+): { dx: number; dy: number } {
+  const vb = parseViewBox(viewBox);
+  return { dx: Number(x ?? 0) - (vb?.x ?? 0), dy: Number(y ?? 0) - (vb?.y ?? 0) };
+}
+
 function buildRegistryFromData(nodes: NodeSpec[]): Record<string, BBox> {
   const reg: Record<string, BBox> = {};
   for (const n of nodes) {
@@ -139,7 +152,7 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
     const outer = useContext(CanvasContext);
     const group = as === 'group' && outer !== null;
     if (as === 'group' && outer === null) {
-      console.warn('[bbangto/diagram] Canvas as="group": 바깥 Canvas 가 없어 svg 로 그립니다');
+      console.warn('[bbangto/diagram] Canvas as="group" outside a Canvas; rendering <svg>');
     }
 
     const registry = useMemo<Record<string, BBox>>(
@@ -155,6 +168,14 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
     const descId = `${uid}-desc`;
     const hasTitle = Boolean(title);
     const hasDesc = Boolean(desc);
+    // 제목 · 설명과 그 이름표 — svg 로 그리든 <g> 로 그리든 같다.
+    const labelledBy = hasTitle ? [titleId, hasDesc ? descId : ''].filter(Boolean).join(' ') : undefined;
+    const heading = (
+      <>
+        {hasTitle && <title id={titleId}>{title}</title>}
+        {hasDesc && <desc id={descId}>{desc}</desc>}
+      </>
+    );
 
     const effectiveBg = vvar('canvas', 'bg');
 
@@ -163,25 +184,18 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
       const { x, y, preserveAspectRatio: _par, xmlns: _xmlns, ...gProps } = props;
       void _par;
       void _xmlns;
-      const vb = parseViewBox(viewBox);
-      const dx = Number(x ?? 0) - (vb?.x ?? 0);
-      const dy = Number(y ?? 0) - (vb?.y ?? 0);
+      const { dx, dy } = groupShift(viewBox, x, y);
       return (
         <CanvasContext.Provider value={ctxValue}>
           <g
             role="group"
-            aria-labelledby={
-              hasTitle
-                ? [titleId, hasDesc ? descId : ''].filter(Boolean).join(' ')
-                : undefined
-            }
+            aria-labelledby={labelledBy}
             transform={`translate(${dx} ${dy})`}
             style={style}
             data-bbangto-viz-group={typeof props.id === 'string' ? props.id : ''}
             {...(gProps as React.SVGAttributes<SVGGElement>)}
           >
-            {hasTitle && <title id={titleId}>{title}</title>}
-            {hasDesc && <desc id={descId}>{desc}</desc>}
+            {heading}
             {children}
           </g>
         </CanvasContext.Provider>
@@ -193,11 +207,7 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
         <svg
           ref={ref}
           role={accessible === 'structured' ? 'group' : 'img'}
-          aria-labelledby={
-            hasTitle
-              ? [titleId, hasDesc ? descId : ''].filter(Boolean).join(' ')
-              : undefined
-          }
+          aria-labelledby={labelledBy}
           viewBox={viewBox}
           width={width}
           height={height}
@@ -206,8 +216,7 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
           data-bbangto-viz-canvas-uid={uid}
           {...props}
         >
-          {hasTitle && <title id={titleId}>{title}</title>}
-          {hasDesc && <desc id={descId}>{desc}</desc>}
+          {heading}
           <defs>
             <Markers
               uid={uid}

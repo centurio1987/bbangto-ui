@@ -3,6 +3,7 @@ import { Canvas, type CanvasProps } from '../atoms/Canvas';
 import { MockupNode } from '../internal/parts/MockupNode';
 import { Edge } from '../internal/parts/Edge';
 import { EdgeLabel } from '../internal/parts/EdgeLabel';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface ScreenSpec {
   id: string;
@@ -87,3 +88,5 @@ export function ScreenFlow({
 }
 
 ScreenFlow.displayName = 'ScreenFlow';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ScreenFlow.vizBoxes = groupVizBoxes(ScreenFlow);

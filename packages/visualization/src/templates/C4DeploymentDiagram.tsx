@@ -13,6 +13,7 @@ import { C4ContainerNode } from './C4ContainerDiagram';
 import { labelTextWidth } from '../atoms/EdgeLabel';
 import { estimateWidth } from '../geometry/text';
 import { fitNestedBoxes, type NestBox, type NestItem, type NestRoom } from '../geometry/nesting';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 /**
  * C4 배포 노드 — 서버 · VM · 컨테이너 호스트 · 클라우드 영역처럼 컨테이너가 올라가는 곳. 다른 배포 노드 안에 들어갈 수 있다
@@ -212,3 +213,5 @@ export function C4DeploymentDiagram({
 }
 
 C4DeploymentDiagram.displayName = 'C4DeploymentDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+C4DeploymentDiagram.vizBoxes = groupVizBoxes(C4DeploymentDiagram);

@@ -10,6 +10,7 @@ import type { Point } from '../geometry/anchors';
 import type { NodeShape } from '../geometry/shapes';
 import type { EdgeRouting } from '../geometry/routing';
 import type { MarkerVariant } from '../atoms/Marker';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface FlowchartNodeSpec {
   id: string;
@@ -150,3 +151,5 @@ export function Flowchart({
 }
 
 Flowchart.displayName = 'Flowchart';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+Flowchart.vizBoxes = groupVizBoxes(Flowchart);

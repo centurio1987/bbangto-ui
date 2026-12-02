@@ -5,7 +5,7 @@ import * as Viz from '../../index';
  * 템플릿 · 패턴 · 분자 · Edge 재료 — 시험 여럿이 함께 쓴다(KAN-080).
  * - `templates/wrapperRouting.test.tsx`(S5): 그려진 원형이 가이드 wrapper 를 거치는가.
  * - `templates/embedGroup.test.tsx`(S8): 템플릿을 바깥 Canvas 안에 `as="group"` 으로 끼워 넣을 수 있는가.
- * 템플릿 · 패턴 폴더 밖에 두어 유형 메타 · 덮개 검사가 이 파일을 템플릿으로 세지 않는다. 빌드에는 들어가지 않는다(index 가 부르지 않는다).
+ * 템플릿 · 패턴 폴더 밖에 두어 유형 메타 · 덮개 검사가 이 파일을 템플릿으로 세지 않는다. 배포물에는 넣지 않는다(tsup.config.ts 의 entry 가 이 폴더를 뺀다).
  */
 
 export const RAW = Viz as unknown as Record<string, React.ComponentType<Record<string, unknown>>>;

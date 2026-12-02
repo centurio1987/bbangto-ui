@@ -156,6 +156,13 @@ describe('노드와 선을 그리는 템플릿은 그룹과 안 노드 상자를
     }
   });
 
+  it('다른 템플릿을 돌려주는 템플릿은 그 템플릿의 vizBoxes 를 따른다 — ZenUMLDiagram → SequenceDiagram', () => {
+    const fn = vizBoxesOf('ZenUMLDiagram');
+    expect(typeof fn).toBe('function');
+    const ids = fn!(embed('ZenUMLDiagram').props as Record<string, unknown>, {}).map((b) => b.id);
+    expect(ids).toEqual(['t', 't/u', 't/a']);
+  });
+
   it('그룹 id 가 없으면 상자를 올리지 않고 알린다', () => {
     const t = 'Flowchart';
     const fn = vizBoxesOf(t);

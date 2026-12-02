@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { NodeLabel } from '../internal/parts/NodeLabel';
 import { vvar } from '../tokens/contract';
 import { knowledgeSourcePath, bkmPath } from '../geometry/shapes';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type DMNNodeKind = 'decision' | 'inputData' | 'knowledgeSource' | 'bkm';
 export type DMNRequirementKind = 'information' | 'knowledge' | 'authority';
@@ -148,3 +149,5 @@ export function DMNDiagram({
 }
 
 DMNDiagram.displayName = 'DMNDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+DMNDiagram.vizBoxes = groupVizBoxes(DMNDiagram);

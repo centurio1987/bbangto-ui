@@ -10,6 +10,7 @@ import { relationEdgeProps, usedRelationKinds, type RelationKind } from '../atom
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
 import type { NodeShape } from '../geometry/shapes';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface TopologyZone {
   id: string;
@@ -124,3 +125,5 @@ export function NetworkTopology({
 }
 
 NetworkTopology.displayName = 'NetworkTopology';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+NetworkTopology.vizBoxes = groupVizBoxes(NetworkTopology);

@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { StateNode } from '../internal/parts/StateNode';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import type { StateVariant } from '../molecules/StateNode';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type { StateVariant };
 
@@ -126,3 +127,5 @@ export function StateDiagram({
 }
 
 StateDiagram.displayName = 'StateDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+StateDiagram.vizBoxes = groupVizBoxes(StateDiagram);

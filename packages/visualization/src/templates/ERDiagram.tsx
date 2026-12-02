@@ -6,6 +6,7 @@ import { EntityTable } from '../internal/parts/EntityTable';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import { erCardinalityMarker, type ERCardinality } from '../atoms/relationKind';
 import type { EntityAttribute } from '../molecules/EntityTable';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type { EntityAttribute };
 
@@ -138,3 +139,5 @@ export function ERDiagram({
 }
 
 ERDiagram.displayName = 'ERDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ERDiagram.vizBoxes = groupVizBoxes(ERDiagram);

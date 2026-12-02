@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { ClassBox } from '../internal/parts/ClassBox';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import { classRelationshipLineStyle, type ClassRelationshipKind } from '../atoms/relationKind';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface ClassSpec {
   id: string;
@@ -131,3 +132,5 @@ export function ClassDiagram({
 }
 
 ClassDiagram.displayName = 'ClassDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ClassDiagram.vizBoxes = groupVizBoxes(ClassDiagram);

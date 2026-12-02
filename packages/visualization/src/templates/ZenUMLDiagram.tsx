@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { SequenceDiagram } from './SequenceDiagram';
 import type { SequenceDiagramProps, SequenceDiagramData } from './SequenceDiagram';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type { SequenceDiagramData as ZenUMLDiagramData };
 
@@ -21,3 +22,5 @@ export function ZenUMLDiagram({ title = 'ZenUML Diagram', ...props }: ZenUMLDiag
 }
 
 ZenUMLDiagram.displayName = 'ZenUMLDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 상자 — 돌려주는 SequenceDiagram 의 `vizBoxes` 를 따른다(KAN-080). */
+ZenUMLDiagram.vizBoxes = groupVizBoxes(ZenUMLDiagram);

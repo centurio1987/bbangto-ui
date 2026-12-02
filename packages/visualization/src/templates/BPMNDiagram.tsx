@@ -7,6 +7,7 @@ import { NodeLabel } from '../internal/parts/NodeLabel';
 import { Lane } from '../internal/parts/Lane';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import { vvar } from '../tokens/contract';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type BPMNEventKind = 'start' | 'end' | 'intermediate';
 export type BPMNGatewayKind = 'exclusive' | 'parallel' | 'inclusive' | 'event';
@@ -248,3 +249,5 @@ export function BPMNDiagram({
 }
 
 BPMNDiagram.displayName = 'BPMNDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+BPMNDiagram.vizBoxes = groupVizBoxes(BPMNDiagram);

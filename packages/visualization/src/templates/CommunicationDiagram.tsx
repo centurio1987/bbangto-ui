@@ -5,6 +5,7 @@ import { Edge } from '../internal/parts/Edge';
 import { ClassBox } from '../internal/parts/ClassBox';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 /** 메시지를 주고받는 객체 — 「이름 : 클래스」 상자 */
 export interface CommunicationObjectSpec {
@@ -178,3 +179,5 @@ export function CommunicationDiagram({
 }
 
 CommunicationDiagram.displayName = 'CommunicationDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+CommunicationDiagram.vizBoxes = groupVizBoxes(CommunicationDiagram);

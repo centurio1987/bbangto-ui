@@ -7,6 +7,7 @@ import { NodeLabel } from '../internal/parts/NodeLabel';
 import { type EdgeLabelOffset } from '../atoms/Edge';
 import type { EdgeRouting } from '../geometry/routing';
 import type { MarkerVariant } from '../atoms/Marker';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface BlockNodeSpec {
   id: string;
@@ -120,3 +121,5 @@ export function BlockDiagram({
 }
 
 BlockDiagram.displayName = 'BlockDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+BlockDiagram.vizBoxes = groupVizBoxes(BlockDiagram);

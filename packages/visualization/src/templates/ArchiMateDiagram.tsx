@@ -9,6 +9,7 @@ import { vvar } from '../tokens/contract';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
 import type { VisualizationFoundation } from '../tokens/types';
 import { useVizFoundation } from '../styleGuide/VisualizationStyleGuideProvider';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type ArchiMateLayer = 'business' | 'application' | 'technology';
 
@@ -74,6 +75,53 @@ function relDash(kind?: ArchiMateRelKind): string | undefined {
 }
 
 /**
+ * 요소 상자 · 이름 · 꼬리표. 층 면 위 글자색을 고르려고 가이드 foundation 을 읽으므로(훅) 템플릿 본체가 아니라 이 부품이 그린다 —
+ * 본체가 훅을 부르지 않아야 끼워 넣은(`as="group"`) 그림의 상자를 `vizBoxes` 가 렌더 밖에서 낼 수 있다(KAN-080).
+ */
+function ArchiMateElements({ elements, layer }: { elements: ArchiMateElementSpec[]; layer: ArchiMateDiagramProps['layer'] }) {
+  const foundation = useVizFoundation();
+  const layerFill = vvar('palette', LAYER_PALETTE[layer]);
+  // 35% 면은 미리 낸 --bbangto-viz-on-* 로는 맞출 수 없어 그 면으로 글자색을 고른다(KAN-061).
+  const layerInk = pickOnInk(
+    foundation,
+    surfacesFor(foundation, foundation.palette[LAYER_PALETTE[layer]], LAYER_FILL_OPACITY),
+  );
+  const tagY = (e: ArchiMateElementSpec) => e.y + e.height - 8;
+  return (
+    <>
+      {elements.map((e) => (
+        <React.Fragment key={e.id}>
+          <Node
+            id={e.id}
+            x={e.x}
+            y={e.y}
+            width={e.width}
+            height={e.height}
+            shape="rect"
+            fill={e.fill ?? layerFill}
+            // Node 의 style 은 바깥 <g> 에 붙고 fill-opacity 는 도형으로 상속된다. 명시한 fill 은 불투명 그대로
+            style={e.fill ? undefined : { fillOpacity: LAYER_FILL_OPACITY }}
+            strokeWidth={1.5}
+            data-bbangto-viz-archimate-element
+          />
+          <NodeLabel
+            x={e.x}
+            y={e.y + e.height / 2 - 6}
+            width={e.width}
+            title={e.name}
+            fontSize={12}
+            fill={e.fill ? vvar('edge', 'stroke') : layerInk}
+          />
+          {e.kind && (
+            <Tag x={e.x + e.width / 2} y={tagY(e)} label={e.kind} fill={e.fill ? vvar('edge', 'stroke') : layerInk} />
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
+/**
  * @vizType VT-120 ArchiMate Layered View · A. 엔지니어링/소프트웨어 · dataShape: relationship, hierarchy · 구조: nested, relational
  * @useWhen 비즈니스·애플리케이션·기술 계층을 통합한 EA 뷰를 표현할 때
  * @useWhen 레이어 밴드로 계층을 구분할 때
@@ -90,7 +138,6 @@ export function ArchiMateDiagram({
   title = 'ArchiMate Diagram',
   ...props
 }: ArchiMateDiagramProps) {
-  const foundation = useVizFoundation();
   if (children) {
     return (
       <Canvas data-viz-notation viewBox={viewBox} width={width} height={height} title={title} {...props}>
@@ -111,14 +158,6 @@ export function ArchiMateDiagram({
     return `0 0 ${maxX} ${maxY}`;
   })();
 
-  const layerFill = vvar('palette', LAYER_PALETTE[layer]);
-  // 35% 면은 미리 낸 --bbangto-viz-on-* 로는 맞출 수 없어 그 면으로 글자색을 고른다(KAN-061).
-  const layerInk = pickOnInk(
-    foundation,
-    surfacesFor(foundation, foundation.palette[LAYER_PALETTE[layer]], LAYER_FILL_OPACITY),
-  );
-  const tagY = (e: ArchiMateElementSpec) => e.y + e.height - 8;
-
   return (
     <Canvas
       data-viz-notation
@@ -130,34 +169,7 @@ export function ArchiMateDiagram({
       {...props}
     >
       <g data-bbangto-viz-archimate-layer={layer}>
-        {elements.map((e) => (
-          <React.Fragment key={e.id}>
-            <Node
-              id={e.id}
-              x={e.x}
-              y={e.y}
-              width={e.width}
-              height={e.height}
-              shape="rect"
-              fill={e.fill ?? layerFill}
-              // Node 의 style 은 바깥 <g> 에 붙고 fill-opacity 는 도형으로 상속된다. 명시한 fill 은 불투명 그대로
-              style={e.fill ? undefined : { fillOpacity: LAYER_FILL_OPACITY }}
-              strokeWidth={1.5}
-              data-bbangto-viz-archimate-element
-            />
-            <NodeLabel
-              x={e.x}
-              y={e.y + e.height / 2 - 6}
-              width={e.width}
-              title={e.name}
-              fontSize={12}
-              fill={e.fill ? vvar('edge', 'stroke') : layerInk}
-            />
-            {e.kind && (
-              <Tag x={e.x + e.width / 2} y={tagY(e)} label={e.kind} fill={e.fill ? vvar('edge', 'stroke') : layerInk} />
-            )}
-          </React.Fragment>
-        ))}
+        <ArchiMateElements elements={elements} layer={layer} />
         {relationships.map((r) => (
           <Edge
             key={r.id}
@@ -174,6 +186,8 @@ export function ArchiMateDiagram({
 }
 
 ArchiMateDiagram.displayName = 'ArchiMateDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchiMateDiagram.vizBoxes = groupVizBoxes(ArchiMateDiagram);
 
 // ──────────────────────────────────────────────────────────────────────
 // Layer-specific convenience components
@@ -192,6 +206,8 @@ export function ArchiMateBusinessDiagram(props: ArchiMateLayerDiagramProps) {
   return <ArchiMateDiagram layer="business" title={props.title ?? 'ArchiMate Business'} {...props} />;
 }
 ArchiMateBusinessDiagram.displayName = 'ArchiMateBusinessDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchiMateBusinessDiagram.vizBoxes = groupVizBoxes(ArchiMateBusinessDiagram);
 
 /**
  * @vizType VT-120 ArchiMate Layered View · A. 엔지니어링/소프트웨어 · dataShape: relationship, hierarchy · 구조: nested, relational
@@ -204,6 +220,8 @@ export function ArchiMateApplicationDiagram(props: ArchiMateLayerDiagramProps) {
   return <ArchiMateDiagram layer="application" title={props.title ?? 'ArchiMate Application'} {...props} />;
 }
 ArchiMateApplicationDiagram.displayName = 'ArchiMateApplicationDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchiMateApplicationDiagram.vizBoxes = groupVizBoxes(ArchiMateApplicationDiagram);
 
 /**
  * @vizType VT-120 ArchiMate Layered View · A. 엔지니어링/소프트웨어 · dataShape: relationship, hierarchy · 구조: nested, relational
@@ -216,3 +234,5 @@ export function ArchiMateTechnologyDiagram(props: ArchiMateLayerDiagramProps) {
   return <ArchiMateDiagram layer="technology" title={props.title ?? 'ArchiMate Technology'} {...props} />;
 }
 ArchiMateTechnologyDiagram.displayName = 'ArchiMateTechnologyDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+ArchiMateTechnologyDiagram.vizBoxes = groupVizBoxes(ArchiMateTechnologyDiagram);

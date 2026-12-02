@@ -10,6 +10,7 @@ import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
 import type { EntityAttribute } from '../molecules/EntityTable';
 import type { C4RelationshipSpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type C4CodeElementKind = 'class' | 'entity' | 'generic';
 
@@ -134,3 +135,5 @@ export function C4CodeDiagram({
 }
 
 C4CodeDiagram.displayName = 'C4CodeDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+C4CodeDiagram.vizBoxes = groupVizBoxes(C4CodeDiagram);

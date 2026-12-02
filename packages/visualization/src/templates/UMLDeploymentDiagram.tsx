@@ -15,6 +15,7 @@ import { resolveLabelFont } from '../tokens/labelFont';
 import { labelTextWidth } from '../atoms/EdgeLabel';
 import { estimateWidth, wrapText } from '../geometry/text';
 import { fitNestedBoxes, type NestBox, type NestRoom } from '../geometry/nesting';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface UMLDeploymentNodeSpec {
   id: string;
@@ -275,3 +276,5 @@ export function UMLDeploymentDiagram({
 }
 
 UMLDeploymentDiagram.displayName = 'UMLDeploymentDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+UMLDeploymentDiagram.vizBoxes = groupVizBoxes(UMLDeploymentDiagram);

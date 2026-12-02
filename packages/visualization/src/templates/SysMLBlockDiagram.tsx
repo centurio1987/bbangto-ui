@@ -4,6 +4,7 @@ import type { CanvasProps } from '../atoms/Canvas';
 import { Edge } from '../internal/parts/Edge';
 import { ClassBox } from '../internal/parts/ClassBox';
 import type { MarkerVariant } from '../atoms/Marker';
+import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface SysMLBlockSpec {
   id: string;
@@ -128,3 +129,5 @@ export function SysMLBlockDiagram({
 }
 
 SysMLBlockDiagram.displayName = 'SysMLBlockDiagram';
+/** 끼워 넣은(`as="group"`) 그림의 그룹 · 안 노드 상자를 바깥 Canvas 에 올린다(KAN-080). */
+SysMLBlockDiagram.vizBoxes = groupVizBoxes(SysMLBlockDiagram);
