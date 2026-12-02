@@ -42,10 +42,17 @@
   - 목표: 템플릿을 큰 그림 안에 조각(<g>)으로 넣고 Edge 로 이을 수 있으며, 가이드의 wrapper 등록이 템플릿에서도 렌더되고, 한글 라벨 폭이 실제보다 작게 나오지 않는다. 내용 기반 크기 노드가 생긴다
   - 메모: 보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다
   - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (0/11 · 최근 12-02)
+  - 계획 리포트: KANBAN/reports/KAN-080-RN47PY.report.html (최신 아님)
   - 원문:
     ```text
     resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해
     ```
+- `KAN-085-XNM659` viz 템플릿이 내용 크기를 캔버스에 맞춘다 — 캔버스를 넘는 템플릿(Statistics 카드 등) — 생성:ai · 최종:ai · 갱신:2026-12-02
+  - 짧은 제목: 템플릿 내용 크기 맞추기
+  - 목적: 내용이 캔버스 크기를 넘는 viz 템플릿이 캔버스에 맞춰 그려지게 한다
+  - 이유: publish-report 가 넘침 가드에 걸리면 height 를 손으로 늘려 피하고 있고, 이 일을 KAN-080 의 몫으로 적었지만 KAN-080 은 정할 것 4 에서 따로 두기로 했다
+  - 목표: 템플릿 내용이 캔버스 밖으로 넘치지 않고, 넘침 가드에 걸리지 않는다
+  - 메모: 근거: ~/.claude/skills/publish-report/SKILL.md:165 「일부 viz 템플릿은 내용 크기를 캔버스에 맞추지 않는다(예: Statistics 카드)」 · 2026-12-02 KAN-080 계획 승인 때 정할 것 4(별도 카드로 둠)를 추천대로 받음 · 어느 템플릿이 넘치는지 세지 않았다
 
 ## 할 일
 

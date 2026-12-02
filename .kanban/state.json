@@ -1,6 +1,6 @@
 {
-  "next_id": 85,
-  "next_seq": 352,
+  "next_id": 86,
+  "next_seq": 353,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -1944,6 +1944,26 @@
         "apps/storybook/src/stories/visualization/NodeWrapperFillGate.stories.tsx",
         ".changeset/**"
       ]
+    },
+    "KAN-085-XNM659": {
+      "col": "backlog",
+      "title": "viz 템플릿이 내용 크기를 캔버스에 맞춘다 — 캔버스를 넘는 템플릿(Statistics 카드 등)",
+      "verbatim": "",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-02",
+      "title_hash": "66c9a4ebede1c65342d4c779297efb0f1dbcd07c",
+      "verbatim_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "short": "템플릿 내용 크기 맞추기",
+      "short_hash": "41d11177b4fe99764f4b1e78cfe35f276792e2db",
+      "purpose": "내용이 캔버스 크기를 넘는 viz 템플릿이 캔버스에 맞춰 그려지게 한다",
+      "purpose_hash": "7fb9545488b21bd208e5d3a6bfb179b8b6185647",
+      "reason": "publish-report 가 넘침 가드에 걸리면 height 를 손으로 늘려 피하고 있고, 이 일을 KAN-080 의 몫으로 적었지만 KAN-080 은 정할 것 4 에서 따로 두기로 했다",
+      "reason_hash": "7146c7e5ad7c7a8634055fdfb1af4ad158c26c7a",
+      "goal": "템플릿 내용이 캔버스 밖으로 넘치지 않고, 넘침 가드에 걸리지 않는다",
+      "goal_hash": "8dee4c701d28c8beb6d43fea0de33981f484a6a9",
+      "memo": "근거: ~/.claude/skills/publish-report/SKILL.md:165 「일부 viz 템플릿은 내용 크기를 캔버스에 맞추지 않는다(예: Statistics 카드)」 · 2026-12-02 KAN-080 계획 승인 때 정할 것 4(별도 카드로 둠)를 추천대로 받음 · 어느 템플릿이 넘치는지 세지 않았다",
+      "memo_hash": "bebdcb75a7a2e81b2e6255fb3e0c302c8ed7dd29"
     }
   },
   "order": [
@@ -2034,9 +2054,27 @@
     "KAN-082.4-FSH2T1",
     "KAN-082.5-WPS4DX",
     "KAN-082-MD50S0",
-    "KAN-084-QGNC19"
+    "KAN-084-QGNC19",
+    "KAN-085-XNM659"
   ],
   "recent": [
+    {
+      "seq": 352,
+      "t": "2026-12-02T23:10",
+      "a": "ai",
+      "id": "KAN-085-XNM659",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "viz 템플릿이 내용 크기를 캔버스에 맞춘다 — 캔버스를 넘는 템플릿(Statistics 카드 등)",
+      "verbatim": "",
+      "parent": null,
+      "short": "템플릿 내용 크기 맞추기",
+      "purpose": "내용이 캔버스 크기를 넘는 viz 템플릿이 캔버스에 맞춰 그려지게 한다",
+      "reason": "publish-report 가 넘침 가드에 걸리면 height 를 손으로 늘려 피하고 있고, 이 일을 KAN-080 의 몫으로 적었지만 KAN-080 은 정할 것 4 에서 따로 두기로 했다",
+      "goal": "템플릿 내용이 캔버스 밖으로 넘치지 않고, 넘침 가드에 걸리지 않는다",
+      "memo": "근거: ~/.claude/skills/publish-report/SKILL.md:165 「일부 viz 템플릿은 내용 크기를 캔버스에 맞추지 않는다(예: Statistics 카드)」 · 2026-12-02 KAN-080 계획 승인 때 정할 것 4(별도 카드로 둠)를 추천대로 받음 · 어느 템플릿이 넘치는지 세지 않았다"
+    },
     {
       "seq": 351,
       "t": "2026-12-02T22:21",
@@ -2619,22 +2657,6 @@
       "field": "memo",
       "before": "소비 측 계획: ~/.claude/plans/publish-report-skill.md M5(정적 렌더 전환). core가 런타임 주입하는 스타일이 더 있는지(motion/keyframes.ts 외) 확인 안 함. ExternalFonts는 'none' 모드가 있어 대상 아님. 2026-10-23 확인: visualization/src/index.ts 는 contractCss 를 export 하지 않는다",
       "after": "범위 확장(2026-10-27, 소비 측 시험 결과): visualization(contract·reduced-motion) · core(motion-keyframes, MOTION_CSS는 이미 export지만 style id 없음) · style-guide-catalog(모티프 53개 preset, motifCssOf 비공개·id 없음) · visualization-style-guide-catalog(모티프 18개 preset, useVizMotifStyle). 근거: ~/.claude/plans/publish-report-skill.md 「M5 착수: 정적 렌더 시험 결과」 · ~/.claude/skills/publish-report/.work/ssr-probe.ts"
-    },
-    {
-      "seq": 305,
-      "t": "2026-10-27T19:03",
-      "a": "ai",
-      "id": "KAN-081-33245K",
-      "op": "brief",
-      "w": "S7030N",
-      "fields": {
-        "purpose": "런타임에만 주입되는 스타일시트(viz 계약·감속, core 키프레임, UI·viz 카탈로그 모티프)를 {id, css} 목록으로 export해, renderToStaticMarkup 결과에 붙이면 브라우저 마운트와 같은 정적 HTML이 나오게 한다",
-        "goal": "네 패키지가 정적 스타일 목록을 export하고, 그 목록이 런타임 주입과 같다는 것을 테스트가 보증한다. 소비자가 Playwright 없이 결정적인 HTML을 만든다"
-      },
-      "before": {
-        "purpose": "visualization(필요하면 core도)이 런타임에 useInsertionEffect로 주입하는 계약·모티프 스타일시트를 문자열로 export해, renderToStaticMarkup 결과에 붙이면 색·선이 칠해진 정적 HTML이 나오게 한다",
-        "goal": "export된 CSS와 renderToStaticMarkup으로 구운 HTML이 브라우저 마운트 직렬화 결과와 같은 그림을 낸다. 소비자가 Playwright 없이 결정적인 HTML을 만든다"
-      }
     }
   ],
   "waivers": [
