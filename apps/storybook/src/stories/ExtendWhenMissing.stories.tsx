@@ -155,10 +155,13 @@ export const VizOutsideProvider: Story = {
         await expect(getComputedStyle(s).stroke).toBe('none');
       }
 
-      // 이름표 글자도 검정이라 검은 도형 위에서 읽히지 않는다
-      const labels = Array.from(svg.querySelectorAll('[data-bbangto-viz-node-label] text'));
+      // 이름표 글자도 검정이라 검은 도형 위에서 읽히지 않는다. 이름표는 셋이고, 한글 이름은 두 줄로 나뉠 수 있어
+      // 줄(<text>)이 아니라 이름표 묶음을 센다(KAN-080 — 한글 폭을 1em 으로 센다)
+      const labels = Array.from(svg.querySelectorAll('[data-bbangto-viz-node-label]'));
       await expect(labels).toHaveLength(3);
-      for (const t of labels) await expect(getComputedStyle(t).fill).toBe('rgb(0, 0, 0)');
+      for (const t of svg.querySelectorAll('[data-bbangto-viz-node-label] text')) {
+        await expect(getComputedStyle(t).fill).toBe('rgb(0, 0, 0)');
+      }
 
       // 엣지 선은 그려지지 않는다. 화살촉 마커는 따로 칠해져 검은 삼각형만 남는다
       const edges = Array.from(svg.querySelectorAll('path[data-bbangto-viz-edge]'));

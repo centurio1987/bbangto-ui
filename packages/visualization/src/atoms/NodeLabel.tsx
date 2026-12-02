@@ -81,10 +81,11 @@ export const NodeLabel = React.forwardRef<SVGGElement, NodeLabelProps>(
     let titleLines: string[];
     if (mode === 'wrap') {
       titleLines = wrapTextBy(title, box.width - 8, widthOf, effectiveMaxLines);
-      // 세로 여유 때문에 줄을 줄였고 그 바람에 뒤쪽 낱말이 빠졌으면 말줄임으로 드러낸다.
+      // 세로 여유 때문에 줄을 줄였고 그 바람에 뒤쪽 글자가 빠졌으면 말줄임으로 드러낸다.
       // (height를 주지 않은 종전 호출은 이 분기에 들어오지 않는다 — 동작 불변.)
-      const dropped =
-        height !== undefined && titleLines.join(' ') !== title.trim().replace(/\s+/g, ' ');
+      // 빈칸을 빼고 견준다 — 공백 없는 한글 어절은 글자 단위로 나뉘어 줄을 이어도 빈칸이 원문과 다르다(KAN-080).
+      const bare = (s: string) => s.replace(/\s+/g, '');
+      const dropped = height !== undefined && bare(titleLines.join('')) !== bare(title);
       if (dropped) {
         let last = `${titleLines[titleLines.length - 1]}…`;
         while (last.length > 1 && widthOf(last) > box.width - 8) {

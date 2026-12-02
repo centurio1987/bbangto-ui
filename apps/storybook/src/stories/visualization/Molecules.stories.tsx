@@ -14,7 +14,10 @@ import {
   EntityTable,
   C4Box,
   MockupNode,
+  AutoSizeNode,
+  Edge,
   LegendBlock,
+  type NodeShape,
   RELATION_KINDS,
   RELATION_KIND_NAMES,
   RELATION_LINE_STYLES,
@@ -289,5 +292,68 @@ export const LegendBlockAllKinds: Story = {
         start: true,
       });
     }
+  },
+};
+
+// ──────────────────────────────────────────────
+// 크기를 받지 않는 노드 — 내용으로 크기를 정하고 Edge 가 잇는다 (KAN-080 S4)
+// ──────────────────────────────────────────────
+const AUTO_NODES: { id: string; title: string; subtitle?: string; shape: NodeShape }[] = [
+  { id: 'gw', title: 'API Gateway', subtitle: 'Kong 3.6', shape: 'rect' },
+  { id: 'order', title: '주문 서비스', shape: 'rounded' },
+  { id: 'pay', title: '결제 서비스 데이터베이스 연동 모듈', shape: 'stadium' },
+  { id: 'ok', title: '승인됐나?', shape: 'diamond' },
+  { id: 'db', title: '주문 데이터베이스', subtitle: 'PostgreSQL 16', shape: 'cylinder' },
+  { id: 'notify', title: '알림 발송', shape: 'hexagon' },
+  { id: 'done', title: '완료', shape: 'ellipse' },
+];
+
+export const AutoSizeNodeFitsContent: Story = {
+  render: () => (
+    <Canvas viewBox="0 0 900 460" width={900} height={460} title="AutoSizeNode">
+      {AUTO_NODES.map((n, i) => (
+        <AutoSizeNode
+          key={n.id}
+          id={n.id}
+          x={20 + (i % 4) * 220}
+          y={30 + Math.floor(i / 4) * 220}
+          title={n.title}
+          subtitle={n.subtitle}
+          shape={n.shape}
+          maxWidth={190}
+        />
+      ))}
+      {AUTO_NODES.slice(1).map((n, i) => (
+        <Edge key={n.id} from={AUTO_NODES[i]!.id} to={n.id} />
+      ))}
+    </Canvas>
+  ),
+  play: async ({ canvasElement }) => {
+    await document.fonts.ready;
+    // 1. Edge 가 크기 노드를 찾았다 — 못 찾으면 Edge 는 아무것도 그리지 않는다
+    const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
+    await expect(edges.length).toBe(AUTO_NODES.length - 1);
+
+    // 2. 글자 상자의 네 꼭짓점이 노드 도형의 칠한 영역 안에 있다
+    const outside: string[] = [];
+    for (const g of canvasElement.querySelectorAll('[data-bbangto-viz-molecule="auto-size"]')) {
+      const shape = g.querySelector('[data-bbangto-viz-node-shape]') as SVGGeometryElement;
+      for (const t of g.querySelectorAll('text')) {
+        const b = (t as SVGTextElement).getBBox();
+        const corners: [number, number][] = [
+          [b.x + 0.5, b.y + 0.5],
+          [b.x + b.width - 0.5, b.y + 0.5],
+          [b.x + b.width - 0.5, b.y + b.height - 0.5],
+          [b.x + 0.5, b.y + b.height - 0.5],
+        ];
+        if (corners.some(([x, y]) => !shape.isPointInFill(new DOMPoint(x, y)))) {
+          outside.push(`${g.getAttribute('data-bbangto-viz-molecule-id')} 「${t.textContent}」`);
+        }
+      }
+    }
+    await expect(outside).toEqual([]);
+
+    // 3. 말줄임 없이 제목이 다 나온다
+    await expect([...canvasElement.querySelectorAll('text')].some((t) => t.textContent?.includes('…'))).toBe(false);
   },
 };

@@ -1,5 +1,5 @@
 export { Canvas } from './Canvas';
-export type { CanvasProps } from './Canvas';
+export type { CanvasProps, VizBox, VizBoxesContext, VizBoxesFn } from './Canvas';
 
 export { Node } from './Node';
 export type { NodeProps, NodeShape } from './Node';

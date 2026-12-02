@@ -13,6 +13,8 @@ export { DecisionNode } from './DecisionNode';
 export type { DecisionNodeProps } from './DecisionNode';
 export { ProcessNode } from './ProcessNode';
 export type { ProcessNodeProps } from './ProcessNode';
+export { AutoSizeNode } from './AutoSizeNode';
+export type { AutoSizeNodeProps } from './AutoSizeNode';
 export { ClassBox } from './ClassBox';
 export type { ClassBoxProps } from './ClassBox';
 export { StateNode } from './StateNode';
