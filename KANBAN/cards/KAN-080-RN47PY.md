@@ -106,7 +106,7 @@ P5 를 고치면 그림이 바뀐다. 카탈로그 가이드 30종이 모두 Nod
 <!-- `S<n>`은 고정 id — 이름을 바꾸지 않는다. 체크 상태는 doc-step 이 갱신한다. -->
 - [x] `S1` 글자 폭 시험을 먼저 쓴다 — viz vitest 에 폭 어림 단위 시험(한글 · 한자 · 가나는 1em 이상, 공백 없는 한글 어절이 폭을 넘으면 `wrapText` 가 나눈다, 같은 글자를 재는 함수가 하나뿐이다)과, Storybook play 에서 한글 · 라틴 · 섞인 표본을 `getComputedTextLength` 로 재어 어림이 실제 폭 이상인지 보는 시험을 둔다. 완료 기준: 지금 계산(글자 수 × 0.55em)에서 한글 표본이 빨갛게 실패한다
 - [x] `S2` 글자 폭 계산을 `geometry/text.ts` 하나로 모은다 — `estimateWidth` 가 스크립트를 보고 `wrapText` 가 넘치는 어절을 글자 단위로 나눈다. EdgeLabel `labelTextWidth`(연결선 라벨 · 끝 라벨) · 배포 템플릿 둘 · MilestoneMarker · GeoMap 이 이 함수를 부른다(NodeLabel 은 이미 부른다). 글자 수 × 상수로 폭을 세는 곳이 `text.ts` 밖에 없는지 보는 정적 검사를 더한다. 완료 기준: S1 시험과 정적 검사가 초록이고, 바뀐 그림의 스토리 이름을 수행 내역에 적는다
-- [ ] `S3` 측정기 주입 — `VisualizationStyleGuideProvider` 가 글자 폭을 재는 함수를 받아 컨텍스트로 내리고, 폭을 재는 부품(NodeLabel · EdgeLabel · Edge 끝 라벨)이 그 값을 쓴다. 없으면 S2 의 어림이다. 시험을 먼저 쓴다. 완료 기준: 주입한 함수의 값으로 줄바꿈 · 라벨 바탕 폭이 바뀌는 시험이 초록이다
+- [x] `S3` 측정기 주입 — `VisualizationStyleGuideProvider` 가 글자 폭을 재는 함수를 받아 컨텍스트로 내리고, 폭을 재는 부품(NodeLabel · EdgeLabel · Edge 끝 라벨)이 그 값을 쓴다. 없으면 S2 의 어림이다. 시험을 먼저 쓴다. 완료 기준: 주입한 함수의 값으로 줄바꿈 · 라벨 바탕 폭이 바뀌는 시험이 초록이다
 - [ ] `S4` 내용 기반 크기 노드와 Canvas 등록 확장 — 제목 · 부제 · 모양으로 같은 안쪽 여백의 크기를 내는 순수 함수와 크기를 받지 않는 노드 분자를 더하고, Canvas 가 자식 타입의 정적 `vizBoxes(props)` 로 registry 를 채운다. 시험(크기 함수 · Edge 가 크기 노드에 닿는가)과 스토리 play 를 먼저 쓴다. 묶음 1 변경셋. 완료 기준: 시험과 스토리가 초록이고, 서버 렌더에서 Edge 가 「not found in registry」 경고 없이 크기 노드에 닿는다
 - [ ] `S5` wrapper 경유 시험을 먼저 쓴다 — wrapper 를 등록한 가이드 안에서 템플릿 전부를 서버 렌더해, 그 템플릿이 그리는 원형(Node · EdgeLabel · Tag · ClassBox · EntityTable 과 분자)의 wrapper 표시가 나오는지 본다. 템플릿 · 분자 · Edge 가 원형을 직접 그리는 곳이 없는지 보는 정적 검사를 더한다. 완료 기준: 지금 코드에서 템플릿 이름으로 빨갛게 실패한다
 - [ ] `S6` 이름으로 wrapper 를 찾는 대리 부품을 두고 템플릿 · 분자 · Edge 가 그것을 부르게 바꾼다 — 원형 export 는 그대로다. 완료 기준: S5 시험과 정적 검사가 초록이고, Provider 밖이나 wrapper 없는 가이드에서는 지금 그림과 같다
@@ -143,3 +143,6 @@ P5 를 고치면 그림이 바뀐다. 카탈로그 가이드 30종이 모두 Nod
 - 2026-12-02T23:14 · s:2f5bc02a · S2 doing — 시작
 - 2026-12-02T23:33 · s:2f5bc02a · S2 done — 완료
 - 2026-12-02T23:33 · s:2f5bc02a — S2 — 폭 계산을 text.ts 하나로 모음. viz 단위 506 · viz 스토리 177 초록. 바뀐 그림(전후 Storybook viz 스토리 327개 svg 비교): Atoms/Node Label Modes(말줄임 앞 빈칸 빠짐) · Atoms/Strong Face Ink Follows Guide · Patterns/Timeline Roadmap Horizontal · Templates/Dash Gate/Pattern Lines · Paint Gate 둘(기간 배지가 라틴에서 52→45로 좁아짐) · Patterns/Geo Map Basic(소수점 끝자리만). S1 단위 시험의 연결선 라벨 기대값은 KAN-082 가 고정한 값(라틴 0.6em)에 맞춰 고침. 주의: dist 를 다시 빌드한 뒤에는 apps/storybook/node_modules/.cache/storybook 을 지워야 pnpm test 가 새 dist 를 읽는다
+- 2026-12-02T23:33 · s:2f5bc02a · S3 doing — 시작
+- 2026-12-02T23:35 · s:2f5bc02a · S3 done — 완료
+- 2026-12-02T23:35 · s:2f5bc02a — S3 — 측정기 주입. 시험 8건(구현 전 6건 실패) 초록, viz 단위 514 초록. 측정기가 없을 때는 같은 어림을 부르므로 그림이 바뀌지 않는다
