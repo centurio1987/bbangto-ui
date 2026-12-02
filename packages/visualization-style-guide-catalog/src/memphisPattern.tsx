@@ -18,6 +18,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Memphis_Pattern_01 — 80s 멤피스 포스트모던 패턴(지그재그·도트·스퀴글 테라조 콘페티 + 하드 오프셋 섀도).
@@ -252,6 +253,7 @@ function MemphisPatternNode({ children, ...rest }: NodeProps) {
         <Node {...rest} fill={vvar('ext', 'shadow')} stroke="none" strokeWidth={0} />
       </g>
       {/* (2) 실 도형 — 멤피스 플랫 솔리드 채움 + 잉크 볼드 윤곽. */}
+      <NodeUnderlay {...rest} />
       <Node {...rest} fill={fill} strokeWidth={rest.strokeWidth ?? 1.8} />
       {/* (3) 콘페티 오버레이 — 같은 도형을 멤피스 <pattern>으로 채워 도형 위에만(장식, aria-hidden, 텍스트 없음). */}
       <g data-viz-memphis="" aria-hidden="true">

@@ -14,6 +14,7 @@ import {
   type VizWrapperComponents,
 } from '@centurio1987/bbangto-ui-visualization';
 import { makeVizShowcase } from './_showcase';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Blueprint_Technical_01 — 기존 diagram 패키지의 blueprintTheme 시각 언어를
@@ -166,6 +167,7 @@ function BlueprintNode(props: NodeProps) {
         strokeDasharray="3 3"
         data-viz-wrapper-ghost=""
       />
+      <NodeUnderlay {...props} />
       <Node {...props} />
     </>
   );
@@ -173,7 +175,7 @@ function BlueprintNode(props: NodeProps) {
 BlueprintNode.displayName = 'BlueprintNode';
 
 function BlueprintTag(props: TagProps) {
-  return <Tag {...props} label={`[${props.label.toUpperCase()}]`} />;
+  return <Tag {...props} label={props.label.toUpperCase()} />;
 }
 BlueprintTag.displayName = 'BlueprintTag';
 

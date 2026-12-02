@@ -14,6 +14,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { REAL_NODE, inRealNode } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Templates/G1',
@@ -58,7 +59,7 @@ export const FlowchartDataMode: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
-    const nodes = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const nodes = canvasElement.querySelectorAll(REAL_NODE);
     await expect(nodes.length).toBe(3);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -125,11 +126,11 @@ export const BlockDiagramDataMode: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
-    const nodes = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const nodes = canvasElement.querySelectorAll(REAL_NODE);
     await expect(nodes.length).toBe(3);
 
     // All shapes are rect in BlockDiagram
-    const rectShapes = canvasElement.querySelectorAll('[data-bbangto-viz-node-shape="rect"]');
+    const rectShapes = canvasElement.querySelectorAll(inRealNode('[data-bbangto-viz-node-shape="rect"]'));
     await expect(rectShapes.length).toBe(3);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -166,7 +167,7 @@ export const MindmapDataMode: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
-    const nodes = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const nodes = canvasElement.querySelectorAll(REAL_NODE);
     await expect(nodes.length).toBe(5);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -204,7 +205,7 @@ export const TimelineDiagramBasic: Story = {
     const axis = canvasElement.querySelector('[data-bbangto-viz-timeline-axis]');
     await expect(axis).not.toBeNull();
 
-    const nodes = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const nodes = canvasElement.querySelectorAll(REAL_NODE);
     await expect(nodes.length).toBe(3);
   },
 };
@@ -277,7 +278,7 @@ export const KanbanBoardBasic: Story = {
     const lanes = canvasElement.querySelectorAll('[data-bbangto-viz-lane]');
     await expect(lanes.length).toBe(3);
 
-    const cards = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const cards = canvasElement.querySelectorAll(REAL_NODE);
     await expect(cards.length).toBe(4);
   },
 };

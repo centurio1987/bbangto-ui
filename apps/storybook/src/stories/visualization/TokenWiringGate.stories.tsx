@@ -14,6 +14,7 @@ import {
   vizStyleGuideCatalog,
 } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
+import { inRealNode } from './_wrapperDecor';
 
 /**
  * 토큰 잇기 게이트 — 스타일 가이드가 적은 경계선·C4 테두리·화살촉·격자 값이 그림에 그대로 나오는가 (KAN-069).
@@ -170,7 +171,7 @@ export const C4MarkerGridFollowGuide: Story = {
   ),
   play: async ({ canvasElement }) => {
     const widths = (['l1', 'l2', 'l3'] as const).map((l) => {
-      const shape = canvasElement.querySelector(`[data-bbangto-viz-c4-box="${l}"] [data-viz-part="shape"]`)!;
+      const shape = canvasElement.querySelector(`[data-bbangto-viz-c4-box="${l}"] ${inRealNode('[data-viz-part="shape"]')}`)!;
       return getComputedStyle(shape).strokeWidth;
     });
     await expect(widths).toEqual(['4px', '3px', '2px']);

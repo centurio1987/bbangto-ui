@@ -13,6 +13,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { REAL_NODE } from './_wrapperDecor';
 
 // VISUALIZATION/Templates/Structure — 구조 다이어그램(GitGraph/Packet/Topology/Lineage/Sitemap/Network).
 // storybook 그룹핑일 뿐, PLAN §D G6 메타 프레임과는 무관.
@@ -123,7 +124,7 @@ export const NetworkTopologyBasic: Story = {
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
     await expect(canvasElement.querySelectorAll('[data-bbangto-viz-zone]').length).toBe(2);
-    await expect(canvasElement.querySelectorAll('[data-bbangto-viz-node]').length).toBe(4);
+    await expect(canvasElement.querySelectorAll(REAL_NODE).length).toBe(4);
   },
 };
 
@@ -212,7 +213,7 @@ export const NetworkGraphBasic: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
-    await expect(canvasElement.querySelectorAll('[data-bbangto-viz-node]').length).toBe(5);
+    await expect(canvasElement.querySelectorAll(REAL_NODE).length).toBe(5);
     await expect(canvasElement.querySelectorAll('[data-bbangto-viz-edge]').length).toBe(4);
   },
 };

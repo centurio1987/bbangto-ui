@@ -17,6 +17,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Glitch_Duotone_01 — 정적 채널 오프셋 듀오톤(마젠타/시안 오정합 colorsep).
@@ -220,6 +221,7 @@ function GlitchNode({ children, ...rest }: NodeProps) {
         <Node {...rest} fill={vvar('ext', 'chanCyan')} stroke="none" strokeWidth={0} />
       </g>
       {/* (3) 실 도형 — 다크 잉크 윤곽 + 워시 채움. 오프셋 없음. 라벨은 아래(밖)에서 렌더. */}
+      <NodeUnderlay {...rest} />
       <Node {...rest} fill={fill} strokeWidth={rest.strokeWidth ?? 1.5} />
       {children}
     </>

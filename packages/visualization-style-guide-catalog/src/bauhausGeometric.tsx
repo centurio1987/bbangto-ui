@@ -15,6 +15,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Bauhaus_Geometric_01 — 웜 페이퍼 위 3원색(빨강/노랑/파랑) + 두꺼운 블랙 아웃라인 +
@@ -165,6 +166,7 @@ function BauhausNode(props: NodeProps) {
         strokeWidth={0}
         data-viz-wrapper-shadow=""
       />
+      <NodeUnderlay {...props} />
       <Node {...props} />
     </>
   );

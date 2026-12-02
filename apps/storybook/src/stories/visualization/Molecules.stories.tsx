@@ -24,6 +24,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
+import { inRealNode } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Molecules',
@@ -62,7 +63,7 @@ export const SemanticFills: Story = {
     await expect(person).not.toBeNull();
 
     // fill resolves to blueprint person color: #C5B6EE = rgb(197, 182, 238)
-    const personShape = person?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
+    const personShape = person?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
     await expect(personShape).not.toBeNull();
     const personFill = getComputedStyle(personShape!).fill;
     await expect(personFill).toBe('rgb(197, 182, 238)');
@@ -70,7 +71,8 @@ export const SemanticFills: Story = {
     // [tag] text present
     const personTag = person?.querySelector('[data-bbangto-viz-tag]');
     await expect(personTag).not.toBeNull();
-    await expect(personTag?.textContent).toBe('[person]');
+    // Storybook 의 blueprint 가이드 Tag wrapper 는 대문자로 쓴다(KAN-080 부터 분자의 Tag 도 wrapper 를 거친다)
+    await expect(personTag?.textContent?.toLowerCase()).toBe('[person]');
 
     // All 7 molecule kinds present
     for (const kind of ['person', 'external', 'container', 'database', 'queue', 'decision', 'process']) {
@@ -142,9 +144,9 @@ export const C4BoxLevels: Story = {
     await expect(l2).not.toBeNull();
     await expect(l3).not.toBeNull();
 
-    const l1Shape = l1?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
-    const l2Shape = l2?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
-    const l3Shape = l3?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
+    const l1Shape = l1?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
+    const l2Shape = l2?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
+    const l3Shape = l3?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
 
     const l1sw = parseFloat(getComputedStyle(l1Shape!).strokeWidth);
     const l2sw = parseFloat(getComputedStyle(l2Shape!).strokeWidth);

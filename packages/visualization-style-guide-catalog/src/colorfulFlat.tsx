@@ -15,6 +15,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Colorful_Flat_01 — 고채도 flat 다색 + 두꺼운 navy 아웃라인.
@@ -187,6 +188,7 @@ function ColorfulNode(props: NodeProps) {
         strokeWidth={0}
         data-viz-wrapper-shadow=""
       />
+      <NodeUnderlay {...props} />
       <Node {...props} />
     </>
   );

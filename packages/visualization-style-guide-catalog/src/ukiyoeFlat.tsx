@@ -15,6 +15,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Ukiyoe_Flat_01 — 웜 와시(washi) 페이퍼 위 **흙빛 flat 색면** + 굵은 **스미(먹) 먹선 컨투어**의
@@ -193,6 +194,7 @@ function UkiyoeFlatNode({ children, strokeWidth, ...rest }: NodeProps) {
         aria-hidden="true"
       />
       {/* (2) 실 도형 — 흙빛 flat 색면 + 스미 먹선(contract 기본). */}
+      <NodeUnderlay {...rest} />
       <Node {...rest} strokeWidth={strokeWidth} />
       {/* 라벨(children)은 데코 밖(위)에서 렌더 — 오프셋 컨투어가 텍스트를 건드리지 않는다. */}
       {children}

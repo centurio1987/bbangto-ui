@@ -11,6 +11,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { NOT_DECOR, inRealNode } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Templates/A-P3',
@@ -53,7 +54,7 @@ export const UMLPackage: Story = {
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
     await expect(canvasElement.querySelectorAll('[data-bbangto-viz-package]').length).toBe(3);
-    await expect(canvasElement.querySelectorAll('[data-bbangto-viz-node-shape="folder"]').length).toBe(3);
+    await expect(canvasElement.querySelectorAll(inRealNode('[data-bbangto-viz-node-shape="folder"]')).length).toBe(3);
     const root = canvasElement.querySelector('[data-bbangto-viz-chart="uml-package"]')!;
     await expect(root.textContent).toContain('import');
   },
@@ -127,7 +128,7 @@ export const BPMNCollaboration: Story = {
     await expectVizPaintResolved(canvasElement);
     await expect(canvasElement.querySelectorAll('[data-bbangto-viz-pool]').length).toBe(2);
     await expect(canvasElement.querySelectorAll('[data-bbangto-viz-message-flow]').length).toBe(1);
-    await expect(canvasElement.querySelectorAll('[data-bbangto-viz-bpmn-task]').length).toBe(2);
+    await expect(canvasElement.querySelectorAll(`[data-bbangto-viz-bpmn-task]${NOT_DECOR}`).length).toBe(2);
     const root = canvasElement.querySelector('[data-bbangto-viz-chart="bpmn-collaboration"]')!;
     await expect(root.textContent).toContain('Place order');
   },

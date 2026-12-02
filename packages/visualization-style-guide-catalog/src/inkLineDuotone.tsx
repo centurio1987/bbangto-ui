@@ -142,7 +142,7 @@ InkNode.displayName = 'InkNode';
 
 /** 대괄호 mono 칩 — 기술 주석 문법. */
 function InkTag(props: TagProps) {
-  return <Tag {...props} label={`[${props.label.toLowerCase()}]`} fontSize={9} />;
+  return <Tag {...props} label={props.label.toLowerCase()} fontSize={9} />;
 }
 InkTag.displayName = 'InkTag';
 

@@ -11,6 +11,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
+import { inRealNode } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Headless',
@@ -153,7 +154,7 @@ export const MoleculeNoLiteralPaint: Story = {
       }
     }
     // blueprint 하 person fill 해석 확인
-    const shape = mol.querySelector('[data-bbangto-viz-node-shape]')!;
+    const shape = mol.querySelector(inRealNode('[data-bbangto-viz-node-shape]'))!;
     await expect(getComputedStyle(shape).fill).toBe('rgb(197, 182, 238)');
   },
 };

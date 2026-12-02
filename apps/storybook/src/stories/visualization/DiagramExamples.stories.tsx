@@ -17,6 +17,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { inRealNode } from './_wrapperDecor';
 
 // KAN-082 — 「도식은 노드가 무엇인가와 화살표가 무엇을 뜻하는가로 구분한다」는 원문의 예시를 한 파일에 모은다.
 // 여섯 도식(물리 대상 · 런타임 · 데이터 흐름 · 코드 구조 · 동작 · 플로우)과 자주 헷갈리는 쌍 셋(DFD vs 플로우차트 ·
@@ -116,7 +117,7 @@ export const FlowchartPaymentRetry: Story = {
     await expectVizPaintResolved(canvasElement);
     const svg = canvasElement.querySelector('[data-bbangto-viz-canvas]')!;
     // 분기는 마름모 하나
-    await expect(svg.querySelectorAll('[data-bbangto-viz-node-shape="diamond"]')).toHaveLength(1);
+    await expect(svg.querySelectorAll(inRealNode('[data-bbangto-viz-node-shape="diamond"]'))).toHaveLength(1);
     const edges = Array.from(svg.querySelectorAll('path[data-viz-part="connector"]')) as SVGPathElement[];
     await expect(edges).toHaveLength(4);
     // 분기 라벨은 둘 — 각자 자기 선의 가운데에 있다

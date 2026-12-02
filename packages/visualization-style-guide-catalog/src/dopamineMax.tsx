@@ -17,6 +17,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Dopamine_Max_01 — 맥시멀 도파민 인포그래픽(고채도 색 충돌 + 오버랩 블렌드).
@@ -226,6 +227,7 @@ function DopamineMaxNode({ children, ...rest }: NodeProps) {
         <Node {...rest} fill={vvar('ext', 'clashB')} stroke="none" strokeWidth={0} />
       </g>
       {/* (3) 실 도형 — 오프셋 없음. 라벨(children)은 아래(클래시 밖)에서 정위치 렌더. */}
+      <NodeUnderlay {...rest} />
       <Node {...rest} fill={fill} strokeWidth={rest.strokeWidth ?? 1} />
       {children}
     </>

@@ -13,6 +13,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { NOT_DECOR } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Templates/G4',
@@ -153,7 +154,7 @@ export const BPMNDiagramBasic: Story = {
     const events = canvasElement.querySelectorAll('[data-bbangto-viz-bpmn-event]');
     await expect(events.length).toBe(2);
 
-    const tasks = canvasElement.querySelectorAll('[data-bbangto-viz-bpmn-task]');
+    const tasks = canvasElement.querySelectorAll(`[data-bbangto-viz-bpmn-task]${NOT_DECOR}`);
     await expect(tasks.length).toBe(2);
 
     const gateways = canvasElement.querySelectorAll('[data-bbangto-viz-bpmn-gateway]');
@@ -192,7 +193,7 @@ export const ArchiMateBusinessDiagramBasic: Story = {
     const layer = canvasElement.querySelector('[data-bbangto-viz-archimate-layer="business"]');
     await expect(layer).not.toBeNull();
 
-    const elements = canvasElement.querySelectorAll('[data-bbangto-viz-archimate-element]');
+    const elements = canvasElement.querySelectorAll(`[data-bbangto-viz-archimate-element]${NOT_DECOR}`);
     await expect(elements.length).toBe(3);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -226,7 +227,7 @@ export const ArchiMateApplicationDiagramBasic: Story = {
     const layer = canvasElement.querySelector('[data-bbangto-viz-archimate-layer="application"]');
     await expect(layer).not.toBeNull();
 
-    const elements = canvasElement.querySelectorAll('[data-bbangto-viz-archimate-element]');
+    const elements = canvasElement.querySelectorAll(`[data-bbangto-viz-archimate-element]${NOT_DECOR}`);
     await expect(elements.length).toBe(2);
   },
 };
@@ -257,7 +258,7 @@ export const ArchiMateTechnologyDiagramBasic: Story = {
     const layer = canvasElement.querySelector('[data-bbangto-viz-archimate-layer="technology"]');
     await expect(layer).not.toBeNull();
 
-    const elements = canvasElement.querySelectorAll('[data-bbangto-viz-archimate-element]');
+    const elements = canvasElement.querySelectorAll(`[data-bbangto-viz-archimate-element]${NOT_DECOR}`);
     await expect(elements.length).toBe(2);
   },
 };

@@ -15,6 +15,7 @@ import {
 import { blueprintTechnical01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { expectVizPaintResolved } from './_paintGate';
+import { REAL_NODE, inRealNode } from './_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION/Templates/G2',
@@ -72,7 +73,7 @@ export const C4ContextDiagramBasic: Story = {
     // l1 C4Box exists with strokeWidth=3
     const l1box = canvasElement.querySelector('[data-bbangto-viz-c4-box="l1"]');
     await expect(l1box).not.toBeNull();
-    const l1shape = l1box?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
+    const l1shape = l1box?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
     await expect(parseFloat(getComputedStyle(l1shape!).strokeWidth)).toBe(3);
 
     // edge connects person to system
@@ -118,7 +119,7 @@ export const C4ContainerDiagramBasic: Story = {
     // l2 boxes have strokeWidth === 2 (border hierarchy)
     const l2boxes = canvasElement.querySelectorAll('[data-bbangto-viz-c4-box="l2"]');
     await expect(l2boxes.length).toBe(2);
-    const l2shape = l2boxes[0]?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
+    const l2shape = l2boxes[0]?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
     await expect(parseFloat(getComputedStyle(l2shape!).strokeWidth)).toBe(2);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -159,7 +160,7 @@ export const C4ComponentDiagramBasic: Story = {
     // l3 boxes have strokeWidth ≈ 1.4
     const l3boxes = canvasElement.querySelectorAll('[data-bbangto-viz-c4-box="l3"]');
     await expect(l3boxes.length).toBe(3);
-    const l3shape = l3boxes[0]?.querySelector('[data-bbangto-viz-node-shape]') as SVGElement | null;
+    const l3shape = l3boxes[0]?.querySelector(inRealNode('[data-bbangto-viz-node-shape]')) as SVGElement | null;
     await expect(parseFloat(getComputedStyle(l3shape!).strokeWidth)).toBeCloseTo(1.4, 1);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -239,7 +240,7 @@ export const ArchitectureDiagramBasic: Story = {
     const groups = canvasElement.querySelectorAll('[data-bbangto-viz-boundary]');
     await expect(groups.length).toBe(2);
 
-    const services = canvasElement.querySelectorAll('[data-bbangto-viz-node]');
+    const services = canvasElement.querySelectorAll(REAL_NODE);
     await expect(services.length).toBe(3);
 
     const edges = canvasElement.querySelectorAll('[data-bbangto-viz-edge]');
@@ -274,7 +275,7 @@ export const UMLComponentDiagramBasic: Story = {
   play: async ({ canvasElement }) => {
     await expectVizPaintResolved(canvasElement);
     // component shape nodes
-    const compShapes = canvasElement.querySelectorAll('[data-bbangto-viz-node-shape="component"]');
+    const compShapes = canvasElement.querySelectorAll(inRealNode('[data-bbangto-viz-node-shape="component"]'));
     await expect(compShapes.length).toBe(2);
 
     // lollipop (provided interface circle)
@@ -316,7 +317,7 @@ export const UMLDeploymentDiagramBasic: Story = {
     await expect(envBoundary).not.toBeNull();
 
     // cube-shaped nodes
-    const cubeShapes = canvasElement.querySelectorAll('[data-bbangto-viz-node-shape="cube"]');
+    const cubeShapes = canvasElement.querySelectorAll(inRealNode('[data-bbangto-viz-node-shape="cube"]'));
     await expect(cubeShapes.length).toBe(2);
 
     const edge = canvasElement.querySelector('[data-bbangto-viz-edge]');

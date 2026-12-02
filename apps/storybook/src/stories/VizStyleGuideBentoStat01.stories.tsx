@@ -2,6 +2,7 @@ import type { Meta } from '@storybook/react';
 import { bentoStat01VizStyleGuide } from '@centurio1987/bbangto-ui-visualization-style-guide-catalog';
 import { expect } from 'storybook/test';
 import { makeVizCatalogStories } from './_vizCatalogStory';
+import { REAL_NODE } from './visualization/_wrapperDecor';
 
 const meta = {
   title: 'VISUALIZATION STYLE GUIDE CATALOG/Bento_Stat_01',
@@ -22,8 +23,8 @@ const s = makeVizCatalogStories(bentoStat01VizStyleGuide, {
     );
     await expect(root).not.toBeNull();
 
-    // 실 노드 존재
-    const nodes = Array.from(root!.querySelectorAll<SVGGElement>('[data-bbangto-viz-node]'));
+    // 실 노드 존재 — 타일 뒤 · 실 노드 앞의 바탕 받침(KAN-080 S7)도 Node 라 뺀다
+    const nodes = Array.from(root!.querySelectorAll<SVGGElement>(REAL_NODE));
     await expect(nodes.length).toBeGreaterThanOrEqual(2);
 
     // 타일 데코 ≥2 — 노드당 하나

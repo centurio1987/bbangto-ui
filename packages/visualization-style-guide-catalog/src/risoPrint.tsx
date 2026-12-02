@@ -18,6 +18,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Riso_Print_01 — 리소그래프 프린트 페인트(웜 크림 + 스팟 잉크 오버프린트).
@@ -252,6 +253,7 @@ function RisoNode({ children, ...rest }: NodeProps) {
         <Node {...rest} fill={vvar('ext', 'misreg')} stroke="none" strokeWidth={0} />
       </g>
       {/* (2) 실 도형 — 그레인 필터를 도형 그룹에만. 라벨은 아래(필터 밖)에서 렌더. */}
+      <NodeUnderlay {...rest} />
       <g data-viz-riso-grain="" filter={`url(#${gid})`}>
         <Node {...rest} fill={fill} strokeWidth={rest.strokeWidth ?? 1.5} />
       </g>

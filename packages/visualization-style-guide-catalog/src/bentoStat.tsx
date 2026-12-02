@@ -17,6 +17,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Bento_Stat_01 — 벤토 타일 모듈(모듈형 라운드 stat 카드) viz 스타일 가이드.
@@ -238,6 +239,7 @@ function BentoStatNode({ children, ...rest }: NodeProps) {
       <g data-viz-bento-tile="" aria-hidden="true">
         {bentoTile(rest.x, rest.y, rest.width, rest.height)}
       </g>
+      <NodeUnderlay {...rest} />
       <Node {...rest}>{children}</Node>
     </>
   );

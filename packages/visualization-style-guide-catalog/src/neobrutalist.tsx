@@ -15,6 +15,7 @@ import {
 } from '@centurio1987/bbangto-ui-visualization';
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Neobrutalist_01 — 크림/페이퍼 그라운드 위 두꺼운 잉크 아웃라인 + 하드(블러 없는) 오프셋 섀도의
@@ -197,6 +198,7 @@ function NeobrutalistNode({ children, ...rest }: NodeProps) {
         />
       </g>
       {/* (2) 실 도형 — 두꺼운 근블랙 아웃라인(계약 시트가 shape.stroke/strokeWidth 공급). */}
+      <NodeUnderlay {...rest} />
       <Node {...rest} />
       {/* (3) 라벨(children)은 섀도/도형 밖 — 그림자가 텍스트를 덮지 않음. */}
       {children}

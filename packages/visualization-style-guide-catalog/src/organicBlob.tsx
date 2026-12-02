@@ -17,6 +17,7 @@ import {
 import { makeVizColorway } from './_foundation';
 import { makeVizShowcase } from './_showcase';
 import { registerVizMotif, useVizMotifStyle } from './_motif';
+import { NodeUnderlay } from './_nodeUnderlay';
 
 /**
  * Organic_Blob_01 — 자연광 그라운드 위에 얹은 바이오모픽(생체 유기) 블롭 페인트(Tier B).
@@ -263,6 +264,7 @@ function OrganicBlobNode({ children, ...rest }: NodeProps) {
           style={{ fill, stroke: vvar('shape', 'stroke'), strokeWidth: 1.5, strokeLinejoin: 'round' }}
         />
       </g>
+      <NodeUnderlay {...rest} />
       {/* 실제 노드 — blob 위에 렌더되어 라벨(children)이 blob 밖에서 또렷하게 보인다. */}
       <Node {...rest}>{children}</Node>
     </>
