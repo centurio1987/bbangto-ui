@@ -1,0 +1,132 @@
+---
+card: KAN-080-RN47PY
+title: P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성
+created: 2026-12-02
+scope: packages/visualization/src/**, packages/visualization/README.md, packages/visualization/visualization-type-inventory.md, packages/visualization-style-guide-catalog/src/**, apps/storybook/src/stories/**, .changeset/**
+---
+
+# KAN-080-RN47PY — P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성
+
+## 전략
+지시 원문은 `KANBAN.md` 카드의 `원문:` 블록에 있다(중복 보관하지 않음).
+
+### 다시 세운 까닭 (2026-12-02)
+
+KAN-082(viz 도식 스펙 표현력 확장)가 2026-11-27 에 main 에 들어왔다. 두 카드는 같은 템플릿 파일을 고치므로 KAN-082 를 먼저 하기로 2026-11-24 에 유저가 정했고, 뒤에 하는 이 카드는 KAN-082 가 바꿔 놓은 코드를 보고 전략을 다시 세운다. 아래 진단은 visualization 2.1.0 main(`99c25ca`)에서 다시 잰 값이다.
+
+### 진단 — P5~P11 의 지금 상태
+
+| 번호 | 보고서 제목 | 지금 상태 | 근거 |
+|---|---|---|---|
+| P5 | 템플릿이 가이드의 wrapper 등록을 건너뛴다 | 남음, 그리고 넓어졌다 | 템플릿 69개 중 `useVizWrapperComponent` 를 거치는 것 0개. 템플릿이 원형을 직접 그린다 — Node 23개 · EdgeLabel 8개 · Tag 2개 · ClassBox 5개 · EntityTable 2개. 분자 8개(DatabaseNode · DecisionNode · C4Box 등)도 안에서 Node 를 직접 그린다. KAN-082 뒤로 Edge 가 라벨을 EdgeLabel 로 직접 그려(`atoms/Edge.tsx:175`) Edge 를 쓰는 템플릿 36개도 같은 문제를 갖는다 |
+| P6 | 템플릿이 자기 Canvas 를 소유한다 | 남음 | 69개 중 68개가 `<Canvas>` 를 그린다(나머지 하나 ZenUMLDiagram 은 SequenceDiagram 을 감싼다). Canvas 가 노드 위치 목록(registry)과 화살촉 정의(markers)를 함께 쥐고, registry 는 `data` 나 바로 밑 자식의 x · y · width · height 에서만 만든다(`atoms/Canvas.tsx:23-52`) |
+| P7 | 선언 필드가 렌더에 닿지 않는다 | KAN-082.1 이 고침 | 템플릿 전부를 서버 렌더해 라벨 계열 칸이 나오는지 보는 시험이 있다(`templates/edgeLabels.test.tsx`) |
+| P8 | `Edge.label` 을 받고 버린다 | KAN-082.1 이 고침 | `atoms/Edge.tsx:174` 가 경로 가운데에 라벨을 그린다 |
+| P9 | ClassBox 빈 칸을 숨길 수 없다 | KAN-082.4 가 고침 | `molecules/ClassBox.tsx:62-63` |
+| P10 | 글자 폭 계산이 스크립트를 안 본다 | 남음, 그리고 둘로 갈렸다 | `geometry/text.ts:7` 은 여전히 글자 수 × 0.55em + 1em 이고 `wrapText` 는 공백으로만 나눈다. KAN-082 가 한글을 1em 으로 세는 `labelTextWidth`(`atoms/EdgeLabel.tsx:20`)를 EdgeLabel 에만 더해, 같은 글자의 폭을 재는 함수가 둘이다. 배포 템플릿 둘은 둘 중 큰 값을 쓴다. `MilestoneMarker`(글자 수 × 9) · `GeoMap`(글자 수 × 0.6em)은 따로 센다 |
+| P11 | 관계 매핑을 export 하지 않는다 | KAN-082.2 · .1 이 고침 | `atoms/relationKind.ts` 의 `RELATION_LINE_STYLES` · `classRelationshipLineStyle` · `erCardinalityMarker`, 포함 · 집합 `markerEnd: 'none'` |
+
+이 카드에 남는 것은 P5 · P6 · P10 과, 카드 목표의 「내용 기반 크기 노드」, 소비 측 계획(`~/.claude/plans/publish-report-skill.md` 「상류 카드 A」)이 함께 적은 「측정기 주입」이다.
+
+### 소비자가 지금 하는 일
+
+~/resume 의 도식 45개가 viz 에서 가져오는 것은 Canvas 42 · Edge 31 · `useVizFoundation` 36 이고 템플릿은 ProcessSteps 하나뿐이다. 노드는 자기 중간층(`diagrams/_frame.tsx` 의 `RoleBox` · `roleBoxHeight`)으로 그린다. 그 하나도 Canvas 안에 ProcessSteps 를 `viewBox` 로 줄여 중첩 svg 로 넣는다(`diagrams/lync-drawer-plugin/PluginAdditionFlowDiagram.tsx:97-98`). 가이드 wrapper 는 Node · Tag · EdgeLabel · ClassBox · EntityTable 다섯을 등록한다(`design/style-guide/resume.viz.tsx:394`).
+
+### 접근
+
+**P10 을 먼저 한다.** 폭 계산은 줄바꿈 · 라벨 바탕 · 노드 크기가 모두 쓰는 바닥이라, 내용 기반 크기 노드와 끼워 넣기의 크기 계산이 그 위에서 돈다.
+
+- 글자 폭을 재는 함수를 `geometry/text.ts` 하나로 모은다. 한글 · 한자 · 가나는 1em, 공백은 따로, 그 밖의 글자는 지금 값으로 세고, 넘침 가드로 쓰이므로 실제 폭보다 작게 나오지 않게 한다. EdgeLabel 의 `labelTextWidth` 는 이 함수를 부르게 바꾸고, 따로 세던 곳(Edge 끝 라벨 · NodeLabel · 배포 템플릿 둘 · MilestoneMarker · GeoMap)도 이 함수로 바꾼다.
+- `wrapText` 는 공백 없는 한글 어절이 폭을 넘으면 글자 단위로 나눈다.
+- 실제 폭은 브라우저에서만 잴 수 있다. 서버 렌더(`renderToStaticMarkup`)도 돌아야 하므로 어림을 기본으로 두고, 앱이 재는 함수를 Provider 로 넘기면(측정기 주입) 폭을 재는 부품이 그 값을 쓴다.
+- 어림이 실제 폭 이상인지는 Storybook 브라우저 시험에서 `getComputedTextLength` 로 한글 · 라틴 · 섞인 표본을 재서 본다.
+
+**내용 기반 크기 노드를 더한다.** 제목 · 부제 · 모양을 받아 같은 안쪽 여백이 나오는 크기를 계산하는 순수 함수(`contentBox` 와 위 폭 계산을 쓴다)와, 크기를 받지 않고 그 함수로 정하는 노드 분자를 둔다. 이 노드는 width · height 를 props 로 받지 않으므로 지금 Canvas registry 가 못 찾는다. 그래서 Canvas 가 자식 컴포넌트 타입에 붙은 정적 함수 `vizBoxes(props)` 로 상자를 얻게 넓힌다. 렌더 도중에 바깥 registry 에 써 넣는 방법은 렌더 순서에 기대므로 쓰지 않는다 — 정적 함수는 서버 렌더 한 번으로 끝난다. 이 확장은 끼워 넣기(P6)가 그대로 다시 쓴다.
+
+**P5 — 템플릿 안의 원형 호출이 이름으로 가이드 wrapper 를 찾게 한다.** 원형 Node 자체가 wrapper 를 찾게 하면 wrapper 가 원형 Node 를 그리므로 자기를 다시 부른다. 그래서 원형 export 는 그대로 두고, 이름으로 wrapper 를 찾아 없으면 원형을 그리는 대리 부품을 안에 두어 템플릿 · 분자 · Edge 가 그것을 부르게 바꾼다. 같은 결함이 다시 생기지 않게, 템플릿 · 분자 · Edge 가 원형을 직접 그리는 곳이 없는지 보는 정적 검사를 둔다.
+
+P5 를 고치면 그림이 바뀐다. 카탈로그 가이드 30종이 모두 Node · Tag · EdgeLabel wrapper 를 등록해 두었고, Storybook 은 모든 스토리를 blueprint 가이드로 감싼다(`apps/storybook/.storybook/preview.tsx:143`). blueprint 의 Node wrapper 는 노드 뒤에 +4/+4 점선 윤곽을 겹치고 Tag wrapper 는 글자를 `[대문자]` 로 바꾼다(`visualization-style-guide-catalog/src/blueprintTechnical.tsx:155-178`). 그래서 템플릿 스토리 그림이 바뀌고, 태그 글자를 찾는 play 시험이 실패할 수 있다. publish-report 는 「프리셋 Node 래퍼 가운데 칸 밖으로 장식을 내미는 것이 있다(organic-blob 은 좌우로 28)」를 이미 적어 두었다(`~/.claude/skills/publish-report/SKILL.md:169`). 그래서 P5 묶음 끝에 가이드 30종 × 대표 템플릿의 그림을 찍어 장식이 선 · 글자와 겹치는지 보고, 겹치는 가이드 wrapper 는 고친다.
+
+**P6 — 템플릿을 남의 Canvas 안에 끼워 넣는다.** 템플릿에 `as="group"` 을 주면 자기 Canvas 대신 `<g>` 를 그리고, x · y 로 옮기며, 바깥 Canvas 의 화살촉 정의를 쓴다. 템플릿 뿌리를 부품 하나(단독이면 Canvas, 끼워 넣기면 `<g>`)로 모아 68개에 같이 붙인다. 바깥 Edge 가 끼워 넣은 템플릿의 안 노드를 잇도록, 노드와 선을 그리는 템플릿 36개는 `vizBoxes` 로 안 노드 상자를 바깥 registry 에 올린다. 안 노드 id 는 바깥 노드 id 와 겹칠 수 있으므로 끼워 넣은 템플릿의 id 를 앞에 붙인다(`그룹id/노드id`). 끼워 넣기에서는 크기를 줄이거나 늘리지 않는다 — 글자 크기를 지키는 것이 이 카드의 목적과 같다.
+
+### 하지 않는 것
+
+- P7 · P8 · P9 · P11 은 KAN-082 가 고쳤다. 이 카드는 다시 고치지 않는다.
+- Statistics 카드처럼 내용이 캔버스 크기를 넘는 템플릿을 캔버스에 맞추는 일(publish-report 가 「KAN-080 의 몫」으로 적었다, `~/.claude/skills/publish-report/SKILL.md:165`)은 템플릿 배치 전체의 일이라 이 카드에 넣지 않는다 — 아래 「정할 것」 4.
+- ~/resume 이 2.x 로 올라오는 이관은 소비 측의 일이다.
+
+### 묶음
+
+| 묶음 | 단계 | 무엇 | 끝나면 |
+|---|---|---|---|
+| 1 | S1~S4 | 글자 폭 하나로 · 측정기 주입 · 내용 기반 크기 노드 · Canvas 등록 확장 | 한글 라벨 폭이 실제보다 작게 나오지 않고, 크기를 안 준 노드를 Edge 로 이을 수 있다 |
+| 2 | S5~S7 | 템플릿 · 분자 · Edge 가 가이드 wrapper 를 거친다 | 가이드에 등록한 wrapper 가 템플릿 그림에 나온다 |
+| 3 | S8~S11 | 끼워 넣기 · 안 노드 등록 · 마무리 | 템플릿 둘을 한 그림 안에 넣고 바깥 Edge 로 잇는다. 게이트 다섯 · 검토서 |
+
+묶음마다 visualization minor 변경셋 하나를 둔다(KAN-082 와 같다). 새 export(폭 계산 · 크기 함수 · 크기 노드 · `as="group"`)가 생기고, 바뀌는 그림(한글 줄바꿈 · wrapper 장식)을 그 변경셋에 적는다.
+
+### 수행안
+
+| 수행안 | 대가 | 위험 |
+| --- | --- | --- |
+| **추천** 「순차 진행」 — 한 세션이 묶음 1 → 2 → 3 을 차례로 | 묶음 셋, 동시에 진행되는 단계 없음 | 세션 여럿에 걸칠 수 있다. 한도로 끊기면 새 세션이 `resume` 으로 이어받는다 |
+| 「병렬 진행」 — 묶음 1 뒤에 묶음 2 와 3 을 나란히 | 묶음 2 · 3 이 동시에 간다. 서브에이전트마다 워크트리를 따로 두고 합친다 | 묶음 2(템플릿 import 교체)와 3(템플릿 뿌리 교체)이 같은 템플릿 68개를 고쳐 합칠 때 충돌이 거의 모든 파일에서 난다 |
+
+### 버린 대안
+
+| 대안 | 버린 이유 |
+|---|---|
+| 원형 Node 가 스스로 wrapper 를 찾는다 | 가이드 wrapper 가 원형 Node 를 그리므로 자기를 다시 부른다 |
+| 끼워 넣은 템플릿이 렌더 도중에 바깥 registry 에 상자를 써 넣는다 | 형제 렌더 순서에 기대고, 서버 렌더와 StrictMode 두 번 렌더에서 값이 어긋난다. 정적 함수 `vizBoxes` 는 한 번에 끝난다 |
+| 중첩 svg 를 두고 좌표 변환 함수만 export 한다 | 화살촉 정의와 registry 가 갈리는 원인이 그대로라 바깥 Edge 로 못 잇는다 |
+| 브라우저 실제 폭만 쓴다 | 서버 렌더에서 잴 수 없다. 어림을 기본으로 두고 측정기를 주입받는다 |
+| 폭 함수 둘을 그대로 두고 새 함수를 하나 더 둔다 | 같은 글자의 폭을 재는 곳이 셋이 되고 언젠가 하나만 고쳐진다 |
+
+### 만약
+
+| 만약 | 그러면 | 대응 |
+|---|---|---|
+| 가이드 wrapper 장식이 템플릿의 선 · 글자와 겹친다 | wrapper 를 켠 그림이 오히려 읽기 어려워진다 | S7 에서 가이드 30종 × 대표 템플릿을 찍어 보고, 겹치는 wrapper 는 장식 크기를 줄이거나 노드 상자 안으로 옮긴다 |
+| 태그 글자 · 노드 수를 찾는 play 시험이 대량으로 실패한다 | 게이트가 빨갛다 | S7 에서 고치고, 몇 건을 왜 고쳤는지 검토서에 적는다 |
+| 끼워 넣은 템플릿의 안 노드 id 가 바깥 id 와 같다 | 바깥 Edge 가 엉뚱한 노드에 닿는다 | 바깥 registry 에는 `그룹id/노드id` 로만 올린다. 그룹 id 가 없으면 안 노드를 올리지 않고 경고한다 |
+| 한글 줄바꿈이 빨라져 기존 템플릿 그림의 노드 글자가 한 줄 더 늘어난다 | 노드 높이를 넘어 말줄임이 생긴다 | 바뀐 그림을 스토리에서 찾아 적고 변경셋에 적는다. 노드 높이를 늘리는 것은 데이터의 일이라 템플릿이 바꾸지 않는다 |
+| KAN-078(README 수정 전후 기획 세션 재실행)이 아직 안 끝났다 | 이 카드가 visualization README 를 고치면 KAN-078 의 「지금」 조건이 바뀐다 | README 는 「바뀐 동작」 절만 더하고 커밋을 따로 둔다. KAN-078 은 README 를 커밋으로 고정해 재므로 그 커밋을 알린다 |
+| 다음 세션이 이어받는다 | 맥락 없이 다음 단계를 찾아야 한다 | `resume` 과 단계마다의 태그로 이어 간다 |
+
+### 정할 것
+
+| 정할 것 | 추천 | 다른 길 |
+| --- | --- | --- |
+| 1. 가이드 wrapper 를 어디까지 거치게 할까 — 템플릿 · 분자 · Edge 라벨 모두, 기본으로 | **추천** 모두 기본으로 거친다. 카드 목표(「가이드의 wrapper 등록이 템플릿에서도 렌더」)와 보고서 P5 가 그렇다. 대가로 카탈로그 가이드 30종과 Storybook 의 템플릿 그림이 바뀌고, S7 에서 그 그림을 확인한다 | 가이드가 켤 때만 거친다 — 지금 그림은 그대로지만 등록이 조용히 무시되는 기본 동작이 남는다. 또는 템플릿만 거치고 분자 · Edge 라벨은 원형 그대로 — 고칠 곳이 줄지만 같은 결함이 분자와 라벨에 남는다 |
+| 2. 끼워 넣기를 어떻게 켤까 — `as="group"` 을 줄 때만, 또는 Canvas 안이면 저절로 | **추천** `as="group"` 을 줄 때만 켠다. ~/resume 의 PluginAdditionFlowDiagram 이 Canvas 안에 ProcessSteps 를 `viewBox` 로 줄여 넣는데, 저절로 바꾸면 그 크기 조절이 사라진다 | Canvas 안이면 저절로 `<g>` 로 바꾼다 — 소비자가 아무것도 안 바꿔도 이어지지만 지금 중첩 svg 로 쓰는 그림이 바뀐다 |
+| 3. 폭 계산을 하나로 모을 때 바뀌는 그림 — 받아들일까 | **추천** 받아들인다. 한글 노드 글자의 줄바꿈이 빨라지는 것은 지금 계산이 폭을 절반으로 잡아 생긴 넘침을 고치는 것이다. 바뀐 그림은 변경셋에 적는다 | 옛 계산을 옵션으로 남긴다 — 지금 그림을 지킬 수 있지만 폭 계산이 다시 둘이 된다 |
+| 4. 내용이 캔버스를 넘는 템플릿(Statistics 카드 등) — 이 카드에 넣을까 | **추천** 넣지 않고 백로그에 따로 카드를 올린다. 템플릿마다 배치 계산을 고치는 일이라 이 카드의 세 문제와 고칠 곳이 다르다 | 이 카드에 넣는다 — publish-report 가 적은 대로 한 번에 끝나지만 묶음이 하나 더 늘고 템플릿을 세 번째로 모두 고친다 |
+
+## 실행 계획
+<!-- `S<n>`은 고정 id — 이름을 바꾸지 않는다. 체크 상태는 doc-step 이 갱신한다. -->
+- [ ] `S1` 글자 폭 시험을 먼저 쓴다 — viz vitest 에 폭 어림 단위 시험(한글 · 한자 · 가나는 1em 이상, 공백 없는 한글 어절이 폭을 넘으면 `wrapText` 가 나눈다, 같은 글자를 재는 함수가 하나뿐이다)과, Storybook play 에서 한글 · 라틴 · 섞인 표본을 `getComputedTextLength` 로 재어 어림이 실제 폭 이상인지 보는 시험을 둔다. 완료 기준: 지금 계산(글자 수 × 0.55em)에서 한글 표본이 빨갛게 실패한다
+- [ ] `S2` 글자 폭 계산을 `geometry/text.ts` 하나로 모은다 — `estimateWidth` 가 스크립트를 보고 `wrapText` 가 넘치는 어절을 글자 단위로 나눈다. EdgeLabel `labelTextWidth` · Edge 끝 라벨 · NodeLabel · 배포 템플릿 둘 · MilestoneMarker · GeoMap 이 이 함수를 부른다. 글자 수 × 상수로 폭을 세는 곳이 `text.ts` 밖에 없는지 보는 정적 검사를 더한다. 완료 기준: S1 시험과 정적 검사가 초록이고, 바뀐 그림의 스토리 이름을 수행 내역에 적는다
+- [ ] `S3` 측정기 주입 — `VisualizationStyleGuideProvider` 가 글자 폭을 재는 함수를 받아 컨텍스트로 내리고, 폭을 재는 부품(NodeLabel · EdgeLabel · Edge 끝 라벨)이 그 값을 쓴다. 없으면 S2 의 어림이다. 시험을 먼저 쓴다. 완료 기준: 주입한 함수의 값으로 줄바꿈 · 라벨 바탕 폭이 바뀌는 시험이 초록이다
+- [ ] `S4` 내용 기반 크기 노드와 Canvas 등록 확장 — 제목 · 부제 · 모양으로 같은 안쪽 여백의 크기를 내는 순수 함수와 크기를 받지 않는 노드 분자를 더하고, Canvas 가 자식 타입의 정적 `vizBoxes(props)` 로 registry 를 채운다. 시험(크기 함수 · Edge 가 크기 노드에 닿는가)과 스토리 play 를 먼저 쓴다. 묶음 1 변경셋. 완료 기준: 시험과 스토리가 초록이고, 서버 렌더에서 Edge 가 「not found in registry」 경고 없이 크기 노드에 닿는다
+- [ ] `S5` wrapper 경유 시험을 먼저 쓴다 — wrapper 를 등록한 가이드 안에서 템플릿 전부를 서버 렌더해, 그 템플릿이 그리는 원형(Node · EdgeLabel · Tag · ClassBox · EntityTable 과 분자)의 wrapper 표시가 나오는지 본다. 템플릿 · 분자 · Edge 가 원형을 직접 그리는 곳이 없는지 보는 정적 검사를 더한다. 완료 기준: 지금 코드에서 템플릿 이름으로 빨갛게 실패한다
+- [ ] `S6` 이름으로 wrapper 를 찾는 대리 부품을 두고 템플릿 · 분자 · Edge 가 그것을 부르게 바꾼다 — 원형 export 는 그대로다. 완료 기준: S5 시험과 정적 검사가 초록이고, Provider 밖이나 wrapper 없는 가이드에서는 지금 그림과 같다
+- [ ] `S7` wrapper 를 켠 그림을 확인한다 — Storybook 기본 가이드(blueprint)로 바뀐 템플릿 스토리의 play 시험을 고치고, 카탈로그 가이드 30종 × 대표 템플릿(Flowchart · ClassDiagram · C4ContainerDiagram · ERDiagram · StateDiagram · ArchitectureDiagram)을 찍어 장식이 선 · 글자와 겹치는지 본다. 겹치는 가이드 wrapper 는 고친다. 묶음 2 변경셋. 완료 기준: `pnpm test` 가 초록이고, 고친 시험 수와 겹침을 고친 가이드 목록을 수행 내역에 적는다
+- [ ] `S8` 끼워 넣기 시험을 먼저 쓴다 — 템플릿 전부를 바깥 Canvas 안에 `as="group"` 으로 넣어 서버 렌더하고, 중첩 svg 가 없는지 · 끼워 넣은 `<g>` 가 하나인지 · 바깥 Edge 가 그룹 자체와 그룹 안 노드(`그룹id/노드id`)에 닿는지 본다. 완료 기준: 빨갛게 실패한다
+- [ ] `S9` 템플릿 뿌리를 부품 하나로 모아 68개에 붙인다 — 단독이면 지금처럼 Canvas, `as="group"` 이면 x · y 로 옮긴 `<g>` 를 그리고 바깥 Canvas 의 화살촉 정의를 쓴다. 완료 기준: S8 의 중첩 svg · `<g>` 시험이 초록이고, `as` 를 안 준 템플릿의 서버 렌더 결과가 바뀌지 않는다
+- [ ] `S10` 노드와 선을 그리는 템플릿 36개가 `vizBoxes` 로 안 노드 상자를 바깥 registry 에 올린다 — `그룹id/노드id`, 그룹 id 가 없으면 올리지 않고 경고한다. 완료 기준: S8 시험 전부가 초록이다
+- [ ] `S11` 마무리 — 소비자 모양 예시 스토리(머리 · 템플릿 둘 끼워 넣기 · 크기 노드 · 바깥 Edge · 한글 라벨), README 「바뀐 동작」 절, 묶음 3 변경셋, 품질 게이트 다섯, 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
+
+## 검증
+- 품질 게이트 다섯이 초록이다: `pnpm typecheck` · `pnpm build` · `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test`(이 머신은 한국어 언어 설정이라 Calendar 스토리 7건이 글자를 못 찾는다 — HANDOFF.md) · `pnpm --filter storybook build` · `pnpm test:unit`.
+- 서버 렌더 시험 세 벌이 템플릿 전부에서 초록이다: 선언 필드(`templates/edgeLabels.test.tsx`, KAN-082 에서 이어받음) · wrapper 경유(S5) · 끼워 넣기(S8).
+- 브라우저 폭 시험(S1): 한글 · 라틴 · 섞인 표본에서 어림이 `getComputedTextLength` 로 잰 실제 폭 이상이다.
+- 정적 검사 둘: 글자 수 × 상수로 폭을 세는 곳이 `geometry/text.ts` 밖에 없다(S2). 템플릿 · 분자 · Edge 가 원형을 직접 그리는 곳이 없다(S5).
+- 소비자 모양 예시 스토리(S11) play: 바깥 Edge 가 끼워 넣은 템플릿 안 노드에 닿고, 크기 노드의 글자가 노드 상자 안에 있다.
+- 묶음마다 `QUALITY_CHECKLIST.md` 의 해당 절을 그 묶음 마지막 단계의 커밋 메시지에 붙이고, 검토서 2항에 게이트 실행 결과를 싣는다.
+
+## 수행 내역
+<!-- KANBAN:LOG append-only — 아래로만 덧붙인다. 위를 고치지 않는다. -->
+- 2026-12-02T22:19 · s:2f5bc02a — 「전략」 고침
+- 2026-12-02T22:19 · s:2f5bc02a — 「실행 계획」 고침
+- 2026-12-02T22:19 · s:2f5bc02a — 「검증」 고침
+- 2026-12-02T22:20 · s:2f5bc02a — 전략을 다시 세움 — KAN-082 병합(2026-11-27) 뒤 visualization 2.1.0 에서 P5~P11 을 다시 잼. P7 · P8 · P9 · P11 은 KAN-082 가 고쳤고 P5 · P6 · P10 이 남음. scope 를 정하자 KAN-082 와의 직렬 기록은 풀렸고(resume 의 serial_blockers 0), 다시 세운 전략이 그 기록이 요구한 일이다
