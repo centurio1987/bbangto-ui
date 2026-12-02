@@ -251,6 +251,59 @@ export function DecisionSketch() {
 }
 ```
 
+## 바뀐 동작 (KAN-080)
+
+앞 판을 쓰던 앱이 알아야 할 동작 변화다. 셋 다 예전 코드를 고치지 않아도 돈다. 그림이 달라지는 곳은 1 · 2 에 적었다.
+
+### 1. 한글 글자 폭과 내용으로 크기를 정하는 노드
+
+- 글자 폭 어림이 한글 · 한자 · 가나를 1em 으로 센다(예전에는 모든 글자를 0.55em). 그래서 한글 노드 글자가 상자를 넘지 않는 대신
+  줄이 더 일찍 나뉘고, 공백 없는 긴 한글 어절도 글자 단위로 줄을 바꾼다. 브라우저 측정값을 쓰려면
+  `VisualizationStyleGuideProvider` 에 `measureText` 를 준다.
+- `AutoSizeNode` 는 width · height 를 받지 않고 제목 · 부제 · 도형으로 크기를 정한다(`autoNodeSize`).
+- `Canvas` 는 직접 자식의 타입에 정적 함수 `vizBoxes(props, ctx)` 가 있으면 그 상자를 노드 위치 목록(registry)에 올린다.
+  `AutoSizeNode` 와 아래 3 의 끼워 넣은 템플릿을 `Edge` 로 이을 수 있는 까닭이다. `vizBoxes` 가 없는 래퍼로 감싼 `Node` 는
+  예전처럼 `Edge` 가 찾지 못한다.
+
+### 2. 스타일 가이드의 wrapper 가 템플릿 안에도 닿는다
+
+가이드가 `wrapperComponents` 로 `Node` · `Tag` · `EdgeLabel` 등을 바꾸면, 예전에는 앱이 직접 그린 원자에만 닿고 템플릿 ·
+분자 · `Edge` 가 그린 것에는 닿지 않았다. 지금은 템플릿 안의 노드 · 태그 · 연결선 라벨도 그 wrapper 를 거친다.
+
+- 가이드를 고른 그림에서 템플릿 노드에 그 가이드의 장식(고스트 윤곽 · 그림자 · 받침)이 붙는다. 장식도 `Node` 라
+  `[data-bbangto-viz-node]` 로 세면 함께 잡힌다. 템플릿이 그린 노드만 세려면
+  `:not([data-viz-wrapper-ghost]):not([data-viz-wrapper-underlay])` 를 붙인다.
+- 가이드에 wrapper 가 없으면 그림은 예전과 같다. SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의
+  생명선에는 닿지 않는다.
+
+### 3. 템플릿을 다른 그림 안에 끼워 넣는다
+
+템플릿은 자기 `<svg>` 를 그려서, 바깥 `Canvas` 안에 넣으면 svg 안의 svg 가 되고 바깥 `Edge` 가 템플릿 안 노드를 찾지
+못했다. 지금은 템플릿에 `as="group"` · `id` · `x` · `y` 를 주면 바깥 Canvas 안의 `<g>` 로 그려진다.
+
+```tsx
+import { AutoSizeNode, C4ContextDiagram, Canvas, Edge, Flowchart } from '@centurio1987/bbangto-ui-visualization';
+
+<Canvas viewBox="0 0 1240 720" width={1240} height={720} title="주문 · 결제 시스템">
+  <Flowchart as="group" id="flow" x={20} y={90} viewBox="0 0 560 220" data={flowData} />
+  <C4ContextDiagram as="group" id="ctx" x={640} y={90} viewBox="0 0 580 400" data={c4Data} />
+  <AutoSizeNode id="gw" x={440} y={560} title="API 게이트웨이" />
+  <Edge from="gw" to="flow/pay" label="주문 요청" /> {/* 순서도 안의 노드 pay */}
+  <Edge from="gw" to="ctx/pg" label="결제 위임" />   {/* C4 안의 시스템 pg */}
+  <Edge from="flow" to="ctx" />                       {/* 그룹 상자끼리 */}
+</Canvas>
+```
+
+- 끼워 넣은 템플릿은 바깥 `Canvas` 의 **직접 자식**으로 둔다. 그래야 Canvas 가 그 상자를 registry 에 올린다.
+- 크기는 바꾸지 않는다. 템플릿 viewBox 의 왼쪽 위가 `x` · `y` 에 오고, viewBox 의 한 단위가 바깥 그림의 한 단위다. 그룹 상자의
+  크기는 viewBox 의 크기다(viewBox 를 안 주면 템플릿이 정한 viewBox). `width` · `height` 는 쓰지 않는다.
+- 바깥 `Edge` 는 `to="그룹id"` 로 그룹 상자에, `to="그룹id/노드id"` 로 안 노드에 닿는다. 시퀀스 도식은 참여자 머리가 노드다.
+- 노드를 `Edge` 로 잇는 템플릿 37개만 상자를 올린다. 나머지 32개(차트 · SitemapTree · WorkBreakdownStructure · KanbanBoard ·
+  GitGraph · SankeyDiagram · Fishbone · 메타 프레임 셋 등)는 끼워 넣을 수 있지만 상자를 올리지 않으므로, 바깥 `Edge` 로
+  이으려면 좌표(`{ x, y }`)를 준다.
+- `id` 가 없으면 상자를 올리지 않고 경고한다. 바깥 `Canvas` 가 없는 곳에서 `as="group"` 을 주면 예전처럼 svg 로 그리고 경고한다.
+- 저장소 Storybook 의 `VISUALIZATION/Embedding` 이 이 모양을 브라우저에서 그려 바깥 선이 안 노드 테두리에 닿는지 확인한다.
+
 ## 구현 규약 (구 PLAN §C-2)
 
 새 유형을 더하거나 컴포넌트를 고칠 때 지키는 규약이다. 소비자에게는 공개 계약이기도 하다 —
