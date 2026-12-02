@@ -1,6 +1,6 @@
 {
   "next_id": 86,
-  "next_seq": 354,
+  "next_seq": 355,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -63,12 +63,12 @@
       "memo_hash": "9f5d63a1ef6dc945abba060dcbcaacfa5b14864b"
     },
     "KAN-080-RN47PY": {
-      "col": "doing",
+      "col": "review",
       "title": "P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성",
       "verbatim": "resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-12-02",
+      "갱신": "2026-12-03",
       "title_hash": "d06312e46698f55f8da0954c3f7c22ba53790794",
       "verbatim_hash": "e8e2302bcd27fed25ad17862dc25f6c74f2e7683",
       "short": "템플릿 조립 가능성(P5 · P6 · P10)",
@@ -2059,6 +2059,16 @@
   ],
   "recent": [
     {
+      "seq": 354,
+      "t": "2026-12-03T01:28",
+      "a": "ai",
+      "id": "KAN-080-RN47PY",
+      "op": "move",
+      "w": "VQ8PX9",
+      "from": "doing",
+      "to": "review"
+    },
+    {
       "seq": 353,
       "t": "2026-12-02T23:10",
       "a": "ai",
@@ -2646,16 +2656,6 @@
       "w": "NEMWG1",
       "from": "doing",
       "to": "review"
-    },
-    {
-      "seq": 307,
-      "t": "2026-10-28T10:39",
-      "a": "ai",
-      "id": "KAN-081-33245K",
-      "op": "move",
-      "w": "NEMWG1",
-      "from": "backlog",
-      "to": "doing"
     }
   ],
   "waivers": [

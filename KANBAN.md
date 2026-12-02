@@ -45,20 +45,21 @@
 ## 할 일
 
 ## 진행 중
-- `KAN-080-RN47PY` P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성 — 생성:ai · 최종:ai · 갱신:2026-12-02
+
+## 검토
+- `KAN-080-RN47PY` P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성 — 생성:ai · 최종:ai · 갱신:2026-12-03
   - 짧은 제목: 템플릿 조립 가능성(P5 · P6 · P10)
   - 목적: KAN-082 가 고치지 않고 남긴 P5 · P6 · P10 을 고쳐 viz 템플릿을 큰 그림의 부품으로 쓸 수 있게 한다
   - 이유: 템플릿이 자기 Canvas 를 갖고 가이드 wrapper 를 건너뛰며 한글 폭을 절반으로 잡아, 소비자(~/resume 도식 45개)가 템플릿 대신 atom 위에 중간층을 직접 짓는다
   - 목표: 템플릿을 큰 그림 안에 조각(<g>)으로 넣고 Edge 로 이을 수 있으며, 가이드의 wrapper 등록이 템플릿에서도 렌더되고, 한글 라벨 폭이 실제보다 작게 나오지 않는다. 내용 기반 크기 노드가 생긴다
   - 메모: 보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다
-  - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (10/11 · 최근 12-03)
+  - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (11/11 · 최근 12-03)
   - 계획 리포트: KANBAN/reports/KAN-080-RN47PY.report.html (최신 아님)
+  - 검토 문서: KANBAN/reviews/KAN-080-RN47PY.review.md (승인 0/6 · 검토 대기)
   - 원문:
     ```text
     resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해
     ```
-
-## 검토
 
 ## 완료
 - `KAN-020` visualization **유형(패턴/템플릿) 축** 매니페스트 + selector 인프라 구현 — 생성:유저 · 최종:유저 · 갱신:2026-08-14
