@@ -1,4 +1,4 @@
-import React, { useId, useMemo, type ReactNode } from 'react';
+import React, { useContext, useId, useMemo, type ReactNode } from 'react';
 import { CanvasContext } from '../context/CanvasContext';
 import type { BBox, NodeSpec, EdgeSpec } from '../types/data';
 import { vvar } from '../tokens/contract';
@@ -19,6 +19,15 @@ export interface CanvasProps extends Omit<React.SVGAttributes<SVGSVGElement>, 'r
   markerFill?: string;
   /** 화살촉 크기. 적지 않으면 스타일 가이드의 `edge.marker.size`. */
   markerSize?: number;
+  /**
+   * 그릴 뿌리. `'group'` 이면 자기 `<svg>` 대신 바깥 Canvas 안의 `<g>` 로 그린다(KAN-080) — 템플릿을 남의 그림에 끼워 넣을 때
+   * 템플릿에 준다(템플릿은 남은 props 를 Canvas 로 넘긴다). viewBox 의 왼쪽 위가 `x` · `y` 에 오도록 옮기기만 하고 크기는 바꾸지
+   * 않는다 — `width` · `height` 와 viewBox 의 크기는 쓰지 않는다. 화살촉은 바깥 Canvas 의 정의를 쓰므로 `markerStroke` ·
+   * `markerFill` · `markerSize` 도 쓰지 않는다. 안의 Edge 는 이 Canvas 의 노드를 잇는다. 바깥 Edge 가 안 노드를 이으려면
+   * 템플릿의 정적 함수 `vizBoxes` 가 바깥 registry 에 `그룹id/노드id` 로 상자를 올려야 한다(노드와 선을 그리는 템플릿).
+   * 바깥 Canvas 가 없으면 `'svg'` 처럼 그리고 알린다. 기본 `'svg'`.
+   */
+  as?: 'svg' | 'group';
 }
 
 /** registry 에 올라가는 상자 하나. */
@@ -37,6 +46,14 @@ export interface VizBoxesContext {
  * 써 넣지 않는 것은 형제 렌더 순서에 기대지 않으려는 것이다 — 정적 함수는 서버 렌더 한 번으로 끝난다.
  */
 export type VizBoxesFn<P = unknown> = (props: P, ctx: VizBoxesContext) => readonly VizBox[];
+
+/** viewBox 문자열의 왼쪽 위와 크기. 숫자 넷이 아니면 null. */
+export function parseViewBox(viewBox: string | undefined): BBox | null {
+  if (!viewBox) return null;
+  const n = viewBox.trim().split(/[\s,]+/).map(Number);
+  if (n.length !== 4 || n.some((v) => !Number.isFinite(v))) return null;
+  return { x: n[0]!, y: n[1]!, width: n[2]!, height: n[3]! };
+}
 
 function buildRegistryFromData(nodes: NodeSpec[]): Record<string, BBox> {
   const reg: Record<string, BBox> = {};
@@ -83,6 +100,19 @@ function scanChildRegistry(children: ReactNode, ctx: VizBoxesContext): Record<st
   return { ...reg, ...scanChildBoxes(children, ctx) };
 }
 
+/**
+ * Canvas 가 노드 위치 목록(registry)으로 쓰는 상자. data 가 있으면 data 의 노드가 registry 다(자식의 x · y · width · height 는
+ * 보지 않는다 — 예전과 같다). 어느 쪽이든 타입에 `vizBoxes` 가 붙은 직접 자식의 상자는 더한다(KAN-080). 끼워 넣은 템플릿의
+ * `vizBoxes` 도 이 함수로 같은 상자를 얻는다 — 그리는 길과 상자를 내는 길이 갈리지 않게 한다.
+ */
+export function canvasRegistry(
+  props: { data?: CanvasProps['data']; children?: ReactNode },
+  ctx: VizBoxesContext,
+): Record<string, BBox> {
+  if (props.data) return { ...buildRegistryFromData(props.data.nodes), ...scanChildBoxes(props.children, ctx) };
+  return scanChildRegistry(props.children, ctx);
+}
+
 export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
   (
     {
@@ -98,6 +128,7 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
       markerFill,
       markerSize,
       style,
+      as = 'svg',
       ...props
     },
     ref,
@@ -105,16 +136,20 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
     const uid = useId().replace(/:/g, 'c');
     const foundation = useVizFoundation();
     const measure = useTextMeasurer();
+    const outer = useContext(CanvasContext);
+    const group = as === 'group' && outer !== null;
+    if (as === 'group' && outer === null) {
+      console.warn('[bbangto/diagram] Canvas as="group": 바깥 Canvas 가 없어 svg 로 그립니다');
+    }
 
-    // data 가 있으면 data 의 노드가 registry 다(자식의 x · y · width · height 는 보지 않는다 — 예전과 같다). 어느 쪽이든
-    // 타입에 `vizBoxes` 가 붙은 직접 자식의 상자는 더한다(KAN-080).
-    const registry = useMemo<Record<string, BBox>>(() => {
-      const ctx: VizBoxesContext = { measure };
-      if (data) return { ...buildRegistryFromData(data.nodes), ...scanChildBoxes(children, ctx) };
-      return scanChildRegistry(children, ctx);
-    }, [data, children, measure]);
+    const registry = useMemo<Record<string, BBox>>(
+      () => canvasRegistry({ data, children }, { measure }),
+      [data, children, measure],
+    );
 
-    const ctxValue = useMemo(() => ({ registry, uid }), [registry, uid]);
+    // 끼워 넣으면 안의 Edge 가 바깥 Canvas 의 화살촉 정의(바깥 uid)를 가리킨다.
+    const markerUid = group ? outer.uid : uid;
+    const ctxValue = useMemo(() => ({ registry, uid: markerUid }), [registry, markerUid]);
 
     const titleId = `${uid}-title`;
     const descId = `${uid}-desc`;
@@ -122,6 +157,36 @@ export const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
     const hasDesc = Boolean(desc);
 
     const effectiveBg = vvar('canvas', 'bg');
+
+    if (group) {
+      // svg 에만 뜻이 있는 속성은 <g> 에 넘기지 않는다. x · y 는 옮길 자리다.
+      const { x, y, preserveAspectRatio: _par, xmlns: _xmlns, ...gProps } = props;
+      void _par;
+      void _xmlns;
+      const vb = parseViewBox(viewBox);
+      const dx = Number(x ?? 0) - (vb?.x ?? 0);
+      const dy = Number(y ?? 0) - (vb?.y ?? 0);
+      return (
+        <CanvasContext.Provider value={ctxValue}>
+          <g
+            role="group"
+            aria-labelledby={
+              hasTitle
+                ? [titleId, hasDesc ? descId : ''].filter(Boolean).join(' ')
+                : undefined
+            }
+            transform={`translate(${dx} ${dy})`}
+            style={style}
+            data-bbangto-viz-group={typeof props.id === 'string' ? props.id : ''}
+            {...(gProps as React.SVGAttributes<SVGGElement>)}
+          >
+            {hasTitle && <title id={titleId}>{title}</title>}
+            {hasDesc && <desc id={descId}>{desc}</desc>}
+            {children}
+          </g>
+        </CanvasContext.Provider>
+      );
+    }
 
     return (
       <CanvasContext.Provider value={ctxValue}>
