@@ -24,9 +24,13 @@ status: 검토 대기
 | 베이스 | `1cb172c` |
 | 변경 훑기 | `git diff 1cb172c...HEAD` |
 
-**커밋 18건**
+**커밋 22건**
 
 ```text
+e67e098 kanban: KAN-080-RN47PY 검토 1번 의견 반영 기록 · 새 카드로 넘긴 셋 적어 둠
+7420d6b fix(visualization): 끼워 넣은 샘플 도식의 깨진 곳 — 그룹 상자 · 경계 이름표 · 배치 (KAN-080 검토 1번)
+4082068 kanban: KAN-080-RN47PY 검토 판정 반영 — 항목 2~6 승인, 1번 추가 의견(샘플 도식이 깨져 있음)
+edf3700 kanban: KAN-080-RN47PY S11 끝 · 검토로 옮김 — 검토서(판단 항목 6)와 첨부 그림
 680e0f4 docs(visualization): README 「바뀐 동작」 절 — 글자 폭 · 가이드 wrapper · 템플릿 끼워 넣기 (KAN-080 S11)
 86b3206 KAN-080-RN47PY S11: 소비자 모양 예시 스토리와 묶음 3 변경셋
 3aeb5ce KAN-080-RN47PY S10: 템플릿 vizBoxes 로 바깥 Edge 가 그룹 · 안 노드에 닿는다
@@ -47,34 +51,48 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 5edcc1e kanban: KAN-080-RN47PY 진행 중으로 이동 — 「순차 진행」, 묶음 1 시작
 ```
 
-**변경 파일 193개 (+3661 −384)**
+**변경 파일 210개 (+7097 −493)**
 
 | 파일 | 상태 | 추가 | 삭제 |
 |---|:--:|---:|---:|
-| `.changeset/kan-080-embed-group.md` | M | 15 | 0 |
+| `.changeset/kan-080-embed-group.md` | M | 17 | 0 |
 | `.changeset/kan-080-guide-wrappers-in-templates.md` | M | 16 | 0 |
 | `.changeset/kan-080-text-width-and-auto-size.md` | M | 15 | 0 |
 | `.gitattributes` | M | 7 | 0 |
 | `.gitignore` | M | 3 | 0 |
-| `.kanban/archive.jsonl` | M | 1 | 0 |
-| `.kanban/log.md` | M | 1 | 1 |
-| `.kanban/state.json` | M | 14 | 15 |
+| `.kanban/archive.jsonl` | M | 2 | 0 |
+| `.kanban/log.md` | M | 2 | 2 |
+| `.kanban/reviews/KAN-080-RN47PY.events.jsonl` | M | 19 | 0 |
+| `.kanban/reviews/KAN-080-RN47PY.review.json` | M | 21 | 0 |
+| `.kanban/state.json` | M | 25 | 26 |
 | `KANBAN.board.html` | M | 2 | 2 |
-| `KANBAN.md` | M | 11 | 11 |
+| `KANBAN.md` | M | 13 | 12 |
 | `KANBAN/batches/KAN-080-RN47PY.batch1.md` | M | 1 | 0 |
 | `KANBAN/batches/KAN-080-RN47PY.batch2.md` | M | 1 | 0 |
 | `KANBAN/batches/KAN-080-RN47PY.batch3.md` | M | 6 | 0 |
-| `KANBAN/cards/KAN-080-RN47PY.md` | M | 42 | 10 |
+| `KANBAN/cards/KAN-080-RN47PY.md` | M | 49 | 11 |
 | `KANBAN/requests/backlog/.gitkeep` | M | 0 | 0 |
 | `KANBAN/requests/doing/.gitkeep` | M | 0 | 0 |
 | `KANBAN/requests/done/.gitkeep` | M | 0 | 0 |
 | `KANBAN/requests/review/.gitkeep` | M | 0 | 0 |
 | `KANBAN/requests/todo/.gitkeep` | M | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/0a3281e7db36.narrow.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/0a3281e7db36.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/2d00bf140b63.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/78d9c443c615.narrow.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/78d9c443c615.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/810c9c00c80d.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/ab653413fb6e.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/fc54f963146f.narrow.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.assets/fc54f963146f.png` | B | 0 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.review.html` | M | 2700 | 0 |
+| `KANBAN/reviews/KAN-080-RN47PY.review.md` | M | 513 | 0 |
 | `apps/storybook/src/stories/ExtendWhenMissing.stories.tsx` | M | 6 | 3 |
 | `apps/storybook/src/stories/VizStyleGuideBentoStat01.stories.tsx` | M | 3 | 2 |
+| `apps/storybook/src/stories/visualization/Atoms.stories.tsx` | M | 5 | 13 |
 | `apps/storybook/src/stories/visualization/DiagramExamples.stories.tsx` | M | 2 | 1 |
 | `apps/storybook/src/stories/visualization/DiagramsP3.stories.tsx` | M | 3 | 2 |
-| `apps/storybook/src/stories/visualization/Embedding.stories.tsx` | M | 173 | 0 |
+| `apps/storybook/src/stories/visualization/Embedding.stories.tsx` | M | 172 | 0 |
 | `apps/storybook/src/stories/visualization/G1Templates.stories.tsx` | M | 7 | 6 |
 | `apps/storybook/src/stories/visualization/G2Templates.stories.tsx` | M | 7 | 6 |
 | `apps/storybook/src/stories/visualization/G4Templates.stories.tsx` | M | 5 | 4 |
@@ -82,7 +100,7 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `apps/storybook/src/stories/visualization/Molecules.stories.tsx` | M | 73 | 5 |
 | `apps/storybook/src/stories/visualization/Structure.stories.tsx` | M | 3 | 2 |
 | `apps/storybook/src/stories/visualization/TextWidth.stories.tsx` | M | 114 | 0 |
-| `apps/storybook/src/stories/visualization/TokenWiringGate.stories.tsx` | M | 2 | 1 |
+| `apps/storybook/src/stories/visualization/TokenWiringGate.stories.tsx` | M | 5 | 4 |
 | `apps/storybook/src/stories/visualization/_wrapperDecor.ts` | M | 20 | 0 |
 | `packages/visualization-style-guide-catalog/src/_nodeUnderlay.tsx` | M | 33 | 0 |
 | `packages/visualization-style-guide-catalog/src/bauhausGeometric.tsx` | M | 2 | 0 |
@@ -99,8 +117,9 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization-style-guide-catalog/src/ukiyoeFlat.tsx` | M | 2 | 0 |
 | `packages/visualization-style-guide-catalog/src/wrapperText.test.ts` | M | 27 | 0 |
 | `packages/visualization-style-guide-catalog/src/wrapperUnderlay.test.ts` | M | 104 | 0 |
-| `packages/visualization/README.md` | M | 53 | 0 |
-| `packages/visualization/src/atoms/Canvas.tsx` | M | 125 | 16 |
+| `packages/visualization/README.md` | M | 57 | 0 |
+| `packages/visualization/src/atoms/Boundary.tsx` | M | 24 | 19 |
+| `packages/visualization/src/atoms/Canvas.tsx` | M | 135 | 34 |
 | `packages/visualization/src/atoms/Edge.tsx` | M | 6 | 3 |
 | `packages/visualization/src/atoms/EdgeLabel.tsx` | M | 20 | 11 |
 | `packages/visualization/src/atoms/MilestoneMarker.tsx` | M | 3 | 1 |
@@ -114,6 +133,8 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization/src/geometry/text.test.ts` | M | 133 | 0 |
 | `packages/visualization/src/geometry/text.ts` | M | 104 | 10 |
 | `packages/visualization/src/index.ts` | M | 1 | 0 |
+| `packages/visualization/src/internal/fitViewBox.test.ts` | M | 20 | 0 |
+| `packages/visualization/src/internal/fitViewBox.ts` | M | 10 | 0 |
 | `packages/visualization/src/internal/parts/ActorGlyph.tsx` | M | 5 | 0 |
 | `packages/visualization/src/internal/parts/AutoSizeNode.tsx` | M | 5 | 0 |
 | `packages/visualization/src/internal/parts/Axis.tsx` | M | 5 | 0 |
@@ -155,7 +176,7 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization/src/internal/parts/VsDivider.tsx` | M | 5 | 0 |
 | `packages/visualization/src/internal/parts/parts.test.tsx` | M | 78 | 0 |
 | `packages/visualization/src/internal/parts/wrappable.tsx` | M | 30 | 0 |
-| `packages/visualization/src/internal/templateBoxes.ts` | M | 67 | 0 |
+| `packages/visualization/src/internal/templateBoxes.ts` | M | 76 | 0 |
 | `packages/visualization/src/internal/testing/templateCases.tsx` | M | 644 | 0 |
 | `packages/visualization/src/molecules/AutoSizeNode.test.tsx` | M | 91 | 0 |
 | `packages/visualization/src/molecules/AutoSizeNode.tsx` | M | 87 | 0 |
@@ -185,17 +206,17 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization/src/templates/ActivityDiagram.tsx` | M | 8 | 5 |
 | `packages/visualization/src/templates/ArchiMateDiagram.tsx` | M | 61 | 41 |
 | `packages/visualization/src/templates/ArchiMateViewpointDiagram.tsx` | M | 7 | 4 |
-| `packages/visualization/src/templates/ArchitectureDiagram.tsx` | M | 10 | 5 |
+| `packages/visualization/src/templates/ArchitectureDiagram.tsx` | M | 13 | 12 |
 | `packages/visualization/src/templates/AreaChart.tsx` | M | 2 | 1 |
 | `packages/visualization/src/templates/BPMNCollaborationDiagram.tsx` | M | 8 | 4 |
 | `packages/visualization/src/templates/BPMNDiagram.tsx` | M | 8 | 4 |
 | `packages/visualization/src/templates/BarChart.tsx` | M | 2 | 1 |
 | `packages/visualization/src/templates/BlockDiagram.tsx` | M | 7 | 3 |
 | `packages/visualization/src/templates/Boxplot.tsx` | M | 2 | 1 |
-| `packages/visualization/src/templates/C4CodeDiagram.tsx` | M | 8 | 4 |
-| `packages/visualization/src/templates/C4ComponentDiagram.tsx` | M | 8 | 4 |
-| `packages/visualization/src/templates/C4ContainerDiagram.tsx` | M | 12 | 8 |
-| `packages/visualization/src/templates/C4ContextDiagram.tsx` | M | 10 | 6 |
+| `packages/visualization/src/templates/C4CodeDiagram.tsx` | M | 10 | 10 |
+| `packages/visualization/src/templates/C4ComponentDiagram.tsx` | M | 10 | 10 |
+| `packages/visualization/src/templates/C4ContainerDiagram.tsx` | M | 14 | 14 |
+| `packages/visualization/src/templates/C4ContextDiagram.tsx` | M | 12 | 12 |
 | `packages/visualization/src/templates/C4DeploymentDiagram.tsx` | M | 6 | 2 |
 | `packages/visualization/src/templates/C4DynamicDiagram.tsx` | M | 10 | 6 |
 | `packages/visualization/src/templates/C4SystemLandscapeDiagram.tsx` | M | 11 | 7 |
@@ -224,7 +245,7 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization/src/templates/SankeyDiagram.tsx` | M | 1 | 1 |
 | `packages/visualization/src/templates/ScatterPlot.tsx` | M | 2 | 1 |
 | `packages/visualization/src/templates/ScreenFlow.tsx` | M | 6 | 3 |
-| `packages/visualization/src/templates/SequenceDiagram.tsx` | M | 11 | 4 |
+| `packages/visualization/src/templates/SequenceDiagram.tsx` | M | 21 | 15 |
 | `packages/visualization/src/templates/SitemapTree.tsx` | M | 2 | 2 |
 | `packages/visualization/src/templates/StackedBarChart.tsx` | M | 2 | 1 |
 | `packages/visualization/src/templates/StateDiagram.tsx` | M | 6 | 2 |
@@ -241,15 +262,16 @@ a0baf96 feat(visualization): 글자 폭 어림을 geometry/text.ts 하나로 모
 | `packages/visualization/src/templates/WaterfallChart.tsx` | M | 2 | 1 |
 | `packages/visualization/src/templates/WorkBreakdownStructure.tsx` | M | 2 | 2 |
 | `packages/visualization/src/templates/ZenUMLDiagram.tsx` | M | 3 | 0 |
-| `packages/visualization/src/templates/embedGroup.test.tsx` | M | 181 | 0 |
+| `packages/visualization/src/templates/embedGroup.test.tsx` | M | 235 | 0 |
 | `packages/visualization/src/templates/wrapperRouting.test.tsx` | M | 265 | 0 |
 | `packages/visualization/tsup.config.ts` | M | 2 | 0 |
 
-**롤백 태그 12개**
+**롤백 태그 14개**
 
 ```text
 kan/KAN-080-RN47PY/S1
 kan/KAN-080-RN47PY/S10
+kan/KAN-080-RN47PY/S11
 kan/KAN-080-RN47PY/S2
 kan/KAN-080-RN47PY/S3
 kan/KAN-080-RN47PY/S4
@@ -260,6 +282,7 @@ kan/KAN-080-RN47PY/S8
 kan/KAN-080-RN47PY/S9
 kan/KAN-080-RN47PY/batch1
 kan/KAN-080-RN47PY/batch2
+kan/KAN-080-RN47PY/batch3
 ```
 
 ## 2. 검증 — 기준과 실행 결과
@@ -281,27 +304,27 @@ kan/KAN-080-RN47PY/batch2
 **실행 결과**
 
 ```text
-$ pnpm typecheck  (01:16)
-.../visualization-style-guide-catalog typecheck: Done — 종료코드 0
-$ pnpm build  (01:16, 끝에서 번들 크기 게이트)
-      Tests  23 passed (23) — 종료코드 0 · visualization 전체 231378B / 상한 231424B
-$ LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test  (01:22, 예시 스토리를 고친 뒤 다시 돌림)
- Test Files  201 passed (201)
-      Tests  1335 passed (1335) — 종료코드 0
-$ pnpm --filter storybook build  (01:20)
-Storybook build completed successfully — 종료코드 0
-$ pnpm test:unit  (01:15)
+2026-12-04 검토 1번 의견을 반영한 뒤(커밋 7420d6b) 다시 돌린 결과
+$ pnpm typecheck — 종료코드 0
+$ pnpm build  (끝에서 번들 크기 게이트)
+      Tests  23 passed (23) — 종료코드 0 · visualization 전체 230910B / 상한 231424B
+$ pnpm test:unit
 packages/hooks test:       Tests  115 passed (115)
 packages/foundations test:       Tests  143 passed (143)
-packages/visualization test:       Tests  756 passed (756)
+packages/visualization test:       Tests  761 passed (761)
 packages/style-guide-catalog test:       Tests  116 passed (116)
 .../visualization-style-guide-catalog test:       Tests  147 passed (147)
 — 종료코드 0
-서버 렌더 시험 세 벌(visualization 756 안): templates/edgeLabels.test.tsx · templates/wrapperRouting.test.tsx(93) · templates/embedGroup.test.tsx(110)
-브라우저 폭 시험 VISUALIZATION/TextWidth · 예시 스토리 VISUALIZATION/Embedding TwoTemplatesLinked: pnpm test 1335 안에서 통과
-정적 검사 둘: geometry/text.test.ts(글자 수 × 상수는 text.ts 밖에 없다) · wrapperRouting.test.tsx(원형을 직접 그리는 곳이 없다) — visualization 756 안
-접근성: 예시 스토리를 정적 Storybook 으로 띄워 axe-core 4.12.1 을 돌림 — 위반 0건(Storybook 설정은 a11y test: 'todo' 라 게이트가 막지 않는다)
-QUALITY_CHECKLIST: 묶음 1 은 S4 커밋 ebf1b59, 묶음 3 은 S11 커밋 86b3206 에 붙였다. 묶음 2 를 닫은 S7 커밋 bbb321c 에는 빠졌다
+$ pnpm --filter storybook build
+Storybook build completed successfully — 종료코드 0
+$ LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test
+한 번에 돌리면 1334 passed · 1 failed — TemplateStyleMatrix 의 Expanded Matrix 가 60초 제한을 넘김(67초 · 66초).
+그때 이 컴퓨터에는 다른 작업이 함께 돌고 있었다(load average 20 안팎, 코어 12). 고치기 전 코드도 같은 부하에서 91초 걸렸다.
+$ LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 vitest --run --shard=1/4 … 4/4  (같은 시험을 넷으로 나눔, 60초 제한 그대로)
+      Tests  351 passed · 347 passed · 324 passed · 313 passed = 1335, 파일 201개 — 종료코드 0 넷
+서버 렌더 견줌: 재료 100건 가운데 이름표가 있는 경계를 그리는 11건만 다르고, 차이는 이름표 밑 선뿐이다.
+시각화 스토리 훑기: 329개 가운데 328개 확인(label-contrast-gate 는 훑는 도구의 15초 제한에 걸려 못 봄). 빈 곳에서 끝나는 선은 예시 스토리 하나였고 지금은 없다.
+접근성: 배치를 바꾼 예시 스토리를 정적 Storybook 으로 띄워 axe-core 4.12.1 을 다시 돌림 — 위반 0건, 통과 14건.
 ```
 
 ## 3. 판단 항목 — 스크립트가 판정할 수 없는 것
