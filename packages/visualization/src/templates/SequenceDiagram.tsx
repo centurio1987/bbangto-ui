@@ -112,17 +112,16 @@ export function SequenceDiagram({
     <Canvas data-viz-notation data={{ nodes: heads }} viewBox={autoViewBox} width={width} height={height} title={title} {...props}>
       {/* Fragments (behind lifelines) */}
       {fragments.map((f) => (
-        <React.Fragment key={f.id}>
-          <Boundary
-            x={f.x}
-            y={f.y}
-            width={f.width}
-            height={f.height}
-            label={`${f.kind}${f.guard ? ` [${f.guard}]` : ''}`}
-            dashPattern="4 3"
-            strokeWidth={1.5}
-          />
-        </React.Fragment>
+        <Boundary
+          key={f.id}
+          x={f.x}
+          y={f.y}
+          width={f.width}
+          height={f.height}
+          label={`${f.kind}${f.guard ? ` [${f.guard}]` : ''}`}
+          dashPattern="4 3"
+          strokeWidth={1.5}
+        />
       ))}
 
       {/* Lifelines */}

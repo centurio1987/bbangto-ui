@@ -6,8 +6,10 @@ import {
   Edge,
   Flowchart,
   NodeLabel,
+  autoNodeSize,
 } from '@centurio1987/bbangto-ui-visualization';
 import { expect, within } from 'storybook/test';
+import { pathEndpoints } from './_edgeGeometryGate';
 import { REAL_NODE } from './_wrapperDecor';
 
 /**
@@ -31,12 +33,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** C4 그룹 자리와 크기 — 바깥 Edge 가 그룹 상자에 닿는지 볼 때 쓴다. */
-const CTX = { x: 640, y: 90, width: 580, height: 390 };
+/** 내용으로 크기를 정하는 노드 — 선을 꺾는 높이를 노드 가운데로 잡으려고 같은 값으로 높이를 얻는다. */
+const GW = { title: 'API 게이트웨이', subtitle: '주문과 결제 요청을 나눠 보낸다', maxWidth: 240 };
+const GW_Y = 430;
+const GW_MID_Y = GW_Y + autoNodeSize(GW).height / 2;
 
 export const TwoTemplatesLinked: Story = {
   render: () => (
-    <Canvas viewBox="0 0 1240 720" width={1240} height={720} title="주문 · 결제 시스템 한눈에 보기">
+    <Canvas viewBox="0 0 1240 520" width={1240} height={520} title="주문 · 결제 시스템 한눈에 보기">
       {/* 머리 */}
       <NodeLabel x={20} y={36} width={1200} title="주문 · 결제 시스템 한눈에 보기" subtitle="도식 둘을 한 그림에 넣고 바깥 선으로 잇는다" fontSize={18} />
 
@@ -45,7 +49,7 @@ export const TwoTemplatesLinked: Story = {
         as="group"
         id="flow"
         x={20}
-        y={90}
+        y={170}
         viewBox="0 0 560 220"
         title="주문 처리 순서"
         data={{
@@ -61,12 +65,12 @@ export const TwoTemplatesLinked: Story = {
       <C4ContextDiagram
         as="group"
         id="ctx"
-        x={CTX.x}
-        y={CTX.y}
-        viewBox={`0 0 ${CTX.width} ${CTX.height}`}
+        x={640}
+        y={90}
+        viewBox="0 0 580 390"
         title="결제 플랫폼 맥락"
         data={{
-          boundary: { x: 10, y: 10, width: 560, height: 200, label: '결제 플랫폼' },
+          boundary: { x: 10, y: 10, width: 560, height: 240, label: '결제 플랫폼' },
           persons: [{ id: 'cust', x: 340, y: 280, width: 180, height: 90, name: '고객' }],
           systems: [
             { id: 'pg', x: 40, y: 60, width: 180, height: 100, name: '결제 게이트웨이' },
@@ -80,12 +84,12 @@ export const TwoTemplatesLinked: Story = {
       />
 
       {/* 내용으로 크기를 정하는 노드 */}
-      <AutoSizeNode id="gw" x={440} y={560} title="API 게이트웨이" subtitle="주문과 결제 요청을 나눠 보낸다" maxWidth={240} />
+      <AutoSizeNode id="gw" x={502} y={GW_Y} {...GW} />
 
-      {/* 바깥 선 — 안 노드 둘과 그룹 하나. 꺾은선은 끝 구간을 늘 가로로 그어(geometry/routing.ts) 아래에서 들어가면
-          상자 테두리를 따라 가므로, 아래에서 들어가는 둘은 직선으로 긋는다. */}
-      <Edge id="gw-pay" from="gw" to="flow/pay" routing="straight" label="주문 요청" />
-      <Edge id="gw-pg" from="gw" to="ctx/pg" routing="straight" label="결제 위임" />
+      {/* 바깥 선 — 안 노드 둘과 그룹 하나. 아래에서 들어가는 둘은 꺾는 점(waypoints)을 주어 ㄴ자로 긋는다. 꺾은선 기본
+          경로는 끝 구간을 늘 가로로 그어(geometry/routing.ts) 상자 아랫변을 따라 간다. */}
+      <Edge id="gw-pay" from="gw" to="flow/pay" fromSide="left" toSide="bottom" waypoints={[{ x: 440, y: GW_MID_Y }]} label="주문 요청" />
+      <Edge id="gw-pg" from="gw" to="ctx/pg" fromSide="right" toSide="bottom" waypoints={[{ x: 770, y: GW_MID_Y }]} label="결제 위임" />
       <Edge id="flow-ctx" from="flow" to="ctx" label="같은 주문" />
     </Canvas>
   ),
@@ -98,55 +102,50 @@ export const TwoTemplatesLinked: Story = {
     await expect(root.querySelectorAll('g[data-bbangto-viz-group="flow"]').length).toBe(1);
     await expect(root.querySelectorAll('g[data-bbangto-viz-group="ctx"]').length).toBe(1);
 
-    /** 요소의 칠한 상자를 바깥 svg 좌표로 낸다 — 끼워 넣은 <g> 의 translate 까지 더한다. */
-    const boxInRoot = (el: SVGGraphicsElement) => {
-      const b = el.getBBox();
+    /** 점에서 요소의 그린 윤곽선까지의 거리(바깥 svg 좌표). 채운 면이 아니라 눈에 보이는 테두리를 잰다. */
+    const distToOutline = (p: DOMPoint, el: SVGGeometryElement) => {
       const m = root.getScreenCTM()!.inverse().multiply(el.getScreenCTM()!);
-      const p = new DOMPoint(b.x, b.y).matrixTransform(m);
-      const q = new DOMPoint(b.x + b.width, b.y + b.height).matrixTransform(m);
-      return { x: p.x, y: p.y, width: q.x - p.x, height: q.y - p.y };
+      const total = el.getTotalLength();
+      let best = Infinity;
+      for (let at = 0; at <= total; at += 1) {
+        const q = el.getPointAtLength(at);
+        const r = new DOMPoint(q.x, q.y).matrixTransform(m);
+        best = Math.min(best, Math.hypot(r.x - p.x, r.y - p.y));
+      }
+      return best;
     };
-    const endOf = (edgeId: string) => {
-      const path = root.querySelector(`path[data-bbangto-viz-edge-id="${edgeId}"]`) as SVGPathElement | null;
-      return path ? path.getPointAtLength(path.getTotalLength()) : null;
-    };
-    const onBorder = (p: DOMPoint, b: { x: number; y: number; width: number; height: number }) => {
-      const t = 2;
-      const inside = p.x >= b.x - t && p.x <= b.x + b.width + t && p.y >= b.y - t && p.y <= b.y + b.height + t;
-      const near = Math.min(
-        Math.abs(p.x - b.x),
-        Math.abs(p.x - b.x - b.width),
-        Math.abs(p.y - b.y),
-        Math.abs(p.y - b.y - b.height),
-      );
-      return inside && near <= t;
-    };
-    const innerShape = (group: string, id: string) =>
-      root.querySelector(
-        `g[data-bbangto-viz-group="${group}"] ${REAL_NODE}[data-bbangto-viz-node-id="${id}"] [data-bbangto-viz-node-shape]`,
-      ) as SVGGraphicsElement;
+    const shapeOf = (nodeId: string, scope: ParentNode = root) =>
+      scope.querySelector(`${REAL_NODE}[data-bbangto-viz-node-id="${nodeId}"] [data-bbangto-viz-node-shape]`) as SVGGeometryElement;
+    const group = (id: string) => root.querySelector(`g[data-bbangto-viz-group="${id}"]`)!;
+    const boundary = group('ctx').querySelector('[data-bbangto-viz-boundary] rect') as SVGGeometryElement;
+    const pay = shapeOf('pay', group('flow'));
+    const pg = shapeOf('pg', group('ctx'));
 
-    // 2. 바깥 Edge 가 끼워 넣은 템플릿 안 노드에 닿는다 — 그린 도형의 테두리에서 끝난다
-    for (const [edgeId, group, id] of [
-      ['gw-pay', 'flow', 'pay'],
-      ['gw-pg', 'ctx', 'pg'],
-    ] as const) {
-      const end = endOf(edgeId);
-      const shape = innerShape(group, id);
-      await expect({ edgeId, drawn: !!end, shape: !!shape }).toEqual({ edgeId, drawn: true, shape: true });
-      const box = boxInRoot(shape);
-      await expect({ edgeId, end: [Math.round(end!.x), Math.round(end!.y)], box, onBorder: onBorder(end!, box) }).toMatchObject({
-        edgeId,
-        onBorder: true,
-      });
+    // 2. 바깥 선의 양 끝이 눈에 보이는 도형 테두리에 닿는다. 그룹으로 가는 선도 같다 — 그룹 상자가 여백까지 품으면 선이
+    //    아무것도 없는 곳에서 시작하고 끝난다(검토 1번 의견).
+    const ENDS: Record<string, [SVGGeometryElement, SVGGeometryElement]> = {
+      'gw-pay': [shapeOf('gw'), pay],
+      'gw-pg': [shapeOf('gw'), pg],
+      'flow-ctx': [pay, boundary],
+    };
+    const outer = [...root.querySelectorAll<SVGPathElement>('path[data-bbangto-viz-edge-id]')].filter(
+      (e) => !e.closest('g[data-bbangto-viz-group]'),
+    );
+    await expect(outer.map((e) => e.getAttribute('data-bbangto-viz-edge-id')).sort()).toEqual(Object.keys(ENDS).sort());
+    for (const e of outer) {
+      const id = e.getAttribute('data-bbangto-viz-edge-id')!;
+      const total = e.getTotalLength();
+      const gap = [
+        distToOutline(e.getPointAtLength(0), ENDS[id][0]),
+        distToOutline(e.getPointAtLength(total), ENDS[id][1]),
+      ];
+      await expect({ id, gap, touches: gap.every((g) => g <= 2.5) }).toMatchObject({ id, touches: true });
+
+      // 3. 바깥 선은 가로 · 세로로만 간다 — 사선은 다른 도형과 경계선을 비스듬히 가로지른다
+      const pts = pathEndpoints(e.getAttribute('d')!);
+      const slanted = pts.slice(1).filter((p, i) => Math.abs(p.x - pts[i].x) > 1 && Math.abs(p.y - pts[i].y) > 1);
+      await expect({ id, slanted }).toEqual({ id, slanted: [] });
     }
-
-    // 3. 바깥 Edge 가 그룹 상자(자리 · viewBox 크기)에 닿는다
-    const toGroup = endOf('flow-ctx');
-    await expect(toGroup).not.toBeNull();
-    await expect({ end: [Math.round(toGroup!.x), Math.round(toGroup!.y)], onBorder: onBorder(toGroup!, CTX) }).toMatchObject({
-      onBorder: true,
-    });
 
     // 4. 크기 노드의 글자가 노드 상자 안에 있다
     const auto = root.querySelector('[data-bbangto-viz-molecule="auto-size"]')!;

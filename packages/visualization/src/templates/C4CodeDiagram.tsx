@@ -10,6 +10,7 @@ import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
 import type { EntityAttribute } from '../molecules/EntityTable';
 import type { C4RelationshipSpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';
+import { fitViewBox } from '../internal/fitViewBox';
 import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type C4CodeElementKind = 'class' | 'entity' | 'generic';
@@ -72,12 +73,7 @@ export function C4CodeDiagram({
 
   const legend = relationLegendBox(allNodes, usedRelationKinds(relationships), data?.legend);
 
-  const autoViewBox = viewBox ?? (() => {
-    if (!allNodes.length) return '0 0 600 300';
-    const maxX = Math.max(...allNodes.map((n) => n.x + n.width), legend ? legend.x + legend.width : 0) + 20;
-    const maxY = Math.max(...allNodes.map((n) => n.y + n.height), legend ? legend.y + legend.height : 0) + 20;
-    return `0 0 ${maxX} ${maxY}`;
-  })();
+  const autoViewBox = viewBox ?? (allNodes.length ? fitViewBox(allNodes, legend, 20) : '0 0 600 300');
 
   return (
     <Canvas

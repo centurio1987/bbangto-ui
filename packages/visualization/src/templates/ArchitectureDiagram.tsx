@@ -11,6 +11,7 @@ import { relationLegendBox, type RelationLegendOption } from '../molecules/Legen
 import { relationEdgeProps, usedRelationKinds, type RelationKind } from '../atoms/relationKind';
 import type { NodeShape } from '../geometry/shapes';
 import type { EdgeRouting } from '../geometry/routing';
+import { fitViewBox } from '../internal/fitViewBox';
 import { groupVizBoxes } from '../internal/templateBoxes';
 
 export interface ArchServiceSpec {
@@ -94,13 +95,8 @@ export function ArchitectureDiagram({
 
   const legend = relationLegendBox([...groups, ...allNodes], usedRelationKinds(edges), data?.legend);
 
-  const autoViewBox = viewBox ?? (() => {
-    const all = [...groups, ...services];
-    if (!all.length) return '0 0 600 400';
-    const maxX = Math.max(...all.map((n) => n.x + n.width), legend ? legend.x + legend.width : 0) + 20;
-    const maxY = Math.max(...all.map((n) => n.y + n.height), legend ? legend.y + legend.height : 0) + 20;
-    return `0 0 ${maxX} ${maxY}`;
-  })();
+  const all = [...groups, ...services];
+  const autoViewBox = viewBox ?? (all.length ? fitViewBox(all, legend, 20) : '0 0 600 400');
 
   return (
     <Canvas

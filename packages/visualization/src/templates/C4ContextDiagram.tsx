@@ -11,6 +11,7 @@ import { relationLegendBox, type RelationLegendOption } from '../molecules/Legen
 import { relationEdgeProps, usedRelationKinds } from '../atoms/relationKind';
 import type { C4PersonSpec, C4SystemSpec, C4RelationshipSpec, C4BoundarySpec } from './c4Types';
 import { c4RelationshipLabel } from './c4Types';
+import { fitViewBox } from '../internal/fitViewBox';
 import { groupVizBoxes } from '../internal/templateBoxes';
 
 export type { C4PersonSpec, C4SystemSpec, C4RelationshipSpec, C4BoundarySpec };
@@ -65,12 +66,7 @@ export function C4ContextDiagram({
 
   const legend = relationLegendBox(allNodes, usedRelationKinds(relationships), data?.legend);
 
-  const autoViewBox = viewBox ?? (() => {
-    if (!allNodes.length) return '0 0 600 400';
-    const maxX = Math.max(...allNodes.map((n) => n.x + n.width), legend ? legend.x + legend.width : 0) + 20;
-    const maxY = Math.max(...allNodes.map((n) => n.y + n.height), legend ? legend.y + legend.height : 0) + 30;
-    return `0 0 ${maxX} ${maxY}`;
-  })();
+  const autoViewBox = viewBox ?? (allNodes.length ? fitViewBox(allNodes, legend, 30) : '0 0 600 400');
 
   return (
     <Canvas

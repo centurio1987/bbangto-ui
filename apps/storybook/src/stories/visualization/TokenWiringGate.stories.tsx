@@ -117,9 +117,9 @@ export const BoundaryFollowsGuide: Story = {
     await expect(getComputedStyle(prop).strokeWidth).toBe('5px');
     await expect(prop.getAttribute('rx')).toBe('0');
 
-    // 선 위 라벨의 halo 는 선을 끊을 만큼 두껍다(기본 3 이상, 선 두께 이상)
-    const halo = labelOf(canvasElement, 'on-line');
-    await expect(parseFloat(getComputedStyle(halo).strokeWidth)).toBeGreaterThanOrEqual(Math.max(3, BOUNDARY.width));
+    // 선 위 라벨 밑의 선은 가이드 두께만큼 끊긴다 — 두께를 기본값으로 계산하면 굵은 선이 남는다
+    const cut = canvasElement.querySelector('[data-wiring="on-line"] [data-bbangto-viz-boundary-label-knockout]') as SVGRectElement;
+    await expect(cut.height.baseVal.value).toBeGreaterThanOrEqual(BOUNDARY.width);
   },
 };
 

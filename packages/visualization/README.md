@@ -284,25 +284,29 @@ export function DecisionSketch() {
 ```tsx
 import { AutoSizeNode, C4ContextDiagram, Canvas, Edge, Flowchart } from '@centurio1987/bbangto-ui-visualization';
 
-<Canvas viewBox="0 0 1240 720" width={1240} height={720} title="주문 · 결제 시스템">
-  <Flowchart as="group" id="flow" x={20} y={90} viewBox="0 0 560 220" data={flowData} />
-  <C4ContextDiagram as="group" id="ctx" x={640} y={90} viewBox="0 0 580 400" data={c4Data} />
-  <AutoSizeNode id="gw" x={440} y={560} title="API 게이트웨이" />
-  <Edge from="gw" to="flow/pay" label="주문 요청" /> {/* 순서도 안의 노드 pay */}
-  <Edge from="gw" to="ctx/pg" label="결제 위임" />   {/* C4 안의 시스템 pg */}
-  <Edge from="flow" to="ctx" />                       {/* 그룹 상자끼리 */}
+<Canvas viewBox="0 0 1240 520" width={1240} height={520} title="주문 · 결제 시스템">
+  <Flowchart as="group" id="flow" x={20} y={170} viewBox="0 0 560 220" data={flowData} />
+  <C4ContextDiagram as="group" id="ctx" x={640} y={90} viewBox="0 0 580 390" data={c4Data} />
+  <AutoSizeNode id="gw" x={502} y={430} title="API 게이트웨이" />
+  {/* 순서도 안의 노드 pay, C4 안의 시스템 pg — 아래에서 들어가는 선은 꺾는 점을 준다 */}
+  <Edge from="gw" to="flow/pay" fromSide="left" toSide="bottom" waypoints={[{ x: 440, y: 450 }]} label="주문 요청" />
+  <Edge from="gw" to="ctx/pg" fromSide="right" toSide="bottom" waypoints={[{ x: 770, y: 450 }]} label="결제 위임" />
+  <Edge from="flow" to="ctx" /> {/* 그룹 상자끼리 */}
 </Canvas>
 ```
 
 - 끼워 넣은 템플릿은 바깥 `Canvas` 의 **직접 자식**으로 둔다. 그래야 Canvas 가 그 상자를 registry 에 올린다.
-- 크기는 바꾸지 않는다. 템플릿 viewBox 의 왼쪽 위가 `x` · `y` 에 오고, viewBox 의 한 단위가 바깥 그림의 한 단위다. 그룹 상자의
-  크기는 viewBox 의 크기다(viewBox 를 안 주면 템플릿이 정한 viewBox). `width` · `height` 는 쓰지 않는다.
+- 크기는 바꾸지 않는다. 템플릿 viewBox 의 왼쪽 위가 `x` · `y` 에 오고, viewBox 의 한 단위가 바깥 그림의 한 단위다.
+  `width` · `height` 는 쓰지 않는다.
+- 그룹 상자는 viewBox 가 아니라 **그린 것을 감싸는 상자**다(노드와 경계 · 범례). 그래서 그룹으로 가는 선이 여백이 아니라
+  그린 것의 가장자리에서 끝난다(시퀀스 도식은 참여자 머리와 조각 상자만 재고 생명선은 재지 않는다). 노드가 고르지 않게 놓여 가장자리 가운데가 비어 있으면 안 노드(`그룹id/노드id`)로 잇는다.
+- `Edge` 의 꺾은선은 끝 구간을 늘 가로로 긋는다. 위나 아래에서 들어가게 하려면 `toSide` 와 `waypoints` 를 함께 준다.
 - 바깥 `Edge` 는 `to="그룹id"` 로 그룹 상자에, `to="그룹id/노드id"` 로 안 노드에 닿는다. 시퀀스 도식은 참여자 머리가 노드다.
 - 노드를 `Edge` 로 잇는 템플릿 37개만 상자를 올린다. 나머지 32개(차트 · SitemapTree · WorkBreakdownStructure · KanbanBoard ·
   GitGraph · SankeyDiagram · Fishbone · 메타 프레임 셋 등)는 끼워 넣을 수 있지만 상자를 올리지 않으므로, 바깥 `Edge` 로
   이으려면 좌표(`{ x, y }`)를 준다.
 - `id` 가 없으면 상자를 올리지 않고 경고한다. 바깥 `Canvas` 가 없는 곳에서 `as="group"` 을 주면 예전처럼 svg 로 그리고 경고한다.
-- 저장소 Storybook 의 `VISUALIZATION/Embedding` 이 이 모양을 브라우저에서 그려 바깥 선이 안 노드 테두리에 닿는지 확인한다.
+- 저장소 Storybook 의 `VISUALIZATION/Embedding` 이 이 모양을 브라우저에서 그려 바깥 선의 양 끝이 눈에 보이는 도형 테두리에 닿는지 확인한다.
 
 ## 구현 규약 (구 PLAN §C-2)
 

@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { Canvas, canvasRegistry, groupShift, parseViewBox } from '../atoms/Canvas';
+import { Canvas, canvasRegistry, groupShift, isBox, parseViewBox } from '../atoms/Canvas';
 import type { BBox } from '../types/data';
 import type { CanvasProps, VizBox, VizBoxesFn } from '../atoms/Canvas';
 
@@ -13,17 +13,29 @@ export interface GroupPlacement {
 
 type WithVizBoxes = { vizBoxes?: VizBoxesFn<Record<string, unknown>> };
 
-/** viewBox 가 없을 때 그룹 상자의 크기 — 원점에서 가장 먼 노드의 오른쪽 · 아래까지. */
-function extentOf(boxes: readonly BBox[]): { width: number; height: number } {
+/**
+ * 그린 것을 감싸는 상자 — 노드 목록과, Canvas 의 직접 자식 중 x · y · width · height 를 가진 것(경계 · 범례 등). viewBox 를
+ * 쓰지 않는 것은 여백 때문이다 — 여백이 든 상자로 가는 선은 아무것도 없는 곳에서 끝난다(KAN-080 검토).
+ */
+function contentBox(nodes: readonly BBox[], children: ReactNode): BBox | null {
+  const boxes = [...nodes];
+  React.Children.forEach(children, (c) => {
+    if (React.isValidElement<object>(c) && isBox(c.props)) boxes.push(c.props);
+  });
+  if (!boxes.length) return null;
+  const x = Math.min(...boxes.map((b) => b.x));
+  const y = Math.min(...boxes.map((b) => b.y));
   return {
-    width: Math.max(0, ...boxes.map((b) => b.x + b.width)),
-    height: Math.max(0, ...boxes.map((b) => b.y + b.height)),
+    x,
+    y,
+    width: Math.max(...boxes.map((b) => b.x + b.width)) - x,
+    height: Math.max(...boxes.map((b) => b.y + b.height)) - y,
   };
 }
 
 /**
  * 템플릿의 정적 함수 `vizBoxes` 를 만든다(KAN-080 S10). 템플릿을 `as="group"` 으로 남의 Canvas 안에 끼워 넣으면, 바깥
- * Canvas 가 이 함수로 그룹 상자(`id`)와 안 노드 상자(`id/노드id`)를 자기 registry 에 올린다. 그래야 바깥 Edge 가
+ * Canvas 가 이 함수로 그룹 상자(`id` — 그린 것을 감싸는 상자)와 안 노드 상자(`id/노드id`)를 자기 registry 에 올린다. 그래야 바깥 Edge 가
  * `to="그룹id"` · `to="그룹id/노드id"` 로 그룹과 안 노드에 닿는다.
  *
  * 상자는 템플릿 함수를 한 번 불러 돌려받은 Canvas 요소의 props 에서 얻는다 — 노드 위치 목록은 Canvas 가 쓰는 `canvasRegistry`
@@ -52,16 +64,13 @@ export function groupVizBoxes<P extends GroupPlacement>(template: (props: P) => 
     }
     const cp = out.props as CanvasProps;
     const registry = canvasRegistry({ data: cp.data, children: cp.children }, ctx);
-    const vb = parseViewBox(cp.viewBox);
-    const size = vb ?? extentOf(Object.values(registry));
     // 템플릿은 남은 props 를 Canvas 로 넘기므로 Canvas 가 받은 x · y 가 그룹 자리다 — Canvas 가 <g> 를 옮긴 것과 같은 값을 쓴다.
     const { dx, dy } = groupShift(cp.viewBox, cp.x, cp.y);
-    const gx = Number(cp.x ?? 0);
-    const gy = Number(cp.y ?? 0);
-    const boxes: VizBox[] = [{ id: gid, x: gx, y: gy, width: size.width, height: size.height }];
-    for (const [id, b] of Object.entries(registry)) {
-      boxes.push({ id: `${gid}/${id}`, x: b.x + dx, y: b.y + dy, width: b.width, height: b.height });
-    }
+    const self = contentBox(Object.values(registry), cp.children) ?? parseViewBox(cp.viewBox);
+    const boxes: VizBox[] = [];
+    const add = (id: string, b: BBox) => boxes.push({ id, x: b.x + dx, y: b.y + dy, width: b.width, height: b.height });
+    if (self) add(gid, self);
+    for (const id in registry) add(`${gid}/${id}`, registry[id]!);
     return boxes;
   };
 }

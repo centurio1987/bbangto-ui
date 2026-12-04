@@ -120,8 +120,13 @@ describe('노드와 선을 그리는 템플릿은 그룹과 안 노드 상자를
     const self = boxes.find((b) => b.id === 't');
     const inner = boxes.filter((b) => b.id.startsWith('t/'));
     expect({ t, self: !!self, inner: inner.length > 0, said }).toEqual({ t, self: true, inner: true, said: [] });
-    // 그룹 상자는 x · y 에서 시작한다
-    expect({ t, x: self!.x, y: self!.y }).toEqual({ t, x: 300, y: 200 });
+    // 그룹 상자는 그린 것을 감싼다 — viewBox 여백이 들어가면 그룹으로 가는 선이 빈 곳에서 끝난다(검토 1번 의견)
+    for (const b of inner) {
+      expect({ t, id: b.id, inside: b.x >= self!.x && b.y >= self!.y && b.x + b.width <= self!.x + self!.width && b.y + b.height <= self!.y + self!.height }).toEqual({ t, id: b.id, inside: true });
+    }
+    const roomy = fn!(embed(t, { viewBox: '0 0 5000 4000' }).props as Record<string, unknown>, {}).find((b) => b.id === 't');
+    const tight = fn!(embed(t, { viewBox: '0 0 10 10' }).props as Record<string, unknown>, {}).find((b) => b.id === 't');
+    expect({ t, box: roomy }).toEqual({ t, box: tight });
 
     // 안 노드 상자는 템플릿이 Node 를 그린 자리를 그룹 자리만큼 옮긴 것이다(Node 로 그린 노드만 견준다)
     const drawn = drawnNodes(caseOf(t)!);
@@ -161,6 +166,55 @@ describe('노드와 선을 그리는 템플릿은 그룹과 안 노드 상자를
     expect(typeof fn).toBe('function');
     const ids = fn!(embed('ZenUMLDiagram').props as Record<string, unknown>, {}).map((b) => b.id);
     expect(ids).toEqual(['t', 't/u', 't/a']);
+  });
+
+  it('그룹 상자의 네 변은 그린 도형의 테두리다 — 노드만 있으면 노드들, 경계가 있으면 경계까지 감싼다', () => {
+    const flow = vizBoxesOf('Flowchart')!(
+      {
+        as: 'group', id: 'g', x: 100, y: 50, viewBox: '0 0 560 220',
+        data: {
+          nodes: [
+            { id: 'a', x: 40, y: 80, width: 140, height: 60, label: '가' },
+            { id: 'b', x: 340, y: 70, width: 160, height: 80, label: '나' },
+          ],
+          edges: [],
+        },
+      },
+      {},
+    );
+    expect(flow.find((b) => b.id === 'g')).toEqual({ id: 'g', x: 140, y: 120, width: 460, height: 80 });
+
+    const c4 = vizBoxesOf('C4ContextDiagram')!(
+      {
+        as: 'group', id: 'g', x: 100, y: 50, viewBox: '0 0 900 700',
+        data: {
+          boundary: { x: 10, y: 20, width: 300, height: 200, label: '경계' },
+          systems: [{ id: 's', x: 40, y: 60, width: 180, height: 100, name: '시스템' }],
+          persons: [{ id: 'p', x: 400, y: 70, width: 120, height: 90, name: '사람' }],
+        },
+      },
+      {},
+    );
+    expect(c4.find((b) => b.id === 'g')).toEqual({ id: 'g', x: 110, y: 70, width: 510, height: 200 });
+
+    // 시퀀스 도식은 참여자 머리와 조각 상자를 감싼다
+    const seq = vizBoxesOf('SequenceDiagram')!(
+      {
+        as: 'group', id: 'g', x: 0, y: 0, viewBox: '0 0 900 700',
+        data: {
+          participants: [{ id: 'a', x: 40, label: '가', width: 100 }, { id: 'b', x: 240, label: '나', width: 100 }],
+          messages: [],
+          fragments: [{ id: 'f', kind: 'alt', x: 20, y: 120, width: 400, height: 200 }],
+        },
+      },
+      {},
+    );
+    expect(seq.find((b) => b.id === 'g')).toMatchObject({ x: 20, width: 400 });
+  });
+
+  it('그린 상자가 없으면 viewBox 가 그룹 상자다', () => {
+    const boxes = vizBoxesOf('Flowchart')!({ as: 'group', id: 'g', x: 100, y: 50, viewBox: '0 0 560 220', data: { nodes: [], edges: [] } }, {});
+    expect(boxes).toEqual([{ id: 'g', x: 100, y: 50, width: 560, height: 220 }]);
   });
 
   it('그룹 id 가 없으면 상자를 올리지 않고 알린다', () => {

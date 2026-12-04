@@ -68,11 +68,17 @@ export function groupShift(
   return { dx: Number(x ?? 0) - (vb?.x ?? 0), dy: Number(y ?? 0) - (vb?.y ?? 0) };
 }
 
+/** 상자 넷(x · y · width · height)이 모두 숫자인가 — 자식 props 가 그린 자리를 말하는지 본다. */
+export function isBox(p: object): p is BBox {
+  const b = p as BBox;
+  return [b.x, b.y, b.width, b.height].every((v) => typeof v === 'number');
+}
+
+const toBox = ({ x, y, width, height }: BBox): BBox => ({ x, y, width, height });
+
 function buildRegistryFromData(nodes: NodeSpec[]): Record<string, BBox> {
   const reg: Record<string, BBox> = {};
-  for (const n of nodes) {
-    reg[n.id] = { x: n.x, y: n.y, width: n.width, height: n.height };
-  }
+  for (const n of nodes) reg[n.id] = toBox(n);
   return reg;
 }
 
@@ -83,7 +89,7 @@ function scanChildBoxes(children: ReactNode, ctx: VizBoxesContext): Record<strin
     if (!React.isValidElement(child)) return;
     const fn = (child.type as { vizBoxes?: VizBoxesFn }).vizBoxes;
     if (typeof fn !== 'function') return;
-    for (const b of fn(child.props, ctx)) reg[b.id] = { x: b.x, y: b.y, width: b.width, height: b.height };
+    for (const b of fn(child.props, ctx)) reg[b.id] = toBox(b);
   });
   return reg;
 }
@@ -93,22 +99,8 @@ function scanChildRegistry(children: ReactNode, ctx: VizBoxesContext): Record<st
   React.Children.forEach(children, (child) => {
     if (!React.isValidElement(child)) return;
     if (typeof (child.type as { vizBoxes?: VizBoxesFn }).vizBoxes === 'function') return;
-    const p = child.props as Record<string, unknown>;
-    const id = p['id'];
-    if (
-      typeof id === 'string' &&
-      typeof p['x'] === 'number' &&
-      typeof p['y'] === 'number' &&
-      typeof p['width'] === 'number' &&
-      typeof p['height'] === 'number'
-    ) {
-      reg[id] = {
-        x: p['x'] as number,
-        y: p['y'] as number,
-        width: p['width'] as number,
-        height: p['height'] as number,
-      };
-    }
+    const p = child.props as { id?: unknown };
+    if (typeof p.id === 'string' && isBox(p)) reg[p.id] = toBox(p);
   });
   return { ...reg, ...scanChildBoxes(children, ctx) };
 }

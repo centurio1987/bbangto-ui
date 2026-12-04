@@ -412,8 +412,8 @@ const BOUNDARY_LABEL_CASES: {
 ];
 
 /**
- * 라벨 뒤 knockout이 프레임 선을 끊는지 본다 — 끊으면 글리프가 밴드 높이에 걸쳐 있어도
- * 선이 글자를 가로지르지 않는다. 구현이 halo(글리프 둘레)든 사각형이든 모두 인정한다.
+ * 라벨 밑의 프레임 선이 글자 폭만큼 통째로 끊겼는지 본다. 글자 둘레에만 배경색을 두르는 방식(halo)은 인정하지 않는다 —
+ * 글자 사이 빈틈으로 대시 조각이 남아 밑줄이 군데군데 그어진 것처럼 보인다(KAN-080 검토 1번 의견).
  */
 function knockoutCoversLabel(
   g: SVGGElement,
@@ -421,17 +421,6 @@ function knockoutCoversLabel(
   frameTop: number,
   strokeWidth: number,
 ): boolean {
-  // (1) 글리프 둘레 halo — paint-order:stroke 로 배경색을 먼저 칠해 선을 끊는 방식.
-  const cs = getComputedStyle(text);
-  const haloWidth = parseFloat(cs.strokeWidth) || 0;
-  const hasHalo =
-    (cs.paintOrder ?? '').includes('stroke') &&
-    cs.stroke !== 'none' &&
-    cs.stroke !== '' &&
-    haloWidth >= strokeWidth;
-  if (hasHalo) return true;
-
-  // (2) 라벨 뒤 사각형 knockout — 밴드를 세로로 다 덮고 글자 폭을 다 가려야 인정한다.
   const ko = g.querySelector('[data-bbangto-viz-boundary-label-knockout]') as SVGGraphicsElement | null;
   if (!ko) return false;
   const k = ko.getBBox();
@@ -525,6 +514,9 @@ export const BoundaryLabelClearance: Story = {
         id: m.id,
         legible: m.inkClearance >= 0 || m.inkClearanceBelow >= 0 || m.knockoutCovers,
       }).toEqual({ id: m.id, legible: true });
+      // 선에 걸치는 배치(on-line)는 글자가 선에 닿지 않아도 선을 끊어야 한다 — 2px 남짓한 틈에 대시가 남으면 밑줄로 읽힌다.
+      const onLine = !BOUNDARY_LABEL_CASES.find((c) => c.id === m.id)!.placement;
+      await expect({ id: m.id, cut: m.knockoutCovers }).toEqual({ id: m.id, cut: onLine });
     }
   },
 };
