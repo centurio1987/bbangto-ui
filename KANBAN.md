@@ -53,7 +53,7 @@
   - 이유: 템플릿이 자기 Canvas 를 갖고 가이드 wrapper 를 건너뛰며 한글 폭을 절반으로 잡아, 소비자(~/resume 도식 45개)가 템플릿 대신 atom 위에 중간층을 직접 짓는다
   - 목표: 템플릿을 큰 그림 안에 조각(<g>)으로 넣고 Edge 로 이을 수 있으며, 가이드의 wrapper 등록이 템플릿에서도 렌더되고, 한글 라벨 폭이 실제보다 작게 나오지 않는다. 내용 기반 크기 노드가 생긴다
   - 메모: 보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다
-  - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (11/11 · 최근 12-03)
+  - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (11/11 · 최근 12-04)
   - 계획 리포트: KANBAN/reports/KAN-080-RN47PY.report.html (최신 아님)
   - 검토 문서: KANBAN/reviews/KAN-080-RN47PY.review.md (승인 5/6 · 추가 의견 1 · 추가 의견 총 1 · 검토 대기)
   - 원문:
