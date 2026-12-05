@@ -1983,7 +1983,17 @@
       "goal": "가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다",
       "goal_hash": "178c174d9ed19577fec49ae79bc7f82971f83158",
       "memo": "",
-      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "scope": [
+        "packages/visualization/src/templates/SitemapTree.tsx",
+        "packages/visualization/src/templates/WorkBreakdownStructure.tsx",
+        "packages/visualization/src/templates/IsometricScene.tsx",
+        "packages/visualization/src/templates/UMLSequenceDiagram.tsx",
+        "packages/visualization/src/templates/wrapperRouting.test.tsx",
+        "packages/visualization/src/internal/testing/templateCases.tsx",
+        "apps/storybook/src/stories/visualization/**",
+        ".changeset/**"
+      ]
     },
     "KAN-087-J793WB": {
       "col": "backlog",
