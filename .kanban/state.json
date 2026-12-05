@@ -1992,6 +1992,7 @@
         "packages/visualization/src/templates/wrapperRouting.test.tsx",
         "packages/visualization/src/internal/testing/templateCases.tsx",
         "apps/storybook/src/stories/visualization/**",
+        "packages/visualization/README.md",
         ".changeset/**"
       ]
     },
