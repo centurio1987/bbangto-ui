@@ -55,7 +55,7 @@
   - 메모: 보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다
   - 실행 문서: KANBAN/cards/KAN-080-RN47PY.md (11/11 · 최근 12-04)
   - 계획 리포트: KANBAN/reports/KAN-080-RN47PY.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-080-RN47PY.review.md (승인 5/6 · 추가 의견 1 · 추가 의견 총 2 · 검토 대기)
+  - 검토 문서: KANBAN/reviews/KAN-080-RN47PY.review.md (승인 6/6 · 추가 의견 총 2 · 검토 대기)
   - 원문:
     ```text
     resume viz 기능은 상대적으로 bbangto-ui의 viz를 사용할 때보다 케이스에 맞는 유연한 시각화를 제공한다. 그 원인도 분석해서 bbangto-ui에 보완이 필요한지 말해봐라 / (제안에 대한 답) 진행해
