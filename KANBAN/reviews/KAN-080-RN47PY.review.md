@@ -2,10 +2,11 @@
 card: KAN-080-RN47PY
 title: P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성
 created: 2026-12-03
-branch: KAN-080-RN47PY
-worktree: /home/centurio/orca/workspaces/bbangto-ui/KAN-080-RN47PY
+branch: main
+worktree: /home/centurio/bbangto-ui
 base: 1cb172c
 status: 검토 대기
+merged: bb389ebc0521
 ---
 
 # KAN-080-RN47PY 검토 요청 — P 계열 2차(P5~P11) 해소 — 유형 템플릿의 조립 가능성
@@ -19,10 +20,10 @@ status: 검토 대기
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `KAN-080-RN47PY` |
-| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-080-RN47PY` |
+| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-080-RN47PY` 의 끝 `bb389ebc0521` 을 main 에 병합), 대상은 아래 고정 범위 |
+| 워크트리 | `/home/centurio/bbangto-ui` |
 | 베이스 | `1cb172c` |
-| 변경 훑기 | `git diff 1cb172c...HEAD` |
+| 변경 훑기 | `git diff 1cb172c..bb389ebc0521` |
 
 **커밋 22건**
 

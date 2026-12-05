@@ -2,7 +2,7 @@
 card: KAN-080-RN47PY
 batch: 2
 created: 2026-12-02
-branch: KAN-080-RN47PY
+branch: main
 status: 계획
 steps: S5, S6, S7
 stages: S5 > S6 > S7
