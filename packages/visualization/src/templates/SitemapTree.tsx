@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
+import { Edge } from '../internal/parts/Edge';
 import { Node } from '../internal/parts/Node';
 import { NodeLabel } from '../internal/parts/NodeLabel';
 import { parseViewBox } from '../geometry/layout';
@@ -59,7 +60,8 @@ export function SitemapTree({
 
   return (
     <Canvas viewBox={viewBox} title={title} data-bbangto-viz-chart="sitemap" {...canvasProps}>
-      {/* elbow 커넥터: 부모 하단 → 자식 상단(수직-수평-수직). */}
+      {/* elbow 커넥터: 부모 하단 → 자식 상단(수직-수평-수직). 원형 Edge(대리 부품)로 그려 가이드의 Edge wrapper 를 거친다(KAN-086).
+          끝점은 좌표, 꺾는 점은 경유점이라 Edge 가 같은 꺾은선을 낸다 — 자식이 부모 바로 밑이면 같은 경유점 둘을 하나로 접는다. */}
       {laid.map((n) => {
         if (!n.parentId) return null;
         const p = pos.get(n.parentId)!;
@@ -68,12 +70,16 @@ export function SitemapTree({
         const cy = c.y - NODE_H / 2;
         const midY = (py + cy) / 2;
         return (
-          <path
+          <Edge
             key={`e-${n.id}`}
-            data-bbangto-viz-edge
-            data-viz-part="connector"
-            d={`M ${p.x} ${py} L ${p.x} ${midY} L ${c.x} ${midY} L ${c.x} ${cy}`}
-            style={{ fill: 'none' }}
+            from={{ x: p.x, y: py }}
+            to={{ x: c.x, y: cy }}
+            waypoints={[
+              { x: p.x, y: midY },
+              { x: c.x, y: midY },
+            ]}
+            routing="straight"
+            markerEnd="none"
           />
         );
       })}
