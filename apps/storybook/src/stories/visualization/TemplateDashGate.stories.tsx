@@ -95,8 +95,9 @@ const NOTATION_TEMPLATES = new Set(
 );
 
 /**
- * 가이드 대시를 따르는 관계선이 있는 템플릿. Edge 를 쓰는 비표준 10개, Edge 없이 관계선을 그리는 셋
- * (SitemapTree · WorkBreakdownStructure 의 트리 가지, IsometricScene 의 입체 연결선), 그리고 C4 여섯이다.
+ * 가이드 대시를 따르는 관계선이 있는 템플릿. Edge 를 쓰는 비표준 10개, 트리 가지 · 입체 연결선을 그리는 셋
+ * (SitemapTree · WorkBreakdownStructure 의 트리 가지, IsometricScene 의 입체 연결선 — KAN-086 부터 이 셋도 Edge 로 그린다),
+ * 그리고 C4 여섯이다.
  * GitGraph 의 선은 브랜치 색으로 칠하는 계열선이라 넣지 않는다.
  */
 const RELATION_TEMPLATES = [

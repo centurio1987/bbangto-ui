@@ -273,8 +273,10 @@ export function DecisionSketch() {
 - 가이드를 고른 그림에서 템플릿 노드에 그 가이드의 장식(고스트 윤곽 · 그림자 · 받침)이 붙는다. 장식도 `Node` 라
   `[data-bbangto-viz-node]` 로 세면 함께 잡힌다. 템플릿이 그린 노드만 세려면
   `:not([data-viz-wrapper-ghost]):not([data-viz-wrapper-underlay])` 를 붙인다.
-- 가이드에 wrapper 가 없으면 그림은 예전과 같다. SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의
-  생명선에는 닿지 않는다.
+- 트리 가지 선(SitemapTree · WorkBreakdownStructure) · IsometricScene 의 입체 연결선 · UMLSequenceDiagram 의 생명선도
+  원형 `Edge` · `Lifeline` 으로 그려, 가이드의 `Edge` · `Lifeline` wrapper 를 거친다.
+- 가이드에 wrapper 가 없으면 그림은 예전과 같다. UMLSequenceDiagram 의 생명선 머리만 SequenceDiagram 생명선과 같은
+  모양이 됐다 — 모서리가 각지고, 이름이 제목 글꼴로 머리 가운데에 놓인다. 가이드와 상관없이 바뀐다.
 
 ### 3. 템플릿을 다른 그림 안에 끼워 넣는다
 
@@ -373,9 +375,9 @@ import { AutoSizeNode, C4ContextDiagram, Canvas, Edge, Flowchart } from '@centur
 - **paint 채널을 늘리지 않는다.** 계약 채널은 `shape`·`edge` 둘이다. 면을 갈라야 하는 유형은
   `vvar('palette', 'pN')` 인라인 fill 과 fill-opacity 상수로, 텍스트 위계는 `vvar('typography', …)` 로 낸다.
 - **관계선은 가이드의 연결선 대시를 따르고, 표기법이 정한 선은 따르지 않는다.** 스타일 가이드의 `edge.dashPattern` 은
-  관계선 훅 `data-viz-part="connector"` 에만 걸린다. `Edge` 가 이 훅을 달고, Edge 없이 관계선을 그리는 템플릿
-  (SitemapTree·WorkBreakdownStructure 의 가지, IsometricScene 의 연결선)은 직접 단다. 축·눈금·뼈대·구분선처럼 같은 edge
-  칠을 쓰는 구조선에는 달지 않는다. 유형 메타의 `standard` 태그 템플릿(UML·BPMN·ArchiMate·SysML·DMN·ER·Packet)은
+  관계선 훅 `data-viz-part="connector"` 에만 걸린다. 이 훅은 `Edge` 만 단다 — 트리 가지(SitemapTree·WorkBreakdownStructure)와
+  IsometricScene 의 연결선도 `Edge` 로 그리고, 템플릿이 훅을 직접 달면 `templates/wrapperRouting.test.tsx` 의 정적 검사가
+  실패한다. 축·눈금·뼈대·구분선처럼 같은 edge 칠을 쓰는 구조선에는 달지 않는다. 유형 메타의 `standard` 태그 템플릿(UML·BPMN·ArchiMate·SysML·DMN·ER·Packet)은
   `Canvas` 에 `data-viz-notation` 을 달아 안쪽 연결선의 가이드 대시를 끈다. BPMN 시퀀스 흐름이 점선이 되면 메시지 흐름으로
   읽히기 때문이다. C4 는 태그가 있어도 달지 않는다 — C4 표기는 선 모양을 정하지 않으므로(c4model.com/diagrams/notation)
   관계선처럼 가이드를 따른다. 새 표준 템플릿의 표기법이 선 모양을 정하지 않으면 Dash Gate 의 `GUIDE_FOLLOWING_STANDARD` 에 적는다. 템플릿이 넘긴 인라인 대시(UML 의존 `5 3` 등)는 그대로 남는다. 한 그림에서 대시 선과 대비돼 뜻을 갖는
