@@ -92,7 +92,7 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 - [x] `S3` IsometricScene 입체 연결선을 Edge 대리 부품으로 그린다. 완료 기준: IsometricScene 의 경유 시험 · 정적 검사 · 렌더 비교가 초록이다
 - [x] `S4` UMLSequenceDiagram 생명선을 Lifeline 대리 부품으로 그린다 — 파일 안의 `Lifeline` 함수를 지우고 이름 색 규칙을 `labelColor` 로 지킨다. 완료 기준: vitest 경유 시험 · 정적 검사가 모두 초록이고, 생명선 끝 y · 머리 상자 위치와 크기 · 이름 글자 · 색이 지금과 같다는 시험이 초록이다
 - [x] `S5` 그림 확인과 문서 — 시험 가이드 스토리 play 를 초록으로 만들고, 바뀐 UML 생명선 머리를 고치기 전후로 찍는다. 카탈로그 가이드 몇 종과 가이드 없이 네 템플릿을 찍어, 가지 선 · 입체 연결선은 그대로이고 UML 생명선 머리만 세 군데 바뀌었는지 본다. KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 276-277 줄을 고치고 visualization patch 변경셋을 더한다. 완료 기준: 스토리 play 가 초록이고 전후 그림과 확인한 가이드 목록이 수행 내역에 있다
-- [ ] `S6` 마무리 — 품질 게이트 다섯과 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
+- [x] `S6` 마무리 — 품질 게이트 다섯과 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
 
 ## 검증
 - 품질 게이트 다섯이 초록이다: `pnpm typecheck` · `pnpm build` · `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test`(이 머신은 한국어 언어 설정이라 Calendar 스토리 7건이 글자를 못 찾는다 — HANDOFF.md) · `pnpm --filter storybook build` · `pnpm test:unit`.
@@ -122,3 +122,6 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 - 2026-12-06T22:56 · s:9d2ceaa2 · S4 done — UMLSequenceDiagram 생명선을 Lifeline 대리 부품으로 — 파일 안 Lifeline 함수 지움, 참가자 id 표시 유지, 이름 색은 면 · 테두리를 둘 다 준 경우만 labelColor 로 테두리 색. 시험 먼저: 지키는 것(머리 상자 · 점선 끝 y 290 · 이름 · 세 색, 색 규칙 네 경우)은 바꾸기 전에도 초록, 바뀌는 셋(rx 없음 · 제목 글꼴 · 가운데 맞춤)은 빨강 → 초록. 패키지 시험 774건 초록, tsc 통과
 - 2026-12-06T22:56 · s:9d2ceaa2 · S5 doing — 시작
 - 2026-12-06T23:00 · s:9d2ceaa2 · S5 done — 시험 가이드 스토리(EdgeLifelineWrapperGate) 초록(빌드 · 캐시 지운 뒤). 바꾸기 전(56f7252) 템플릿 넷을 임시로 꺼내 32가지(Provider 없음 · 기본 가이드 · 카탈로그 30종)로 전후 마크업을 견줌 — 32가지 모두 트리 둘은 접힌 점만 다르고 IsometricScene 은 같고 UML 은 생명선 안만 다름. 그림 셋: UML 전후(기본 · blueprint-technical-01), 시험 가이드로 그린 네 템플릿 전후. 문서: KAN-080 변경 기록 10줄 · README 276-277 · 376-377 · TemplateDashGate 주석 98-99 를 고치고 visualization patch 변경 기록(kan-086-edge-lifeline-in-templates.md)을 더함. 끼워 넣기 문서의 「36개」는 상자를 올리는 템플릿 수로 맞아 그대로 둠
+- 2026-12-06T23:00 · s:9d2ceaa2 · S6 doing — 시작
+- 2026-12-06T23:06 · s:9d2ceaa2 · S6 done — 품질 게이트 다섯 초록(typecheck · build · en_US 로 pnpm test 202파일 1336건 · storybook build · test:unit). 검토서 판단 항목 다섯(장식 전후 · UML 머리 · 끼워 넣기 상자 예외 · 메시지 라벨 · 계획과 달라진 곳)과 그림 넷을 붙이고 검토로 옮김
+- 2026-12-06T23:06 · s:9d2ceaa2 — 실행 표시 풀림 — 검토로 옮김

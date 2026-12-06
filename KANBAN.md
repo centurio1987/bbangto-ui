@@ -63,19 +63,20 @@
 ## 할 일
 
 ## 진행 중
+
+## 검토
 - `KAN-086-CFXEHR` 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선 — 생성:ai · 최종:ai · 갱신:2026-12-06
   - 짧은 제목: 가지 선 · 생명선을 기본 부품으로
   - 목적: SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의 생명선을 직접 그리지 않고 기본 부품으로 그린다
   - 이유: 이 세 곳만 스타일 가이드가 부품 모양을 바꾸는 장치를 거치지 않아, 선 모양을 바꾸는 가이드가 생기면 여기만 예전 모양으로 남는다
   - 목표: 가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다
-  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (5/6 · 최근 12-06)
+  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (6/6 · 최근 12-06)
   - 계획 리포트: KANBAN/reports/KAN-086-CFXEHR.report.html (최신 아님)
+  - 검토 문서: KANBAN/reviews/KAN-086-CFXEHR.review.md (승인 0/5 · 검토 대기)
   - 원문:
     ```text
     KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다
     ```
-
-## 검토
 
 ## 완료
 - `KAN-020` visualization **유형(패턴/템플릿) 축** 매니페스트 + selector 인프라 구현 — 생성:유저 · 최종:유저 · 갱신:2026-08-14

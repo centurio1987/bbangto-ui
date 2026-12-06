@@ -1,6 +1,6 @@
 {
   "next_id": 89,
-  "next_seq": 360,
+  "next_seq": 361,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -1966,7 +1966,7 @@
       "memo_hash": "bebdcb75a7a2e81b2e6255fb3e0c302c8ed7dd29"
     },
     "KAN-086-CFXEHR": {
-      "col": "doing",
+      "col": "review",
       "title": "가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선",
       "verbatim": "KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다",
       "생성": "ai",
@@ -2046,7 +2046,6 @@
     "KAN-085-XNM659",
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
-    "KAN-086-CFXEHR",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2131,9 +2130,20 @@
     "KAN-082.5-WPS4DX",
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
-    "KAN-080-RN47PY"
+    "KAN-080-RN47PY",
+    "KAN-086-CFXEHR"
   ],
   "recent": [
+    {
+      "seq": 360,
+      "t": "2026-12-06T23:06",
+      "a": "ai",
+      "id": "KAN-086-CFXEHR",
+      "op": "move",
+      "w": "Z3WP12",
+      "from": "doing",
+      "to": "review"
+    },
     {
       "seq": 359,
       "t": "2026-12-06T22:47",
@@ -2715,23 +2725,6 @@
       "reason": "유형 목록은 object diagram 을 VT-101(ClassDiagram), communication 을 VT-108(시퀀스)의 별칭으로 구현 완료 처리했지만, ClassBox 에는 인스턴스 표기와 빈 칸 억제가 없고(P9) 시퀀스 템플릿은 수명선 배치라 노드-링크 배치를 그리지 못한다",
       "goal": "같은 객체들을 시퀀스 도식(시간축)과 커뮤니케이션 도식(링크 위 번호)으로 각각 그릴 수 있고, 유형 목록의 구현 표시가 실제 export 를 가리킨다",
       "memo": "ClassBox 칸 고르기(P9)는 이 카드가 맡는다 — KAN-080 P9 와 겹친다. 간선 라벨 렌더 복구 뒤에 한다(ClassDiagram·ClassBox 를 함께 고친다)"
-    },
-    {
-      "seq": 313,
-      "t": "2026-11-24T10:45",
-      "a": "ai",
-      "id": "KAN-082.3-TJ665Y",
-      "op": "create",
-      "w": "S7030N",
-      "col": "backlog",
-      "title": "viz 배치 도식 보강 — 노드 중첩·스테레오타입·artifact, C4 Deployment 템플릿, C4 컨테이너 모양, 토폴로지 링크 라벨",
-      "verbatim": "",
-      "parent": "KAN-082-MD50S0",
-      "short": "배치 도식·C4 Deployment",
-      "purpose": "UMLDeploymentDiagram 에 노드 안 노드(VPC › 서브넷 › EC2 › 컨테이너)·스테레오타입·artifact 를 더하고, C4 Deployment 템플릿과 C4 컨테이너 모양(데이터베이스·큐), NetworkTopology 링크 라벨을 더한다",
-      "reason": "배포 도식의 화살표는 「어디에 올라가 있나」인데 지금 배포 노드는 평평한 cube 하나라 겹쳐 두면 이름이 가운데서 겹친다. C4 도식 여섯 가운데 Deployment 만 없고, C4 컨테이너는 DB·큐·앱이 모두 같은 상자다",
-      "goal": "원문의 예 「EC2 하나에 API 서버와 워커」를 배포 도식에서는 상자 하나 안의 둘로, 런타임 도식에서는 DB·큐 모양이 다른 상자 둘로 그릴 수 있다",
-      "memo": "간선 라벨 렌더 복구 뒤에 한다(UMLDeploymentDiagram·c4Types 를 함께 고친다). 새 export 는 유형 목록 §6 역방향 표와 typeMeta 등록을 함께 한다 — VT-104 별칭 「C4 deployment」가 실제 export 를 가리키게"
     }
   ],
   "waivers": [
