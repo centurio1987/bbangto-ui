@@ -41,16 +41,6 @@
   - 이유: publish-report 가 넘침 가드에 걸리면 height 를 손으로 늘려 피하고 있고, 이 일을 KAN-080 의 몫으로 적었지만 KAN-080 은 정할 것 4 에서 따로 두기로 했다
   - 목표: 템플릿 내용이 캔버스 밖으로 넘치지 않고, 넘침 가드에 걸리지 않는다
   - 메모: 근거: ~/.claude/skills/publish-report/SKILL.md:165 「일부 viz 템플릿은 내용 크기를 캔버스에 맞추지 않는다(예: Statistics 카드)」 · 2026-12-02 KAN-080 계획 승인 때 정할 것 4(별도 카드로 둠)를 추천대로 받음 · 어느 템플릿이 넘치는지 세지 않았다
-- `KAN-086-CFXEHR` 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선 — 생성:ai · 최종:ai · 갱신:2026-12-06
-  - 짧은 제목: 가지 선 · 생명선을 기본 부품으로
-  - 목적: SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의 생명선을 직접 그리지 않고 기본 부품으로 그린다
-  - 이유: 이 세 곳만 스타일 가이드가 부품 모양을 바꾸는 장치를 거치지 않아, 선 모양을 바꾸는 가이드가 생기면 여기만 예전 모양으로 남는다
-  - 목표: 가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다
-  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (0/6 · 최근 12-06)
-  - 원문:
-    ```text
-    KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다
-    ```
 - `KAN-087-J793WB` 시각화 카탈로그 가이드의 색 · 장식을 고친다 — neon-gradient-dark 노드 글자 대비, memphis-pattern 무늬, bento-stat 모서리 칩 — 생성:ai · 최종:ai · 갱신:2026-12-06
   - 짧은 제목: 카탈로그 가이드 색 · 장식 고치기
   - 목적: neon-gradient-dark 노드 글자 대비(4.28)를 4.5 이상으로 올리고, memphis-pattern 무늬와 가려지는 bento-stat 모서리 칩을 손본다
@@ -73,6 +63,17 @@
 ## 할 일
 
 ## 진행 중
+- `KAN-086-CFXEHR` 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선 — 생성:ai · 최종:ai · 갱신:2026-12-06
+  - 짧은 제목: 가지 선 · 생명선을 기본 부품으로
+  - 목적: SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의 생명선을 직접 그리지 않고 기본 부품으로 그린다
+  - 이유: 이 세 곳만 스타일 가이드가 부품 모양을 바꾸는 장치를 거치지 않아, 선 모양을 바꾸는 가이드가 생기면 여기만 예전 모양으로 남는다
+  - 목표: 가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다
+  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (0/6 · 최근 12-06)
+  - 계획 리포트: KANBAN/reports/KAN-086-CFXEHR.report.html (최신 아님)
+  - 원문:
+    ```text
+    KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다
+    ```
 
 ## 검토
 

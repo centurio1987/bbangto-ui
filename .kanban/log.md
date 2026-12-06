@@ -1,6 +1,7 @@
 # KANBAN 변경 이력
 > 최근 50건. 이보다 오래된 이력은 archive.jsonl 로 압축 보관한다.
 
+- #359 2026-12-06 22:47 · ai · KAN-086-CFXEHR 이동 백로그 → 진행 중
 - #358 2026-12-06 01:28 · ai · KAN-088-E6AZQE 생성 "시각화 접근성을 키보드 · 화면 낭독기로 확인하고, 가이드 장식이 실제 노드 표시를 다는 문제를 고친다" → 백로그
 - #357 2026-12-06 01:28 · ai · KAN-087-J793WB 생성 "시각화 카탈로그 가이드의 색 · 장식을 고친다 — neon-gradient-dark 노드 글자 대비, memphis-pattern 무늬, bento-stat 모서리 칩" → 백로그
 - #356 2026-12-06 01:28 · ai · KAN-086-CFXEHR 생성 "가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선" → 백로그
@@ -50,4 +51,3 @@
 - #315 2026-11-24 10:45 · ai · KAN-082.5-WPS4DX 생성 "viz SEI Views and Beyond 프레임 — Module·C&C·Allocation 세 뷰 슬롯" → 백로그 (상위 KAN-082-MD50S0)
 - #314 2026-11-24 10:45 · ai · KAN-082.4-FSH2T1 생성 "viz 객체 도식·커뮤니케이션 도식 — 인스턴스 스냅샷과 링크 위 번호 메시지" → 백로그 (상위 KAN-082-MD50S0)
 - #313 2026-11-24 10:45 · ai · KAN-082.3-TJ665Y 생성 "viz 배치 도식 보강 — 노드 중첩·스테레오타입·artifact, C4 Deployment 템플릿, C4 컨테이너 모양, 토폴로지 링크 라벨" → 백로그 (상위 KAN-082-MD50S0)
-- #312 2026-11-24 10:45 · ai · KAN-082.2-P4970X 생성 "viz 화살표 종류 구분과 범례 — 관계선 종류 데이터 + 도식 범례 부품" → 백로그 (상위 KAN-082-MD50S0)

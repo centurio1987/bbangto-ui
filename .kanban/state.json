@@ -1,6 +1,6 @@
 {
   "next_id": 89,
-  "next_seq": 359,
+  "next_seq": 360,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -1966,7 +1966,7 @@
       "memo_hash": "bebdcb75a7a2e81b2e6255fb3e0c302c8ed7dd29"
     },
     "KAN-086-CFXEHR": {
-      "col": "backlog",
+      "col": "doing",
       "title": "가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선",
       "verbatim": "KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다",
       "생성": "ai",
@@ -2042,7 +2042,6 @@
     "KAN-077-0YAFWG",
     "KAN-078-0TF6NT",
     "KAN-085-XNM659",
-    "KAN-086-CFXEHR",
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
     "KAN-020",
@@ -2129,9 +2128,20 @@
     "KAN-082.5-WPS4DX",
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
-    "KAN-080-RN47PY"
+    "KAN-080-RN47PY",
+    "KAN-086-CFXEHR"
   ],
   "recent": [
+    {
+      "seq": 359,
+      "t": "2026-12-06T22:47",
+      "a": "ai",
+      "id": "KAN-086-CFXEHR",
+      "op": "move",
+      "w": "Z3WP12",
+      "from": "backlog",
+      "to": "doing"
+    },
     {
       "seq": 358,
       "t": "2026-12-06T01:28",
@@ -2720,23 +2730,6 @@
       "reason": "배포 도식의 화살표는 「어디에 올라가 있나」인데 지금 배포 노드는 평평한 cube 하나라 겹쳐 두면 이름이 가운데서 겹친다. C4 도식 여섯 가운데 Deployment 만 없고, C4 컨테이너는 DB·큐·앱이 모두 같은 상자다",
       "goal": "원문의 예 「EC2 하나에 API 서버와 워커」를 배포 도식에서는 상자 하나 안의 둘로, 런타임 도식에서는 DB·큐 모양이 다른 상자 둘로 그릴 수 있다",
       "memo": "간선 라벨 렌더 복구 뒤에 한다(UMLDeploymentDiagram·c4Types 를 함께 고친다). 새 export 는 유형 목록 §6 역방향 표와 typeMeta 등록을 함께 한다 — VT-104 별칭 「C4 deployment」가 실제 export 를 가리키게"
-    },
-    {
-      "seq": 312,
-      "t": "2026-11-24T10:45",
-      "a": "ai",
-      "id": "KAN-082.2-P4970X",
-      "op": "create",
-      "w": "S7030N",
-      "col": "backlog",
-      "title": "viz 화살표 종류 구분과 범례 — 관계선 종류 데이터 + 도식 범례 부품",
-      "verbatim": "",
-      "parent": "KAN-082-MD50S0",
-      "short": "화살표 종류·범례",
-      "purpose": "관계선에 종류(동기 호출·비동기 메시지·데이터 이동·배치·의존)를 데이터로 적으면 선 모양과 화살촉이 달라지게 하고, 도식에 쓰인 종류를 모아 보이는 범례 부품을 더한다",
-      "reason": "원문의 실무 규칙은 「화살표 의미를 섞어야 하면 범례로 구분」인데 viz 에는 도식용 범례가 없고(Statistics 와플 안 범례뿐), C4·배포·아키텍처·네트워크 템플릿은 선마다 모양을 바꿀 칸이 없으며, 관계 매핑(edgeConfig·cardinalityMarker)도 export 되지 않는다",
-      "goal": "한 도식에 HTTP 호출과 메시지 발행처럼 뜻이 다른 화살표를 섞어도 선 모양으로 구분되고, 범례 한 줄로 그 뜻을 읽을 수 있다",
-      "memo": "간선 라벨 렌더 복구 뒤에 한다. 유형 목록 §8-b 의 LegendBlock(프리미티브 수준 빈칸)을 채운다. P11 ①(관계 매핑 export)도 이 카드"
     }
   ],
   "waivers": [
