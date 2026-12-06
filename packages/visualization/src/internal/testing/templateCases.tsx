@@ -447,7 +447,16 @@ export const CASES: Record<string, React.ReactElement> = {
   WorkBreakdownStructure: el('WorkBreakdownStructure', {
     data: { root: { id: 'r', label: 'Project', children: [{ id: 'a', label: 'Design' }] } },
   }),
-  IsometricScene: el('IsometricScene', { data: { cells: [{ id: 'c', x: 0, y: 0, label: 'Rack' }] } }),
+  // 연결이 있어야 입체 연결선(Edge)이 그려진다 — 연결 없이 칸 하나만 그리던 때는 경유 시험이 연결선을 못 봤다(KAN-086)
+  IsometricScene: el('IsometricScene', {
+    data: {
+      cells: [
+        { id: 'c', x: 0, y: 0, label: 'Rack' },
+        { id: 'd', x: 2, y: 0, label: 'Db' },
+      ],
+      links: [{ from: 'c', to: 'd' }],
+    },
+  }),
   SankeyDiagram: el('SankeyDiagram', {
     data: {
       nodes: [

@@ -6,6 +6,9 @@ import { RAW, CASES } from '../internal/testing/templateCases';
 import { VisualizationStyleGuideProvider } from '../styleGuide/VisualizationStyleGuideProvider';
 import type { VisualizationStyleGuide } from '../styleGuide/VisualizationStyleGuide';
 import { baseVisualizationFoundation } from '../tokens/base';
+import { SitemapTree } from './SitemapTree';
+import { WorkBreakdownStructure } from './WorkBreakdownStructure';
+import { IsometricScene } from './IsometricScene';
 
 /**
  * 가이드 wrapper 경유 — 상류 이슈 P5(KAN-080 S5).
@@ -88,35 +91,6 @@ const MARK: Record<string, string | RegExp> = {
   VsDivider: 'data-viz-vs-divider="',
 };
 
-/**
- * 원형을 쓰지 않고 원형과 같은 뿌리 표시를 단 제 부품을 그리는 곳 — 파일 이름 → 원형 이름 · 그 부품의 표시 · 까닭.
- * 원형이 아니므로 wrapper 를 거칠 대상도 아니어서 셈에서 뺀다. 가이드 wrapper 가 닿지 않는 자리이므로 검토서에 적는다.
- */
-const LOOKALIKE: Record<string, { name: string; mark: RegExp; why: string }[]> = {
-  SitemapTree: [
-    {
-      name: 'Edge',
-      mark: /<path data-bbangto-viz-edge="true" data-viz-part="connector" d="[^"]*" style="fill:none"><\/path>/,
-      why: '가지 선을 path 로 직접 그린다',
-    },
-  ],
-  WorkBreakdownStructure: [
-    {
-      name: 'Edge',
-      mark: /<path data-bbangto-viz-edge="true" data-viz-part="connector" d="[^"]*" style="fill:none"><\/path>/,
-      why: '가지 선을 path 로 직접 그린다',
-    },
-  ],
-  UMLSequenceDiagram: [
-    {
-      name: 'Lifeline',
-      mark: /data-bbangto-viz-lifeline="true" data-bbangto-viz-lifeline-id=/,
-      why: '파일 안의 제 Lifeline 을 그린다. props(participant · lifelineHeight)가 원자 Lifeline 과 달라 원자 wrapper 에 넘길 수 없다',
-    },
-  ],
-};
-
-
 /** 원형을 그대로 그리고 둘레에 「이 이름의 wrapper 를 거쳤다」 표시만 남기는 wrapper. 원형 이름 전부에 등록한다. */
 const wrappers = Object.fromEntries(
   PRIMS.map((name) => {
@@ -157,10 +131,6 @@ const fileOf = (key: string) => key.split(' · ')[0]!;
 function drawnBy(key: string): Record<string, number> {
   const html = renderToStaticMarkup(CASES[key]!);
   const drawn = tally(html, (n) => MARK[n]!);
-  for (const { name, mark } of LOOKALIKE[fileOf(key)] ?? []) {
-    drawn[name] = (drawn[name] ?? 0) - count(html, mark);
-    if (drawn[name] === 0) delete drawn[name];
-  }
   // 분자 · 원자 재료는 그 원형 자신을 원형 그대로 그린다 — 안에서 그린 것만 본다
   const self = fileOf(key);
   if (PRIMS.includes(self) && drawn[self]) {
@@ -208,15 +178,6 @@ for (const f of FILES) {
 }
 
 describe('덮개 — 원형을 그리는 파일은 모두 재료가 있다', () => {
-  it('LOOKALIKE 목록이 낡지 않았다 — 적은 곳마다 그 부품이 재료에서 나온다', () => {
-    const stale = Object.entries(LOOKALIKE).flatMap(([file, items]) =>
-      items
-        .filter(({ mark }) => !Object.keys(CASES).some((k) => fileOf(k) === file && count(renderToStaticMarkup(CASES[k]!), mark) > 0))
-        .map(({ name }) => `${file}: ${name}`),
-    );
-    expect(stale).toEqual([]);
-  });
-
   it('그려지는 원형마다 뿌리 표시가 있다', () => {
     const drawnNames = new Set([...Object.values(DRAWS).flat(), ...Object.keys(CASES).map(fileOf).filter((n) => PRIMS.includes(n))]);
     expect([...drawnNames].filter((n) => !(n in MARK))).toEqual([]);
@@ -261,5 +222,133 @@ describe('정적 검사 — 원형을 직접 그리지 않는다', () => {
       }
     }
     expect(hits).toEqual([]);
+  });
+});
+
+// ──────────────────────────────────────────────
+// 원형과 같은 표시를 원형 밖에서 달지 않는다 (KAN-086)
+// ──────────────────────────────────────────────
+/**
+ * 연결선 표시(`data-viz-part="connector"`)와 생명선 표시(`data-bbangto-viz-lifeline`)는 원형 Edge · Lifeline 만 단다.
+ * 템플릿이 이 표시를 단 선을 손수 그리면 원형이 아니라서 가이드 wrapper 를 거치지 않는데, 위 경유 시험은 표시를 세므로
+ * 그 선을 원형으로 센다 — KAN-080 은 이런 곳을 예외 목록(LOOKALIKE)으로 셈에서 뺐다. 이 검사가 그런 곳을 아예 막으므로
+ * 예외 목록은 없다. 계약 스타일시트의 `[data-viz-part="connector"]` 같은 선택자는 표시를 다는 곳이 아니라서 걸리지 않는다.
+ */
+const MARK_OWNER: { name: string; attr: RegExp; owner: string }[] = [
+  { name: '연결선 표시', attr: /(?:^|\s)data-viz-part=(?:"connector"|\{\s*['"]connector['"]\s*\})/m, owner: 'atoms/Edge.tsx' },
+  { name: '생명선 표시', attr: /(?:^|\s)data-bbangto-viz-lifeline(?=[\s=>/])/m, owner: 'atoms/Lifeline.tsx' },
+];
+
+function allSourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const p = join(dir, d.name);
+    if (d.isDirectory()) return d.name === 'testing' ? [] : allSourceFiles(p);
+    return /\.tsx?$/.test(d.name) && !/\.(test|stories)\.tsx?$/.test(d.name) ? [p] : [];
+  });
+}
+
+describe('정적 검사 — 원형과 같은 표시를 원형 밖에서 달지 않는다 (KAN-086)', () => {
+  it.each(MARK_OWNER)('$name 은 $owner 만 단다', ({ attr, owner }) => {
+    const hits = allSourceFiles(SRC)
+      .map((f) => relative(SRC, f))
+      .filter((f) => f !== owner && attr.test(readFileSync(join(SRC, f), 'utf8')));
+    expect(hits).toEqual([]);
+  });
+
+  it('검사가 원형 파일의 표시를 알아본다 — 정규식이 낡으면 위 검사가 늘 통과한다', () => {
+    for (const { attr, owner } of MARK_OWNER) expect({ owner, found: attr.test(readFileSync(join(SRC, owner), 'utf8')) }).toEqual({ owner, found: true });
+  });
+});
+
+// ──────────────────────────────────────────────
+// Provider 없이 그린 연결선이 Edge 로 바꾸기 전과 같다 (KAN-086)
+// ──────────────────────────────────────────────
+/**
+ * 가지 선 · 입체 연결선을 원형 Edge 로 바꿔도, 가이드에 Edge wrapper 가 없으면 그림이 그대로여야 한다. 아래 기대값은
+ * 바꾸기 전 코드(손수 그린 path)가 낸 연결선 마크업을 그대로 옮긴 것이다(2026-12-06, KAN-086 S1).
+ *
+ * 비교는 경로를 점 목록으로 읽어 이어지는 같은 점을 하나로 접은 뒤에 한다. 자식이 부모 바로 밑에 있으면 바꾸기 전 경로는
+ * 꺾는 두 점이 같아 `L 70 225 L 70 225` 처럼 같은 점을 두 번 지나는데, Edge 는 그 점을 접는다(`geometry/routing.ts`
+ * buildPath). 길이가 0 인 마디가 빠질 뿐 선 모양은 같다 — 그 경우는 아래 따로 보인다.
+ */
+const TREE = {
+  root: {
+    id: 'r',
+    label: 'Home',
+    children: [
+      { id: 'a', label: 'About', children: [{ id: 'a1', label: 'Team' }] },
+      { id: 'b', label: 'Blog' },
+      { id: 'c', label: 'Shop', children: [{ id: 'c1', label: 'Cart' }, { id: 'c2', label: 'Pay' }] },
+    ],
+  },
+};
+const ISO = {
+  cells: [
+    { id: 'a', x: 0, y: 0, label: 'A' },
+    { id: 'b', x: 2, y: 0, label: 'B' },
+    { id: 'c', x: 2, y: 2, label: 'C' },
+    { id: 'd', x: 0, y: 2, label: 'D' },
+  ],
+  // a→b 는 한 축 위라 꺾는 점이 끝점과 같아 두 점짜리 직선이 된다
+  links: [{ from: 'a', to: 'b' }, { from: 'a', to: 'c' }, { from: 'a', to: 'c', order: 'yx' as const }, { from: 'b', to: 'd' }],
+};
+
+const BEFORE: Record<string, string[]> = {
+  SitemapTree: [
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 70 180 L 70 225 L 70 225 L 70 270\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 278.33333333333337 50 L 278.33333333333337 95 L 70 95 L 70 140\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 278.33333333333337 50 L 278.33333333333337 95 L 236.66666666666666 95 L 236.66666666666666 140\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 486.6666666666667 180 L 486.6666666666667 225 L 403.3333333333333 225 L 403.3333333333333 270\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 486.6666666666667 180 L 486.6666666666667 225 L 570 225 L 570 270\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 278.33333333333337 50 L 278.33333333333337 95 L 486.6666666666667 95 L 486.6666666666667 140\" style=\"fill:none\"></path>",
+  ],
+  WorkBreakdownStructure: [
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 74 184 L 74 226 L 74 226 L 74 268\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 270.6666666666667 56 L 270.6666666666667 98 L 74 98 L 74 140\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 270.6666666666667 56 L 270.6666666666667 98 L 231.33333333333331 98 L 231.33333333333331 140\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 467.33333333333337 184 L 467.33333333333337 226 L 388.66666666666663 226 L 388.66666666666663 268\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 467.33333333333337 184 L 467.33333333333337 226 L 546 226 L 546 268\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" d=\"M 270.6666666666667 56 L 270.6666666666667 98 L 467.33333333333337 98 L 467.33333333333337 140\" style=\"fill:none\"></path>",
+  ],
+  IsometricScene: [
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" data-bbangto-viz-edge-id=\"a-b\" d=\"M 231.4345541763852 137 L 380.39092362730867 223\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" data-bbangto-viz-edge-id=\"a-c\" d=\"M 231.4345541763852 137 L 380.39092362730867 223 L 231.4345541763852 309\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" data-bbangto-viz-edge-id=\"a-c\" d=\"M 231.4345541763852 137 L 82.47818472546172 223 L 231.4345541763852 309\" style=\"fill:none\"></path>",
+    "<path data-bbangto-viz-edge=\"true\" data-viz-part=\"connector\" data-bbangto-viz-edge-id=\"b-d\" d=\"M 380.39092362730867 223 L 231.4345541763852 137 L 82.47818472546172 223\" style=\"fill:none\"></path>",
+  ],
+};
+
+const CONNECTOR = /<path data-bbangto-viz-edge="true" data-viz-part="connector"[^>]*><\/path>/g;
+
+/** 경로의 점을 읽어 이어지는 같은 점을 접는다. 경로 밖 마크업은 그대로 둔다. */
+function folded(markup: string): string {
+  return markup.replace(/ d="([^"]*)"/, (_, d: string) => {
+    const pts = [...d.matchAll(/[ML] (-?[\d.e-]+) (-?[\d.e-]+)/g)].map((m) => `${m[1]} ${m[2]}`);
+    const kept = pts.filter((p, i) => i === 0 || p !== pts[i - 1]);
+    return ` d="${kept.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p}`).join(' ')}"`;
+  });
+}
+
+const DRAW: Record<string, () => string> = {
+  SitemapTree: () => renderToStaticMarkup(<SitemapTree data={TREE} />),
+  WorkBreakdownStructure: () => renderToStaticMarkup(<WorkBreakdownStructure data={TREE} />),
+  IsometricScene: () => renderToStaticMarkup(<IsometricScene data={ISO} />),
+};
+
+describe('Provider 없이 그린 연결선이 Edge 로 바꾸기 전과 같다 (KAN-086)', () => {
+  it.each(Object.keys(BEFORE))('%s', (name) => {
+    const now = (DRAW[name]!().match(CONNECTOR) ?? []).map(folded);
+    expect(now).toEqual(BEFORE[name]!.map(folded));
+  });
+
+  it('부모 바로 밑 자식의 가지 선은 같은 점을 두 번 지나지 않는 세로 직선이다', () => {
+    for (const name of ['SitemapTree', 'WorkBreakdownStructure']) {
+      const paths = (DRAW[name]!().match(CONNECTOR) ?? []).map((m) => [...m.match(/ d="([^"]*)"/)![1]!.matchAll(/[ML] (\S+) (\S+)/g)].map((p) => `${p[1]} ${p[2]}`));
+      // 모든 점의 x 가 같은 경로 — 재료 TREE 의 a → a1
+      const straight = paths.find((pts) => new Set(pts.map((p) => p.split(' ')[0])).size === 1);
+      expect({ name, found: straight !== undefined }).toEqual({ name, found: true });
+      const repeated = straight!.filter((p, i) => i > 0 && p === straight![i - 1]);
+      expect({ name, repeated }).toEqual({ name, repeated: [] });
+    }
   });
 });

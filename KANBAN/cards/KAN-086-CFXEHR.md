@@ -87,7 +87,7 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 
 ## 실행 계획
 <!-- `S<n>`은 고정 id — 이름을 바꾸지 않는다. 체크 상태는 doc-step 이 갱신한다. -->
-- [ ] `S1` 시험을 먼저 쓴다 — IsometricScene 재료에 링크를 넣고, wrapper 경유 시험의 `LOOKALIKE` 목록을 비우고, Edge · Lifeline 원자 밖에서 연결선 · 생명선 표시를 직접 다는 곳이 없는지 보는 정적 검사를 더한다. 가지 선 · 입체 연결선을 Provider 없이 그린 결과를 지금 코드에서 떠 두어 바뀌지 않는지 보는 시험과, Edge · Lifeline wrapper 를 등록한 시험 가이드로 네 템플릿을 그려 장식 수를 세는 Storybook 스토리 play 를 둔다. 완료 기준: 네 템플릿 이름으로 경유 시험 · 정적 검사 · 스토리 play 가 빨갛게 실패하고, 떠 둔 렌더 비교는 초록이다
+- [x] `S1` 시험을 먼저 쓴다 — IsometricScene 재료에 링크를 넣고, wrapper 경유 시험의 `LOOKALIKE` 목록을 비우고, Edge · Lifeline 원자 밖에서 연결선 · 생명선 표시를 직접 다는 곳이 없는지 보는 정적 검사를 더한다. 가지 선 · 입체 연결선을 Provider 없이 그린 결과를 지금 코드에서 떠 두어 바뀌지 않는지 보는 시험과, Edge · Lifeline wrapper 를 등록한 시험 가이드로 네 템플릿을 그려 장식 수를 세는 Storybook 스토리 play 를 둔다. 완료 기준: 네 템플릿 이름으로 경유 시험 · 정적 검사 · 스토리 play 가 빨갛게 실패하고, 떠 둔 렌더 비교는 초록이다
 - [ ] `S2` SitemapTree · WorkBreakdownStructure 가지 선을 Edge 대리 부품으로 그린다 — 끝점 좌표 · 경유점 · `markerEnd="none"`. 완료 기준: 두 템플릿의 경유 시험 · 정적 검사가 초록이고 Provider 없는 렌더 비교가 초록이다(부모 바로 밑 자식은 선 모양이 같다는 것을 시험으로 보인다)
 - [ ] `S3` IsometricScene 입체 연결선을 Edge 대리 부품으로 그린다. 완료 기준: IsometricScene 의 경유 시험 · 정적 검사 · 렌더 비교가 초록이다
 - [ ] `S4` UMLSequenceDiagram 생명선을 Lifeline 대리 부품으로 그린다 — 파일 안의 `Lifeline` 함수를 지우고 이름 색 규칙을 `labelColor` 로 지킨다. 완료 기준: vitest 경유 시험 · 정적 검사가 모두 초록이고, 생명선 끝 y · 머리 상자 위치와 크기 · 이름 글자 · 색이 지금과 같다는 시험이 초록이다
@@ -96,7 +96,7 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 
 ## 검증
 - 품질 게이트 다섯이 초록이다: `pnpm typecheck` · `pnpm build` · `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test`(이 머신은 한국어 언어 설정이라 Calendar 스토리 7건이 글자를 못 찾는다 — HANDOFF.md) · `pnpm --filter storybook build` · `pnpm test:unit`.
-- `pnpm --filter @centurio1987/bbangto-ui-visualization exec vitest --run src/templates/wrapperRouting.test.tsx` 가 초록이고, 그 파일의 `LOOKALIKE` 목록이 비어 있다.
+- `pnpm --filter @centurio1987/bbangto-ui-visualization exec vitest --run src/templates/wrapperRouting.test.tsx` 가 초록이다. 그 파일의 `LOOKALIKE` 목록(원형과 같은 표시를 단 제 부품을 셈에서 빼던 예외 목록)은 지웠다 — 아래 정적 검사가 그런 곳을 막으므로 목록에 적을 곳이 생기지 않는다.
 - 새 정적 검사가 Edge · Lifeline 원자 밖에서 `data-viz-part="connector"` · `data-bbangto-viz-lifeline` 을 직접 다는 곳을 0 으로 센다.
 - Edge · Lifeline wrapper 를 등록한 시험 가이드 스토리에서 네 템플릿의 가지 선 · 연결선 · 생명선마다 장식이 하나씩 붙는다.
 - 가지 선 · 입체 연결선을 Provider 없이 그린 결과가 고치기 전과 같다(path 모양 기준).
@@ -109,3 +109,7 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 - 2026-12-06T02:00 · s:9d2ceaa2 — 「전략」 고침
 - 2026-12-06T02:00 · s:9d2ceaa2 — 「실행 계획」 고침
 - 2026-12-06T22:47 · s:9d2ceaa2 — 계획 리포트 버전 1 승인(유저, 2026-12-06 「승인」) — 「순차 진행」, 정할 것 1 IsometricScene 도 고친다 · 2 원자 Lifeline 모양을 받아들인다 · 3 메시지 라벨은 다루지 않는다(검토서에 남김)
+- 2026-12-06T22:47 · s:9d2ceaa2 — 실행 표시 켬 — 승인받은 계획대로 이 세션이 이어 간다
+- 2026-12-06T22:48 · s:9d2ceaa2 · S1 doing — 시작
+- 2026-12-06T22:52 · s:9d2ceaa2 — 「검증」 고침
+- 2026-12-06T22:52 · s:9d2ceaa2 · S1 done — 시험 먼저 — 경유 시험의 LOOKALIKE 를 지우고 IsometricScene 재료에 연결을 넣음, 원형 밖 연결선 · 생명선 표시를 막는 정적 검사, 바꾸기 전 연결선 마크업을 떠 둔 비교(트리 둘 · 입체 장면), 시험 가이드 스토리(EdgeLifelineWrapperGate). 빨강 확인: vitest 7건(경유 넷 · 정적 둘 · 부모 밑 직선 하나), 스토리 1건(장식 없는 연결선 6 · 6 · 3, 생명선 3). 비교 셋은 초록

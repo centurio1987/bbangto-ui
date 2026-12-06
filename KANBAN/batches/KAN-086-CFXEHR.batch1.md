@@ -41,3 +41,6 @@ S1 의 시험이 S2 · S3 의 목표다. S2 와 S3 은 서로 다른 템플릿 �
 
 ## 4. 착수 시점 판단
 <!-- 이 묶음을 시작할 때 채운다 — 마지막 work 를 다음 배치로 미룰지 여기서 정한다. -->
+2026-12-06 시작. S3 을 다음 묶음으로 미루지 않는다. 고칠 코드를 읽어 보니 S2 · S3 모두 path 하나를 Edge 대리 부품 호출로 바꾸는 일이다(`templates/SitemapTree.tsx:69-79` · `templates/WorkBreakdownStructure.tsx:78-88` · `templates/IsometricScene.tsx:186-193`). Edge 는 끝점이 좌표이고 `id` 를 비우면 지금 path 와 같은 속성만 내고(`atoms/Edge.tsx:148-162`), 경유점이 있을 때 쓰는 문자열 형식도 지금과 같다(`geometry/routing.ts:158-162`). IsometricScene 은 일직선 연결이면 경유점이 비어 Edge 가 경로 방식으로 돌아가므로 `routing="straight"` 를 함께 넘긴다.
+
+LOOKALIKE 목록은 비우지 않고 통째로 지운다. 새 정적 검사가 원형과 같은 표시를 다는 곳을 아예 막으므로, 목록에 무엇을 적어도 그 검사에서 실패한다.
