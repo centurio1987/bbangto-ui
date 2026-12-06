@@ -9,6 +9,8 @@ import { baseVisualizationFoundation } from '../tokens/base';
 import { SitemapTree } from './SitemapTree';
 import { WorkBreakdownStructure } from './WorkBreakdownStructure';
 import { IsometricScene } from './IsometricScene';
+import { UMLSequenceDiagram } from './UMLSequenceDiagram';
+import { vvar } from '../tokens/contract';
 
 /**
  * 가이드 wrapper 경유 — 상류 이슈 P5(KAN-080 S5).
@@ -350,5 +352,87 @@ describe('Provider 없이 그린 연결선이 Edge 로 바꾸기 전과 같다 (
       const repeated = straight!.filter((p, i) => i > 0 && p === straight![i - 1]);
       expect({ name, repeated }).toEqual({ name, repeated: [] });
     }
+  });
+});
+
+// ──────────────────────────────────────────────
+// UMLSequenceDiagram 생명선을 원형 Lifeline 으로 — 지키는 것과 바뀌는 것 (KAN-086)
+// ──────────────────────────────────────────────
+/**
+ * 파일 안의 제 Lifeline 함수를 원형 Lifeline(대리 부품)으로 바꾼다. 그림에서 지키는 것은 머리 상자 위치 · 크기, 점선의 위치 ·
+ * 끝, 이름 글자, 세 색(머리 면 · 테두리 · 이름)이다. 바뀌는 것은 계획 승인 때 받아들인 셋이다(정할 것 2) — 머리 모서리가 각지고
+ * (지금 rx 4), 이름이 제목 글꼴로 나오고, 이름이 머리 가운데에 맞춰진다(지금은 글자 바닥을 가운데보다 5 아래에 둔다).
+ *
+ * 참가자 넷은 색 규칙의 네 경우다 — 면 · 테두리를 안 줌 / 테두리만 / 면만 / 둘 다. 면을 주면 이름은 테두리 색이다.
+ */
+const SEQ = {
+  participants: [
+    { id: 'p0', x: 20, width: 90, name: 'Plain' },
+    { id: 'p1', x: 140, width: 100, name: 'Stroke', stroke: '#2a4a8a' },
+    { id: 'p2', x: 270, width: 80, name: 'Fill', fill: '#e8f0ff' },
+    { id: 'p3', x: 380, width: 110, name: 'Both', fill: '#fff1d6', stroke: '#8a5a00' },
+  ],
+  messages: [{ id: 'm1', from: 'p0', to: 'p3', y: 120, label: 'call' }],
+};
+const SEQ_HEIGHT = 240;
+
+/** 태그 하나의 속성 → 값. style 은 낱낱이 펼쳐 `style:<속성>` 으로 넣는다. */
+function attrsOf(tag: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of tag.matchAll(/([\w:-]+)="([^"]*)"/g)) {
+    if (m[1] === 'style') {
+      for (const decl of m[2]!.split(';').filter(Boolean)) {
+        const i = decl.indexOf(':');
+        out[`style:${decl.slice(0, i).trim()}`] = decl.slice(i + 1).trim();
+      }
+    } else out[m[1]!] = m[2]!;
+  }
+  return out;
+}
+
+/** 생명선마다 머리 상자 · 점선 · 이름의 속성. */
+function lifelines(html: string) {
+  return [...html.matchAll(/<g data-bbangto-viz-lifeline="true"[^>]*>(.*?)<\/g>/g)].map((g) => {
+    const id = /data-bbangto-viz-lifeline-id="([^"]*)"/.exec(g[0])![1]!;
+    const rect = attrsOf(/<rect[^>]*>/.exec(g[1]!)![0]);
+    const line = attrsOf(/<line[^>]*>/.exec(g[1]!)![0]);
+    const textTag = /<text[^>]*>([^<]*)<\/text>/.exec(g[1]!)!;
+    const text: Record<string, string> = { ...attrsOf(textTag[0]), content: textTag[1]! };
+    return { id, rect, line, text };
+  });
+}
+
+describe('UMLSequenceDiagram 생명선 — 원형 Lifeline 으로 바꿔도 지키는 것 (KAN-086)', () => {
+  const drawn = lifelines(renderToStaticMarkup(<UMLSequenceDiagram data={SEQ} lifelineHeight={SEQ_HEIGHT} />));
+  const edge = vvar('edge', 'stroke');
+
+  it('참가자마다 생명선 하나 · 참가자 id 표시', () => {
+    expect(drawn.map((l) => l.id)).toEqual(SEQ.participants.map((p) => p.id));
+  });
+
+  it.each(SEQ.participants)('$id — 머리 상자 · 점선 · 이름 · 세 색', (p) => {
+    const l = drawn.find((d) => d.id === p.id)!;
+    const cx = String(p.x + p.width / 2);
+    const headStroke = p.stroke ?? edge;
+    expect({
+      rect: [l.rect.x, l.rect.y, l.rect.width, l.rect.height, l.rect['style:fill'], l.rect['style:stroke'], l.rect['style:stroke-width']],
+      line: [l.line.x1, l.line.y1, l.line.x2, l.line.y2, l.line['style:stroke'], l.line['style:stroke-width'], l.line['style:stroke-dasharray']],
+      text: [l.text.x, l.text.content, l.text['text-anchor'], l.text['font-size'], l.text['style:fill']],
+    }).toEqual({
+      rect: [String(p.x), '10', String(p.width), '40', p.fill ?? vvar('canvas', 'bg'), headStroke, '1.5'],
+      // 점선은 머리 바닥(10 + 40)에서 lifelineHeight 만큼 — 메시지 y 와 그림 크기(viewBox)가 이 값을 기준으로 정해졌다
+      line: [cx, '50', cx, String(50 + SEQ_HEIGHT), headStroke, '1.5', '6 4'],
+      text: [cx, p.name, 'middle', '12', p.fill === undefined ? vvar('on', 'canvas', 'bg') : headStroke],
+    });
+  });
+});
+
+describe('UMLSequenceDiagram 생명선 — 원형 Lifeline 으로 바뀌는 셋 (KAN-086 정할 것 2)', () => {
+  const drawn = lifelines(renderToStaticMarkup(<UMLSequenceDiagram data={SEQ} lifelineHeight={SEQ_HEIGHT} />));
+
+  it('머리 모서리가 각지고, 이름이 제목 글꼴로 머리 가운데에 맞춰진다 — SequenceDiagram 생명선과 같은 모양', () => {
+    expect(drawn.map((l) => ({ id: l.id, rx: l.rect.rx, font: l.text['font-family'], y: l.text.y, baseline: l.text['dominant-baseline'] }))).toEqual(
+      SEQ.participants.map((p) => ({ id: p.id, rx: undefined, font: vvar('typography', 'titleFont'), y: '30', baseline: 'central' })),
+    );
   });
 });

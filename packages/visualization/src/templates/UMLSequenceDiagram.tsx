@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
 import { Edge } from '../internal/parts/Edge';
+import { Lifeline } from '../internal/parts/Lifeline';
 import { vvar } from '../tokens/contract';
 import { groupVizBoxes } from '../internal/templateBoxes';
 
@@ -39,52 +40,6 @@ export interface UMLSequenceDiagramProps extends Omit<CanvasProps, 'data' | 'chi
 const HEAD_HEIGHT = 40;
 const HEAD_Y = 10;
 const LIFELINE_START_Y = HEAD_Y + HEAD_HEIGHT;
-
-interface LifelineProps {
-  participant: SequenceParticipantSpec;
-  lifelineHeight: number;
-}
-
-function Lifeline({ participant, lifelineHeight }: LifelineProps) {
-  const { x, width, name, fill, stroke } = participant;
-  const cx = x + width / 2;
-  // 머리 바탕은 파일럿 Lifeline 원자와 같은 캔버스 바탕이다. 이름 글자(edge.stroke)는 가이드가
-  // 캔버스 위에서 읽히게 고른 색이라, 팔레트 면 위에 두면 가이드에 따라 바탕에 묻힌다(KAN-056 검토 항목 4).
-  const headFill = fill ?? vvar('canvas', 'bg');
-  const headStroke = stroke ?? vvar('edge', 'stroke');
-  const nameFill = fill === undefined ? vvar('on', 'canvas', 'bg') : headStroke;
-
-  return (
-    <g data-bbangto-viz-lifeline data-bbangto-viz-lifeline-id={participant.id}>
-      {/* header box */}
-      <rect
-        x={x}
-        y={HEAD_Y}
-        width={width}
-        height={HEAD_HEIGHT}
-        rx={4}
-        style={{ fill: headFill, stroke: headStroke, strokeWidth: 1.5 }}
-      />
-      <text
-        x={cx}
-        y={HEAD_Y + HEAD_HEIGHT / 2 + 5}
-        textAnchor="middle"
-        fontSize={12}
-        style={{ fill: nameFill }}
-      >
-        {name}
-      </text>
-      {/* dashed lifeline */}
-      <line
-        x1={cx}
-        y1={LIFELINE_START_Y}
-        x2={cx}
-        y2={LIFELINE_START_Y + lifelineHeight}
-        style={{ stroke: headStroke, strokeWidth: 1.5, strokeDasharray: '6 4' }}
-      />
-    </g>
-  );
-}
 
 /**
  * @vizType VT-108 UML Sequence Diagram · A. 엔지니어링/소프트웨어 · dataShape: process, temporal · 구조: sequential, relational
@@ -130,8 +85,23 @@ export function UMLSequenceDiagram({
 
   return (
     <Canvas data-viz-notation data={{ nodes: heads }} viewBox={autoViewBox} width={width} height={height} title={title} {...props}>
+      {/* 생명선은 원형 Lifeline(대리 부품)으로 그려 가이드의 Lifeline wrapper 를 거친다(KAN-086). 머리 상자 위치 · 크기와 점선의
+          끝은 그 전과 같다. 이름 색 규칙도 그대로 둔다 — 면을 주면 이름은 테두리 색이다. 원형은 면만 주면 연결선 색을 쓰므로
+          테두리를 준 경우에만 그 색을 넘긴다. */}
       {participants.map((p) => (
-        <Lifeline key={p.id} participant={p} lifelineHeight={lifelineHeight} />
+        <Lifeline
+          key={p.id}
+          data-bbangto-viz-lifeline-id={p.id}
+          x={p.x + p.width / 2}
+          y={HEAD_Y}
+          height={HEAD_HEIGHT + lifelineHeight}
+          label={p.name}
+          headWidth={p.width}
+          headHeight={HEAD_HEIGHT}
+          headFill={p.fill}
+          stroke={p.stroke}
+          labelColor={p.fill !== undefined && p.stroke !== undefined ? p.stroke : undefined}
+        />
       ))}
       {messages.map((msg) => {
         const fromP = participantMap.get(msg.from);
