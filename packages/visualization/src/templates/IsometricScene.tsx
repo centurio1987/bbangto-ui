@@ -1,5 +1,6 @@
 import { compositeOver, parseColor } from '@centurio1987/bbangto-ui-tokens';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
+import { Edge } from '../internal/parts/Edge';
 import { IsoPrism } from '../internal/parts/IsoPrism';
 import { vvar } from '../tokens/contract';
 import { pickOnInk, surfacesFor } from '../tokens/onInk';
@@ -181,15 +182,18 @@ export function IsometricScene({
           z: 0,
         };
         const toC = { x: to.box.x + to.box.w / 2, y: to.box.y + to.box.d / 2, z: 0 };
-        const conn = isoConnectorPath(fromC, toC, proj, { order: link.order, z: 0 });
+        const { points } = isoConnectorPath(fromC, toC, proj, { order: link.order, z: 0 });
+        // 원형 Edge(대리 부품)로 그려 가이드의 Edge wrapper 를 거친다(KAN-086). 투영한 첫 점 · 끝 점이 끝점이고 꺾는 점은
+        // 경유점이다. 한 축 위 연결은 꺾는 점이 없어 경유점이 비므로 직선(straight)으로 잇게 한다.
         return (
-          <path
+          <Edge
             key={`l${i}`}
-            data-bbangto-viz-edge
-            data-viz-part="connector"
-            data-bbangto-viz-edge-id={`${link.from}-${link.to}`}
-            d={conn.d}
-            style={{ fill: 'none' }}
+            id={`${link.from}-${link.to}`}
+            from={points[0]!}
+            to={points[points.length - 1]!}
+            waypoints={points.slice(1, -1)}
+            routing="straight"
+            markerEnd="none"
           />
         );
       })}

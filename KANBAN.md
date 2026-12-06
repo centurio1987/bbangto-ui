@@ -68,7 +68,7 @@
   - 목적: SitemapTree · WorkBreakdownStructure 의 가지 선과 UMLSequenceDiagram 의 생명선을 직접 그리지 않고 기본 부품으로 그린다
   - 이유: 이 세 곳만 스타일 가이드가 부품 모양을 바꾸는 장치를 거치지 않아, 선 모양을 바꾸는 가이드가 생기면 여기만 예전 모양으로 남는다
   - 목표: 가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다
-  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (2/6 · 최근 12-06)
+  - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (3/6 · 최근 12-06)
   - 계획 리포트: KANBAN/reports/KAN-086-CFXEHR.report.html (최신 아님)
   - 원문:
     ```text

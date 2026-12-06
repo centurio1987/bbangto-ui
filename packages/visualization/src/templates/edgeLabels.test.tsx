@@ -540,10 +540,13 @@ const NO_FIELD: Record<string, string> = {
   ArchiMateDiagram: '관계는 kind 만 받는다(ArchiMateRelationshipSpec)',
   ArchiMateViewpointDiagram: '관계는 kind 만 받는다(ArchiMateViewpointRelationshipSpec)',
   DMNDiagram: '요구 관계는 kind 만 받는다(DMNRequirementSpec)',
+  IsometricScene: '연결은 from · to · order 만 받는다(IsoLinkSpec)',
   Mindmap: '가지는 from · to 만 받는다(MindmapEdgeSpec)',
   NetworkGraph: '간선은 from · to 만 받는다(GraphEdge)',
   RequirementDiagram: '관계는 kind 만 받는다(RequirementEdgeSpec)',
+  SitemapTree: '가지 선은 부모 · 자식 관계에서 나와 선을 적는 칸이 없다(SitemapNode)',
   UseCaseDiagram: '링크는 kind 만 받는다(UseCaseLink) — include · extend 는 이미 «kind» 로 그린다',
+  WorkBreakdownStructure: '가지 선은 부모 · 자식 관계에서 나와 선을 적는 칸이 없다(WBSNode)',
 };
 
 const TEMPLATES_DIR = __dirname;
@@ -560,7 +563,8 @@ describe('템플릿이 라벨 계열 칸을 그린다 (KAN-082)', () => {
   it('Edge 를 쓰는 템플릿은 모두 CASES 나 NO_FIELD 에 있다', () => {
     const covered = new Set([...Object.values(CASES).map((c) => c.file), ...Object.keys(NO_FIELD)]);
     const files = filesUsingEdge();
-    expect(files.length).toBe(36);
+    // 36 에 KAN-086 이 셋을 더했다 — SitemapTree · WorkBreakdownStructure · IsometricScene 이 선을 Edge 로 그리기 시작했다
+    expect(files.length).toBe(39);
     expect(files.filter((f) => !covered.has(f))).toEqual([]);
     expect([...covered].filter((f) => !files.includes(f)).sort()).toEqual([]);
   });

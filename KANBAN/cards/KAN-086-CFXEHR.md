@@ -2,7 +2,7 @@
 card: KAN-086-CFXEHR
 title: 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선
 created: 2026-12-06
-scope: packages/visualization/src/templates/SitemapTree.tsx, packages/visualization/src/templates/WorkBreakdownStructure.tsx, packages/visualization/src/templates/IsometricScene.tsx, packages/visualization/src/templates/UMLSequenceDiagram.tsx, packages/visualization/src/templates/wrapperRouting.test.tsx, packages/visualization/src/internal/testing/templateCases.tsx, apps/storybook/src/stories/visualization/**, packages/visualization/README.md, .changeset/**
+scope: packages/visualization/src/templates/SitemapTree.tsx, packages/visualization/src/templates/WorkBreakdownStructure.tsx, packages/visualization/src/templates/IsometricScene.tsx, packages/visualization/src/templates/UMLSequenceDiagram.tsx, packages/visualization/src/templates/wrapperRouting.test.tsx, packages/visualization/src/templates/embedGroup.test.tsx, packages/visualization/src/templates/edgeLabels.test.tsx, packages/visualization/src/internal/testing/templateCases.tsx, apps/storybook/src/stories/visualization/**, packages/visualization/README.md, .changeset/**
 ---
 
 # KAN-086-CFXEHR — 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선
@@ -89,7 +89,7 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 <!-- `S<n>`은 고정 id — 이름을 바꾸지 않는다. 체크 상태는 doc-step 이 갱신한다. -->
 - [x] `S1` 시험을 먼저 쓴다 — IsometricScene 재료에 링크를 넣고, wrapper 경유 시험의 `LOOKALIKE` 목록을 비우고, Edge · Lifeline 원자 밖에서 연결선 · 생명선 표시를 직접 다는 곳이 없는지 보는 정적 검사를 더한다. 가지 선 · 입체 연결선을 Provider 없이 그린 결과를 지금 코드에서 떠 두어 바뀌지 않는지 보는 시험과, Edge · Lifeline wrapper 를 등록한 시험 가이드로 네 템플릿을 그려 장식 수를 세는 Storybook 스토리 play 를 둔다. 완료 기준: 네 템플릿 이름으로 경유 시험 · 정적 검사 · 스토리 play 가 빨갛게 실패하고, 떠 둔 렌더 비교는 초록이다
 - [x] `S2` SitemapTree · WorkBreakdownStructure 가지 선을 Edge 대리 부품으로 그린다 — 끝점 좌표 · 경유점 · `markerEnd="none"`. 완료 기준: 두 템플릿의 경유 시험 · 정적 검사가 초록이고 Provider 없는 렌더 비교가 초록이다(부모 바로 밑 자식은 선 모양이 같다는 것을 시험으로 보인다)
-- [ ] `S3` IsometricScene 입체 연결선을 Edge 대리 부품으로 그린다. 완료 기준: IsometricScene 의 경유 시험 · 정적 검사 · 렌더 비교가 초록이다
+- [x] `S3` IsometricScene 입체 연결선을 Edge 대리 부품으로 그린다. 완료 기준: IsometricScene 의 경유 시험 · 정적 검사 · 렌더 비교가 초록이다
 - [ ] `S4` UMLSequenceDiagram 생명선을 Lifeline 대리 부품으로 그린다 — 파일 안의 `Lifeline` 함수를 지우고 이름 색 규칙을 `labelColor` 로 지킨다. 완료 기준: vitest 경유 시험 · 정적 검사가 모두 초록이고, 생명선 끝 y · 머리 상자 위치와 크기 · 이름 글자 · 색이 지금과 같다는 시험이 초록이다
 - [ ] `S5` 그림 확인과 문서 — 시험 가이드 스토리 play 를 초록으로 만들고, 바뀐 UML 생명선 머리를 고치기 전후로 찍는다. 카탈로그 가이드 몇 종과 가이드 없이 네 템플릿을 찍어, 가지 선 · 입체 연결선은 그대로이고 UML 생명선 머리만 세 군데 바뀌었는지 본다. KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 276-277 줄을 고치고 visualization patch 변경셋을 더한다. 완료 기준: 스토리 play 가 초록이고 전후 그림과 확인한 가이드 목록이 수행 내역에 있다
 - [ ] `S6` 마무리 — 품질 게이트 다섯과 검토서. 완료 기준: 게이트 다섯이 초록이고 카드가 검토 칸에 있다
@@ -115,3 +115,6 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 - 2026-12-06T22:52 · s:9d2ceaa2 · S1 done — 시험 먼저 — 경유 시험의 LOOKALIKE 를 지우고 IsometricScene 재료에 연결을 넣음, 원형 밖 연결선 · 생명선 표시를 막는 정적 검사, 바꾸기 전 연결선 마크업을 떠 둔 비교(트리 둘 · 입체 장면), 시험 가이드 스토리(EdgeLifelineWrapperGate). 빨강 확인: vitest 7건(경유 넷 · 정적 둘 · 부모 밑 직선 하나), 스토리 1건(장식 없는 연결선 6 · 6 · 3, 생명선 3). 비교 셋은 초록
 - 2026-12-06T22:52 · s:9d2ceaa2 · S2 doing — 시작
 - 2026-12-06T22:52 · s:9d2ceaa2 · S2 done — SitemapTree · WorkBreakdownStructure 가지 선을 Edge 대리 부품으로(끝점 좌표 · 경유점 둘 · routing straight · markerEnd none). 경유 시험 두 템플릿 초록, 정적 검사 목록에서 두 파일 빠짐, 바꾸기 전 비교 초록, 부모 바로 밑 자식 선은 같은 점 두 번 없이 세로 직선(시험 초록), tsc 통과
+- 2026-12-06T22:52 · s:9d2ceaa2 · S3 doing — 시작
+- 2026-12-06T22:54 · s:9d2ceaa2 — S3 뒤 패키지 시험 전체에서 KAN-080 규칙 둘이 세 템플릿을 새로 잡음 — Edge 를 쓰는 템플릿은 ① 선 라벨 칸 표(edgeLabels.test)에 있어야 하고 ② 끼워 넣을 때 안 노드 상자를 올려야 함(embedGroup.test, KAN-080 S8). ①은 세 템플릿 모두 데이터에 선 칸이 없어 NO_FIELD 에 이유와 함께 적고 수를 36 → 39 로. ②는 바꾸기 전에도 없던 기능이고(KAN-080 진단은 Edge 를 쓰는 템플릿만 셈) IsometricScene 은 본체가 훅을 불러 구조를 바꿔야 해서 승인 범위 밖으로 보고 NO_GROUP_BOXES 에 까닭과 함께 적음(낡으면 덮개 시험이 알림). 이 예외를 남길지는 검토서 판단 항목으로 넘김. 범위에 두 시험 파일을 더함
+- 2026-12-06T22:54 · s:9d2ceaa2 · S3 done — IsometricScene 입체 연결선을 Edge 대리 부품으로(투영한 첫 점 · 끝 점 = 끝점, 가운데 = 경유점, id 유지, routing straight · markerEnd none). 경유 시험 · 연결선 표시 정적 검사 · 바꾸기 전 비교 초록. 패키지 시험 768건 중 실패 2건은 묶음 2 의 UML 생명선뿐

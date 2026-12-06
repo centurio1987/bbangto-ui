@@ -1990,6 +1990,8 @@
         "packages/visualization/src/templates/IsometricScene.tsx",
         "packages/visualization/src/templates/UMLSequenceDiagram.tsx",
         "packages/visualization/src/templates/wrapperRouting.test.tsx",
+        "packages/visualization/src/templates/embedGroup.test.tsx",
+        "packages/visualization/src/templates/edgeLabels.test.tsx",
         "packages/visualization/src/internal/testing/templateCases.tsx",
         "apps/storybook/src/stories/visualization/**",
         "packages/visualization/README.md",
@@ -2044,6 +2046,7 @@
     "KAN-085-XNM659",
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
+    "KAN-086-CFXEHR",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2128,8 +2131,7 @@
     "KAN-082.5-WPS4DX",
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
-    "KAN-080-RN47PY",
-    "KAN-086-CFXEHR"
+    "KAN-080-RN47PY"
   ],
   "recent": [
     {

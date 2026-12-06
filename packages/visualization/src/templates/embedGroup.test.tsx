@@ -24,8 +24,23 @@ const TEMPLATES = readdirSync(join(SRC, 'templates'))
   .filter((f) => /^[A-Z]\w*\.tsx$/.test(f))
   .map((f) => f.replace(/\.tsx$/, ''))
   .sort();
+/** Edge 를 그리는 템플릿. */
+const USES_EDGE = TEMPLATES.filter((t) => readFileSync(join(SRC, 'templates', `${t}.tsx`), 'utf8').includes("internal/parts/Edge'"));
+
+/**
+ * Edge 를 그리지만 끼워 넣을 때 안 노드 상자를 올리지 않는 템플릿 — 이름 → 까닭. KAN-086 이 이 셋의 가지 선 · 입체 연결선을
+ * 원형 Edge 로 바꾸면서 Edge 를 그리는 템플릿이 됐다. 그 전에는 path 를 손수 그려서 KAN-080 의 진단(36개)이 이 셋을 세지 않았다.
+ * 셋 다 노드와 선을 그리므로 원래 이 규칙의 대상이지만, 안 노드 상자를 올리는 일은 KAN-086 의 범위가 아니라서 여기 적는다.
+ * 상자를 올리게 되면 이 목록에서 뺀다 — 아래 덮개 시험이 vizBoxes 가 생긴 이름을 알려 준다.
+ */
+const NO_GROUP_BOXES: Record<string, string> = {
+  SitemapTree: 'Canvas 에 노드 목록을 넘기지 않아 안 노드 상자가 없다',
+  WorkBreakdownStructure: 'Canvas 에 노드 목록을 넘기지 않아 안 노드 상자가 없다',
+  IsometricScene: '노드가 투영한 입체라 상자가 정해져 있지 않고, 본체가 훅(useVizFoundation)을 불러 렌더 밖에서 부를 수 없다',
+};
+
 /** 노드와 선을 그리는 템플릿 — Edge 를 그린다. */
-const NODE_LINK = TEMPLATES.filter((t) => readFileSync(join(SRC, 'templates', `${t}.tsx`), 'utf8').includes("internal/parts/Edge'"));
+const NODE_LINK = USES_EDGE.filter((t) => !(t in NO_GROUP_BOXES));
 
 /**
  * 끼워 넣으면 Canvas svg(`data-bbangto-viz-canvas`)는 바깥 하나만 남는다. 그림 안의 작은 svg 는 그대로 둔다 — 분자 · IconBadge 의
@@ -83,6 +98,10 @@ describe('덮개 — 템플릿마다 재료가 있다', () => {
   });
   it('노드와 선을 그리는 템플릿은 36개다(전략의 진단)', () => {
     expect(NODE_LINK.length).toBe(36);
+  });
+  it('NO_GROUP_BOXES 의 템플릿은 Edge 를 그리고 아직 vizBoxes 가 없다 — 목록이 낡지 않았다 (KAN-086)', () => {
+    const stale = Object.keys(NO_GROUP_BOXES).filter((t) => !USES_EDGE.includes(t) || vizBoxesOf(t) !== undefined);
+    expect(stale).toEqual([]);
   });
 });
 
