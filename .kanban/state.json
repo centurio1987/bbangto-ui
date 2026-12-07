@@ -2076,7 +2076,23 @@
       "goal": "카탈로그 가이드로 그린 시퀀스 메시지 이름에 가이드 라벨 모양이 붙고, UML 표기가 어떻게 바뀌는지 그림으로 확인했다",
       "goal_hash": "5d0dc345d5c25d525cb230a61bdec882f98efcf3",
       "memo": "",
-      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "scope": [
+        "packages/visualization/src/atoms/EdgeLabel.tsx",
+        "packages/visualization/src/atoms/edgeLabelAnchor.test.tsx",
+        "packages/visualization/src/templates/SequenceDiagram.tsx",
+        "packages/visualization/src/templates/UMLSequenceDiagram.tsx",
+        "packages/visualization/src/templates/CommunicationDiagram.tsx",
+        "packages/visualization/src/templates/UMLPackageDiagram.tsx",
+        "packages/visualization/src/templates/BPMNCollaborationDiagram.tsx",
+        "packages/visualization/src/templates/edgeLabels.test.tsx",
+        "packages/visualization/src/templates/communicationDiagram.test.tsx",
+        "packages/visualization/src/templates/wrapperRouting.test.tsx",
+        "packages/visualization-style-guide-catalog/src/messageLabelClearance.test.tsx",
+        "apps/storybook/src/stories/visualization/**",
+        "packages/visualization/README.md",
+        ".changeset/**"
+      ]
     }
   },
   "order": [
