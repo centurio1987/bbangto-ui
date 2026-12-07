@@ -125,3 +125,4 @@ KAN-080 변경셋의 「거치지 않는 곳」 줄과 README 「바뀐 동작�
 - 2026-12-06T23:00 · s:9d2ceaa2 · S6 doing — 시작
 - 2026-12-06T23:06 · s:9d2ceaa2 · S6 done — 품질 게이트 다섯 초록(typecheck · build · en_US 로 pnpm test 202파일 1336건 · storybook build · test:unit). 검토서 판단 항목 다섯(장식 전후 · UML 머리 · 끼워 넣기 상자 예외 · 메시지 라벨 · 계획과 달라진 곳)과 그림 넷을 붙이고 검토로 옮김
 - 2026-12-06T23:06 · s:9d2ceaa2 — 실행 표시 풀림 — 검토로 옮김
+- 2026-12-07T14:06 · s:9d2ceaa2 — 검토에서 유저가 새 카드로 넘긴 것 둘(검토 3 · 4번, 2026-12-07 화면). main 에 병합한 뒤 main 에서 카드를 만든다 — 지금 만들면 보드 상태 파일이 병합 때 충돌한다(KAN-080 과 같은 순서). (1) SitemapTree · WorkBreakdownStructure · IsometricScene 에 끼워 넣기 상자를 더해, 다른 그림 안에 넣어도 바깥 선을 이을 수 있게 한다. 입체 그림의 상자를 어떻게 정할지부터 다룬다. 지금은 templates/embedGroup.test.tsx 예외 목록에 셋이 이유와 함께 적혀 있다. (2) SequenceDiagram · UMLSequenceDiagram 의 메시지 이름에 가이드의 선 라벨 장식(EdgeLabel wrapper)이 닿게 한다. UML 표기를 지키는 길을 찾는다. 카탈로그 가이드 30종이 모두 이 장식을 등록해 지금은 시퀀스 메시지 이름만 가이드 모양에서 빠진다
