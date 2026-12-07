@@ -2088,7 +2088,7 @@
         "packages/visualization/src/templates/edgeLabels.test.tsx",
         "packages/visualization/src/templates/communicationDiagram.test.tsx",
         "packages/visualization/src/templates/wrapperRouting.test.tsx",
-        "packages/visualization-style-guide-catalog/src/messageLabelClearance.test.tsx",
+        "packages/visualization-style-guide-catalog/src/messageLabelClearance.test.ts",
         "apps/storybook/src/stories/visualization/**",
         "packages/visualization/README.md",
         ".changeset/**"
