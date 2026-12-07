@@ -72,7 +72,7 @@
   - 목표: 가이드 모양이 모든 템플릿에 같게 닿고, 바뀐 가지 선 · 생명선 그림을 다시 확인했다
   - 실행 문서: KANBAN/cards/KAN-086-CFXEHR.md (6/6 · 최근 12-06)
   - 계획 리포트: KANBAN/reports/KAN-086-CFXEHR.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-086-CFXEHR.review.md (승인 0/5 · 검토 대기)
+  - 검토 문서: KANBAN/reviews/KAN-086-CFXEHR.review.md (승인 5/5 · 검토 대기)
   - 원문:
     ```text
     KAN-080-RN47PY 검토 4번 「스타일 가이드 모양이 닿지 않는 세 곳을 이대로 둘까요」에서 고른 선택지(2026-12-04, 화면): 세 곳을 원형 부품으로 다시 그리는 새 카드를 만든다
