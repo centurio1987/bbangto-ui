@@ -2079,6 +2079,7 @@
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
       "scope": [
         "packages/visualization/src/atoms/EdgeLabel.tsx",
+        "packages/visualization/src/atoms/index.ts",
         "packages/visualization/src/atoms/edgeLabelAnchor.test.tsx",
         "packages/visualization/src/templates/SequenceDiagram.tsx",
         "packages/visualization/src/templates/UMLSequenceDiagram.tsx",
@@ -2103,6 +2104,7 @@
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
     "KAN-089-AV2Y13",
+    "KAN-090-5W7X42",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2188,8 +2190,7 @@
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
     "KAN-080-RN47PY",
-    "KAN-086-CFXEHR",
-    "KAN-090-5W7X42"
+    "KAN-086-CFXEHR"
   ],
   "recent": [
     {
