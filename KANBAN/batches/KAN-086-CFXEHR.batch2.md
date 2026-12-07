@@ -2,7 +2,7 @@
 card: KAN-086-CFXEHR
 batch: 2
 created: 2026-12-06
-branch: KAN-086-CFXEHR
+branch: main
 status: 계획
 steps: S4, S5, S6
 stages: S4 > S5 > S6

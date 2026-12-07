@@ -2,10 +2,11 @@
 card: KAN-086-CFXEHR
 title: 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선
 created: 2026-12-06
-branch: KAN-086-CFXEHR
-worktree: /home/centurio/orca/workspaces/bbangto-ui/KAN-086-CFXEHR
+branch: main
+worktree: /home/centurio/bbangto-ui
 base: 6ce74de
 status: 검토 대기
+merged: 3aa083695b29
 ---
 
 # KAN-086-CFXEHR 검토 요청 — 가이드 장식이 닿지 않는 세 곳을 기본 부품으로 다시 그린다 — SitemapTree · WorkBreakdownStructure 가지 선, UMLSequenceDiagram 생명선
@@ -19,10 +20,10 @@ status: 검토 대기
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `KAN-086-CFXEHR` |
-| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-086-CFXEHR` |
+| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-086-CFXEHR` 의 끝 `3aa083695b29` 을 main 에 병합), 대상은 아래 고정 범위 |
+| 워크트리 | `/home/centurio/bbangto-ui` |
 | 베이스 | `6ce74de` |
-| 변경 훑기 | `git diff 6ce74de...HEAD` |
+| 변경 훑기 | `git diff 6ce74de..3aa083695b29` |
 
 **커밋 6건**
 
