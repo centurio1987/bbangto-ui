@@ -1,6 +1,8 @@
 # KANBAN 변경 이력
 > 최근 50건. 이보다 오래된 이력은 archive.jsonl 로 압축 보관한다.
 
+- #363 2026-12-07 14:10 · ai · KAN-090-5W7X42 생성 "시퀀스 메시지 이름에 가이드의 선 라벨 장식이 닿게 한다 — SequenceDiagram · UMLSequenceDiagram" → 백로그
+- #362 2026-12-07 14:10 · ai · KAN-089-AV2Y13 생성 "끼워 넣기 상자가 없는 세 템플릿에 상자를 더한다 — SitemapTree · WorkBreakdownStructure · IsometricScene" → 백로그
 - #361 2026-12-07 14:10 · ai · KAN-086-CFXEHR 이동 검토 → 완료
 - #360 2026-12-06 23:06 · ai · KAN-086-CFXEHR 이동 진행 중 → 검토
 - #359 2026-12-06 22:47 · ai · KAN-086-CFXEHR 이동 백로그 → 진행 중
@@ -49,5 +51,3 @@
 - #319 2026-11-24 10:48 · ai · KAN-082.4-FSH2T1 브리프 이유
 - #318 2026-11-24 10:48 · ai · KAN-082.3-TJ665Y 브리프 목적, 이유
 - #317 2026-11-24 10:48 · ai · KAN-082.2-P4970X 브리프 이유
-- #316 2026-11-24 10:48 · ai · KAN-082.1-ZFJJM6 브리프 목적, 이유
-- #315 2026-11-24 10:45 · ai · KAN-082.5-WPS4DX 생성 "viz SEI Views and Beyond 프레임 — Module·C&C·Allocation 세 뷰 슬롯" → 백로그 (상위 KAN-082-MD50S0)

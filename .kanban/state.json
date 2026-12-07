@@ -1,6 +1,6 @@
 {
-  "next_id": 89,
-  "next_seq": 362,
+  "next_id": 91,
+  "next_seq": 364,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2037,6 +2037,46 @@
       "goal_hash": "5010b01d02f527e1b007cdc413958634d7c37311",
       "memo": "",
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    "KAN-089-AV2Y13": {
+      "col": "backlog",
+      "title": "끼워 넣기 상자가 없는 세 템플릿에 상자를 더한다 — SitemapTree · WorkBreakdownStructure · IsometricScene",
+      "verbatim": "KAN-086-CFXEHR 검토 3번 「이 셋에 끼워 넣기 상자를 더하는 일을 어떻게 할까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-07",
+      "title_hash": "d17ad3d9bfdee9dd983312eb2015fd1efe506a99",
+      "verbatim_hash": "5854d133d3aba813fb09ec739dc5940e79480fad",
+      "short": "트리 · 입체 그림 끼워 넣기 상자",
+      "short_hash": "52bf53a2331dbdcc76669b0878d869d73abbd732",
+      "purpose": "SitemapTree · WorkBreakdownStructure · IsometricScene 을 다른 그림 안에 넣었을 때 바깥 선이 그 묶음과 안 노드에 닿게 한다",
+      "purpose_hash": "42b1d17852ba326f25b0498c026f3ed5bd66267f",
+      "reason": "노드와 선을 그리는 다른 템플릿 36개는 이 기능을 갖는데, 이 셋은 상자를 내는 함수가 없어 시험의 예외 목록(templates/embedGroup.test.tsx)에만 적혀 있다",
+      "reason_hash": "61b8ce4fb463b54ac2ae1c6d39e25984947ff557",
+      "goal": "세 템플릿이 끼워 넣기 상자를 내고 시험의 예외 목록이 빈다. 입체 그림의 상자를 어떻게 잡을지 정했다",
+      "goal_hash": "09fee252381ca33dd8b70a220af744c2d644f7d7",
+      "memo": "",
+      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    "KAN-090-5W7X42": {
+      "col": "backlog",
+      "title": "시퀀스 메시지 이름에 가이드의 선 라벨 장식이 닿게 한다 — SequenceDiagram · UMLSequenceDiagram",
+      "verbatim": "KAN-086-CFXEHR 검토 4번 「메시지 라벨을 새 카드로 올릴까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-07",
+      "title_hash": "c20a57981e0855a0e81205baed08f70c671fa851",
+      "verbatim_hash": "edb86f5347e503e75adbe7720b242a984e8afc74",
+      "short": "시퀀스 메시지 이름에 가이드 장식",
+      "short_hash": "34f4767b686b43e19b004e9294985689d25029e6",
+      "purpose": "SequenceDiagram · UMLSequenceDiagram 의 메시지 이름에도 스타일 가이드가 등록한 선 라벨 장식이 붙게 한다",
+      "purpose_hash": "189072541269d935c748ead4f0b636d18c49c85b",
+      "reason": "카탈로그 가이드 30종이 모두 선 라벨 장식을 등록하는데, 두 시퀀스 템플릿은 메시지 이름을 선 위에 직접 써서 이 이름만 가이드 모양에서 빠진다",
+      "reason_hash": "7e1147a836b8a8abebe0c58062e303880e8ffde1",
+      "goal": "카탈로그 가이드로 그린 시퀀스 메시지 이름에 가이드 라벨 모양이 붙고, UML 표기가 어떻게 바뀌는지 그림으로 확인했다",
+      "goal_hash": "5d0dc345d5c25d525cb230a61bdec882f98efcf3",
+      "memo": "",
+      "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     }
   },
   "order": [
@@ -2131,9 +2171,45 @@
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
     "KAN-080-RN47PY",
-    "KAN-086-CFXEHR"
+    "KAN-086-CFXEHR",
+    "KAN-089-AV2Y13",
+    "KAN-090-5W7X42"
   ],
   "recent": [
+    {
+      "seq": 363,
+      "t": "2026-12-07T14:10",
+      "a": "ai",
+      "id": "KAN-090-5W7X42",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "시퀀스 메시지 이름에 가이드의 선 라벨 장식이 닿게 한다 — SequenceDiagram · UMLSequenceDiagram",
+      "verbatim": "KAN-086-CFXEHR 검토 4번 「메시지 라벨을 새 카드로 올릴까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
+      "parent": null,
+      "short": "시퀀스 메시지 이름에 가이드 장식",
+      "purpose": "SequenceDiagram · UMLSequenceDiagram 의 메시지 이름에도 스타일 가이드가 등록한 선 라벨 장식이 붙게 한다",
+      "reason": "카탈로그 가이드 30종이 모두 선 라벨 장식을 등록하는데, 두 시퀀스 템플릿은 메시지 이름을 선 위에 직접 써서 이 이름만 가이드 모양에서 빠진다",
+      "goal": "카탈로그 가이드로 그린 시퀀스 메시지 이름에 가이드 라벨 모양이 붙고, UML 표기가 어떻게 바뀌는지 그림으로 확인했다",
+      "memo": ""
+    },
+    {
+      "seq": 362,
+      "t": "2026-12-07T14:10",
+      "a": "ai",
+      "id": "KAN-089-AV2Y13",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "끼워 넣기 상자가 없는 세 템플릿에 상자를 더한다 — SitemapTree · WorkBreakdownStructure · IsometricScene",
+      "verbatim": "KAN-086-CFXEHR 검토 3번 「이 셋에 끼워 넣기 상자를 더하는 일을 어떻게 할까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
+      "parent": null,
+      "short": "트리 · 입체 그림 끼워 넣기 상자",
+      "purpose": "SitemapTree · WorkBreakdownStructure · IsometricScene 을 다른 그림 안에 넣었을 때 바깥 선이 그 묶음과 안 노드에 닿게 한다",
+      "reason": "노드와 선을 그리는 다른 템플릿 36개는 이 기능을 갖는데, 이 셋은 상자를 내는 함수가 없어 시험의 예외 목록(templates/embedGroup.test.tsx)에만 적혀 있다",
+      "goal": "세 템플릿이 끼워 넣기 상자를 내고 시험의 예외 목록이 빈다. 입체 그림의 상자를 어떻게 잡을지 정했다",
+      "memo": ""
+    },
     {
       "seq": 361,
       "t": "2026-12-07T14:10",
@@ -2685,39 +2761,6 @@
       "before": {
         "reason": "원문의 실무 규칙은 「화살표 의미를 섞어야 하면 범례로 구분」인데 viz 에는 도식용 범례가 없고(Statistics 와플 안 범례뿐), C4·배포·아키텍처·네트워크 템플릿은 선마다 모양을 바꿀 칸이 없으며, 관계 매핑(edgeConfig·cardinalityMarker)도 export 되지 않는다"
       }
-    },
-    {
-      "seq": 316,
-      "t": "2026-11-24T10:48",
-      "a": "ai",
-      "id": "KAN-082.1-ZFJJM6",
-      "op": "brief",
-      "w": "S7030N",
-      "fields": {
-        "purpose": "템플릿 12개가 받은 간선 라벨(label·technology·다중성)과 stereotype 을 그리게 하고, 포함·집합의 부분 쪽 화살촉을 없앤다",
-        "reason": "분기 예·아니오, 상태 전이 이벤트, HTTP·gRPC, 다중성이 그림에서 사라진다 — 서버 렌더로 템플릿 6개 라벨 0건 확인, Edge.tsx:73 도 label 을 버린다"
-      },
-      "before": {
-        "purpose": "Flowchart·StateDiagram·ClassDiagram·ERDiagram·BlockDiagram·ArchitectureDiagram·C4 Context/Container/Component/Code·UMLComponentDiagram·UMLDeploymentDiagram 이 데이터로 받은 간선 라벨(label·technology·fromLabel·toLabel)과 ClassSpec.stereotype 을 그리게 하고, 포함·집합 관계의 부분 쪽 화살촉을 없앤다",
-        "reason": "분기의 예·아니오, 상태 전이 이벤트, 호출 프로토콜(HTTP·gRPC), 다중성이 그림에서 사라진다 — 서버 렌더로 템플릿 6개에서 노드와 선은 나오고 라벨만 0건임을 확인했고, Edge 원자도 label 을 받고 버린다(src/atoms/Edge.tsx:73)"
-      }
-    },
-    {
-      "seq": 315,
-      "t": "2026-11-24T10:45",
-      "a": "ai",
-      "id": "KAN-082.5-WPS4DX",
-      "op": "create",
-      "w": "S7030N",
-      "col": "backlog",
-      "title": "viz SEI Views and Beyond 프레임 — Module·C&C·Allocation 세 뷰 슬롯",
-      "verbatim": "",
-      "parent": "KAN-082-MD50S0",
-      "short": "SEI 뷰 프레임",
-      "purpose": "Module·C&C·Allocation 세 뷰를 슬롯으로 받는 ViewsAndBeyondFrame 을 Kruchten4Plus1View 와 같은 방식으로 더한다",
-      "reason": "원문이 든 프레임워크 셋 가운데 4+1 은 Kruchten4Plus1View, C4 는 템플릿 여섯이 있지만 SEI Views and Beyond 는 없어 ViewpointFrame 을 세 번 손으로 늘어놓아야 한다",
-      "goal": "한 시스템의 모듈 뷰·런타임(C&C) 뷰·배치(Allocation) 뷰를 한 프레임에 나란히 담고, 슬롯마다 기존 템플릿을 넣을 수 있다",
-      "memo": "새 파일만 더해 형제 카드와 파일이 겹치지 않는다. 조합 프레임이라 Kruchten4Plus1View·ViewpointFrame 처럼 typeMeta registry allowlist 대상이다"
     }
   ],
   "waivers": [
