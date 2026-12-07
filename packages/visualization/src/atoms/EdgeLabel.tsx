@@ -4,6 +4,12 @@ import { hasNonAsciiScript, resolveLabelFont } from '../tokens/labelFont';
 import { textWidth, type TextMeasurer } from '../geometry/text';
 import { useTextMeasurer } from '../styleGuide/VisualizationStyleGuideProvider';
 
+/**
+ * 라벨 상자의 어느 쪽 가운데를 (x, y) 에 맞추는가(KAN-090). 'center' 는 상자 가운데, 'bottom' 은 아래 끝 가운데라 상자가 위로만
+ * 커진다. 메시지 이름처럼 화살표 위 · 옆에 붙는 라벨이 쓴다 — 가이드가 글자 크기 · 여백을 키워도 화살표 쪽 가장자리가 그대로다.
+ */
+export type EdgeLabelAnchor = 'center' | 'top' | 'right' | 'bottom' | 'left';
+
 export interface EdgeLabelProps {
   x: number;
   y: number;
@@ -13,6 +19,8 @@ export interface EdgeLabelProps {
   fill?: string;
   bgFill?: string;
   padding?: number;
+  /** (x, y) 에 맞출 상자의 가장자리 가운데. 기본 'center' */
+  anchor?: EdgeLabelAnchor;
 }
 
 /**
@@ -58,6 +66,7 @@ export const EdgeLabel = React.forwardRef<SVGGElement, EdgeLabelProps>(
       fill,
       bgFill,
       padding = 3,
+      anchor = 'center',
     },
     ref,
   ) => {
@@ -68,20 +77,23 @@ export const EdgeLabel = React.forwardRef<SVGGElement, EdgeLabelProps>(
     const box = edgeLabelBox(label, fontSize, padding, useTextMeasurer());
     const lines = label.split('\n');
     const step = fontSize * LINE_HEIGHT;
+    // 상자 가운데 — 기준 칸에 따라 (x, y) 에서 반 상자만큼 옮긴다. 글자는 언제나 상자 가운데에 놓인다
+    const cx = anchor === 'left' ? x + box.width / 2 : anchor === 'right' ? x - box.width / 2 : x;
+    const cy = anchor === 'top' ? y + box.height / 2 : anchor === 'bottom' ? y - box.height / 2 : y;
 
     return (
       <g ref={ref} data-bbangto-viz-edge-label>
         <rect
-          x={x - box.width / 2}
-          y={y - box.height / 2}
+          x={cx - box.width / 2}
+          y={cy - box.height / 2}
           width={box.width}
           height={box.height}
           style={{ fill: effectiveBg, stroke: 'none' }}
           rx={2}
         />
         <text
-          x={x}
-          y={y}
+          x={cx}
+          y={cy}
           textAnchor="middle"
           dominantBaseline="central"
           fontFamily={effectiveFont}
@@ -92,7 +104,7 @@ export const EdgeLabel = React.forwardRef<SVGGElement, EdgeLabelProps>(
             ? label
             : lines.map((line, i) => (
                 // 줄 묶음의 가운데가 y 에 오도록 첫 줄을 위로 올리고 다음 줄부터 한 줄씩 내린다
-                <tspan key={i} x={x} dy={i === 0 ? -((lines.length - 1) * step) / 2 : step}>
+                <tspan key={i} x={cx} dy={i === 0 ? -((lines.length - 1) * step) / 2 : step}>
                   {line}
                 </tspan>
               ))}

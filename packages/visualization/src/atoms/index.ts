@@ -25,7 +25,7 @@ export { NodeLabel } from './NodeLabel';
 export type { NodeLabelProps, NodeLabelMode } from './NodeLabel';
 
 export { EdgeLabel, edgeLabelBox } from './EdgeLabel';
-export type { EdgeLabelProps } from './EdgeLabel';
+export type { EdgeLabelProps, EdgeLabelAnchor } from './EdgeLabel';
 
 export { Tag } from './Tag';
 export type { TagProps } from './Tag';
