@@ -1,6 +1,6 @@
 {
   "next_id": 91,
-  "next_seq": 364,
+  "next_seq": 365,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2059,7 +2059,7 @@
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     },
     "KAN-090-5W7X42": {
-      "col": "backlog",
+      "col": "doing",
       "title": "시퀀스 메시지 이름에 가이드의 선 라벨 장식이 닿게 한다 — SequenceDiagram · UMLSequenceDiagram",
       "verbatim": "KAN-086-CFXEHR 검토 4번 「메시지 라벨을 새 카드로 올릴까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
       "생성": "ai",
@@ -2103,7 +2103,6 @@
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
     "KAN-089-AV2Y13",
-    "KAN-090-5W7X42",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2189,9 +2188,20 @@
     "KAN-082-MD50S0",
     "KAN-084-QGNC19",
     "KAN-080-RN47PY",
-    "KAN-086-CFXEHR"
+    "KAN-086-CFXEHR",
+    "KAN-090-5W7X42"
   ],
   "recent": [
+    {
+      "seq": 364,
+      "t": "2026-12-07T16:56",
+      "a": "ai",
+      "id": "KAN-090-5W7X42",
+      "op": "move",
+      "w": "5VVW12",
+      "from": "backlog",
+      "to": "doing"
+    },
     {
       "seq": 363,
       "t": "2026-12-07T14:10",
@@ -2762,20 +2772,6 @@
       "before": {
         "purpose": "UMLDeploymentDiagram 에 노드 안 노드(VPC › 서브넷 › EC2 › 컨테이너)·스테레오타입·artifact 를 더하고, C4 Deployment 템플릿과 C4 컨테이너 모양(데이터베이스·큐), NetworkTopology 링크 라벨을 더한다",
         "reason": "배포 도식의 화살표는 「어디에 올라가 있나」인데 지금 배포 노드는 평평한 cube 하나라 겹쳐 두면 이름이 가운데서 겹친다. C4 도식 여섯 가운데 Deployment 만 없고, C4 컨테이너는 DB·큐·앱이 모두 같은 상자다"
-      }
-    },
-    {
-      "seq": 317,
-      "t": "2026-11-24T10:48",
-      "a": "ai",
-      "id": "KAN-082.2-P4970X",
-      "op": "brief",
-      "w": "S7030N",
-      "fields": {
-        "reason": "원문 규칙은 「의미를 섞으면 범례로 구분」인데 도식용 범례가 없고, C4·배포·아키텍처·네트워크 템플릿은 선 모양을 바꿀 칸이 없다"
-      },
-      "before": {
-        "reason": "원문의 실무 규칙은 「화살표 의미를 섞어야 하면 범례로 구분」인데 viz 에는 도식용 범례가 없고(Statistics 와플 안 범례뿐), C4·배포·아키텍처·네트워크 템플릿은 선마다 모양을 바꿀 칸이 없으며, 관계 매핑(edgeConfig·cardinalityMarker)도 export 되지 않는다"
       }
     }
   ],
