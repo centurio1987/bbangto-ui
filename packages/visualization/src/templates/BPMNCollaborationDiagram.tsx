@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
 import { Node } from '../internal/parts/Node';
 import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { NodeLabel } from '../internal/parts/NodeLabel';
 import { Lane } from '../internal/parts/Lane';
 import { type EdgeLabelOffset } from '../atoms/Edge';
@@ -106,11 +107,19 @@ function CollabGateway({ spec }: { spec: BPMNCollabGatewaySpec }) {
 
 /** BPMN Collaboration (VT-123) — 다중 pool + sequence flow(solid) + message flow(dashed). headless. */
 /**
+ * 중점 라벨을 중점에서 올리는 정도 — 글자 크기 배수(KAN-090). 예전에는 글자 바닥을 중점에 두어 글자 가운데가 중점보다 글자 크기의
+ * 4분의 1 쯤 위였다(Storybook 「Message Label Wrapper Gate」에서 9px 글자로 2.0 ~ 2.3px). 연결선 라벨 원형은 글자 가운데를
+ * 기준점에 두므로 그만큼 올려 가이드 없는 그림의 글자 위치를 지킨다.
+ */
+const LABEL_RISE = 0.25;
+
+/**
  * @vizType VT-123 BPMN Collaboration · A. 엔지니어링/소프트웨어 · dataShape: process, flow · 구조: sequential, branching, relational
  * @useWhen 여러 조직(풀) 간 메시지 교환 협업을 모델링할 때
  * @avoidWhen 단일 참여자 절차는 BPMN Process(VT-122) 사용
  * @seeTypeMeta 유형 87종 채택 메타 정본 — `@centurio1987/bbangto-ui-visualization/type-meta`의 selectVizTypes()/vizTypeRegistry, 파일로는 type.manifest.json
  */
+
 export function BPMNCollaborationDiagram({
   children,
   data,
@@ -194,19 +203,19 @@ export function BPMNCollaborationDiagram({
         if (!src || !dst || !f.label) return null;
         const mx = (src.x + src.width / 2 + dst.x + dst.width / 2) / 2 + (f.labelOffset?.x ?? 0);
         const my = (src.y + src.height / 2 + dst.y + dst.height / 2) / 2 + (f.labelOffset?.y ?? 0);
+        // 연결선 라벨 원형으로 그려 가이드의 라벨 장식이 닿는다(KAN-090). 가이드가 없으면 바탕 없이 예전 글자 위치 · 모양 그대로다
         return (
-          <text
-            key={`mlbl-${f.id}`}
-            data-bbangto-viz-message-flow-stereotype
-            x={mx}
-            y={my}
-            textAnchor="middle"
-            fontSize={9}
-            fontFamily={resolveLabelFont(f.label)}
-            style={{ fill: vvar('boundary', 'labelColor') }}
-          >
-            {f.label}
-          </text>
+          <g key={`mlbl-${f.id}`} data-bbangto-viz-message-flow-stereotype>
+            <EdgeLabel
+              x={mx}
+              y={my - 9 * LABEL_RISE}
+              label={f.label}
+              fontSize={9}
+              fontFamily={resolveLabelFont(f.label)}
+              fill={vvar('boundary', 'labelColor')}
+              bgFill="none"
+            />
+          </g>
         );
       })}
     </Canvas>

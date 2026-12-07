@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 import { Canvas } from '../atoms/Canvas';
 import type { CanvasProps } from '../atoms/Canvas';
 import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { ClassBox } from '../internal/parts/ClassBox';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
@@ -54,6 +55,8 @@ const FIRST_GAP = 14;
 const STEP_ACROSS = 28;
 const STEP_ALONG = 40;
 const FONT = 10;
+/** 메시지 라벨 상자의 기본 안쪽 여백 — EdgeLabel 원형의 기본값과 같다. 가이드가 여백을 바꾸면 글자만 그만큼 화살표에서 멀어진다 */
+const LABEL_PAD = 3;
 
 /**
  * @vizType VT-108 UML Sequence Diagram · A. 엔지니어링/소프트웨어 · dataShape: process, temporal · 구조: sequential, relational
@@ -151,23 +154,25 @@ export function CommunicationDiagram({
                 const from = { x: base.x - d.x * ARROW_HALF * s, y: base.y - d.y * ARROW_HALF * s };
                 const to = { x: base.x + d.x * ARROW_HALF * s, y: base.y + d.y * ARROW_HALF * s };
                 const text = `${m.order}: ${m.label}`;
-                // 가로 링크는 화살표 위에 가운데 맞춤, 세로 링크는 화살표 왼쪽에 끝 맞춤
-                const tx = horizontal ? base.x : base.x + p.x * 8;
-                const ty = horizontal ? base.y + p.y * 10 : base.y;
+                // 가로 링크는 화살표 위에 가운데 맞춤, 세로 링크는 화살표 왼쪽에 끝 맞춤. 연결선 라벨 원형으로 그려 가이드의 라벨
+                // 장식이 닿는다(KAN-090). 상자의 화살표 쪽 끝을 기준점에 두어(가로는 아래 끝, 세로는 오른쪽 끝) 가이드가 글자 크기 ·
+                // 여백을 키워도 상자가 화살표와 겹치지 않는다. 가이드가 없으면 바탕 없이 예전 글자 위치(가로는 글자 가운데가 화살표
+                // 위 10px, 세로는 글자 끝이 화살표 왼쪽 8px — 기본 여백 3 을 더한 값)에 그대로 놓인다.
+                const tx = horizontal ? base.x : base.x + p.x * (8 - LABEL_PAD);
+                const ty = horizontal ? base.y + p.y * (10 - FONT / 2 - LABEL_PAD) : base.y;
                 return (
                   <g key={`${l.id}-${m.order}`} data-bbangto-viz-message={m.order}>
                     <Edge from={from} to={to} routing="straight" markerEnd="arrow" strokeWidth={1.2} strokeDasharray="none" />
-                    <text
+                    <EdgeLabel
                       x={tx}
                       y={ty}
-                      textAnchor={horizontal ? 'middle' : 'end'}
-                      dominantBaseline="central"
+                      anchor={horizontal ? 'bottom' : 'right'}
+                      label={text}
                       fontSize={FONT}
                       fontFamily={resolveLabelFont(text)}
-                      style={{ fill: ink }}
-                    >
-                      {text}
-                    </text>
+                      fill={ink}
+                      bgFill="none"
+                    />
                   </g>
                 );
               })}
