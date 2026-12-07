@@ -33,6 +33,8 @@ import {
 } from './index';
 import * as Index from './index';
 import { edgeLabelBox } from '../atoms/EdgeLabel';
+import { vvar } from '../tokens/contract';
+import { resolveLabelFont } from '../tokens/labelFont';
 
 // KAN-082 S1 — 템플릿이 데이터로 받은 라벨 계열 칸을 그림에 그리는가.
 //
@@ -709,5 +711,96 @@ describe('edgeLabelBox — 여러 줄 (KAN-082)', () => {
   });
   it('한 줄은 예전과 같다', () => {
     expect(edgeLabelBox('abcd', 10, 3)).toEqual({ width: 4 * 6 + 6, height: 10 + 6 });
+  });
+});
+
+// ──────────────────────────────────────────────
+// 연결선 라벨 칸 글자는 EdgeLabel 원형 안에 그린다 (KAN-090)
+//
+// 가이드가 `wrapperComponents.EdgeLabel` 로 연결선 라벨의 바탕 · 크기 · 여백 · 글자색을 바꾸면, 그 wrapper 는 템플릿이 EdgeLabel
+// 대리 부품으로 그린 라벨에만 닿는다. 시퀀스 둘 · 커뮤니케이션 · UML 패키지 · BPMN 협업은 메시지 · 의존 · 메시지 흐름 이름을
+// <text> 로 직접 써서 가이드를 골라도 그 이름만 가이드 모양이 아니었다. 위 CASES 의 라벨 칸마다 넣은 글자가 EdgeLabel 원형의
+// 뿌리(`data-bbangto-viz-edge-label`) 안에 있는지 본다. 새 템플릿이 라벨을 <text> 로 직접 쓰면 여기서 빨갛게 된다.
+// ──────────────────────────────────────────────
+
+/** 라벨 칸이지만 연결선이 아니라 노드 안에 그리는 글 — 「템플릿 칸」 → 이유 */
+const NOT_EDGE_LABEL: Record<string, string> = {
+  'ClassDiagram class.stereotype': '클래스 상자 머리 안에 쓰는 «stereotype» 이라 연결선 라벨이 아니다',
+  'SysMLBlockDiagram block.stereotype': '블록 상자 머리 안에 쓰는 «stereotype» 이라 연결선 라벨이 아니다',
+};
+
+/** 글자(텍스트 노드 안)가 EdgeLabel 원형 뿌리 안에 있는가 — 글자 앞에서 가장 가까운 뿌리가 글자 전에 닫히지 않았으면 안이다 */
+function insideEdgeLabel(html: string, mark: string): boolean {
+  const m = new RegExp(`>[^<]*${mark}`).exec(html);
+  if (!m) return false;
+  const at = m.index;
+  const root = html.lastIndexOf('data-bbangto-viz-edge-label', at);
+  return root >= 0 && !html.slice(root, at).includes('</g>');
+}
+
+function labelFields(): { key: string; html: string; mark: string }[] {
+  return Object.entries(CASES).flatMap(([name, c]) => {
+    const html = renderToStaticMarkup(c.el);
+    return Object.entries(c.marks).map(([field, mark]) => ({ key: `${name} ${field}`, html, mark }));
+  });
+}
+
+describe('연결선 라벨 칸 글자는 EdgeLabel 원형 안에 그린다 (KAN-090)', () => {
+  it('예외를 뺀 라벨 칸은 모두 EdgeLabel 안에 있다', () => {
+    const outside = labelFields()
+      .filter((f) => NOT_EDGE_LABEL[f.key] === undefined && !insideEdgeLabel(f.html, f.mark))
+      .map((f) => f.key);
+    expect(outside).toEqual([]);
+  });
+
+  it('예외는 CASES 에 있는 칸이고 실제로 EdgeLabel 밖에 있다', () => {
+    const fields = new Map(labelFields().map((f) => [f.key, f]));
+    const stale = Object.keys(NOT_EDGE_LABEL).filter((k) => !fields.has(k) || insideEdgeLabel(fields.get(k)!.html, fields.get(k)!.mark));
+    expect(stale).toEqual([]);
+  });
+});
+
+// ──────────────────────────────────────────────
+// 가이드 없이 그린 메시지 · 의존 · 메시지 흐름 이름은 글자 모양이 그대로다 (KAN-090 정할 것 4)
+//
+// 다섯 템플릿이 라벨을 EdgeLabel 로 그리더라도, 가이드가 없을 때는 바꾸기 전 글자 크기 · 서체 · 글자색을 넘기고 바탕 상자는
+// 보이지 않게(`bgFill="none"`) 그린다. 아래 값은 바꾸기 전 코드에서 읽은 것이다(SequenceDiagram.tsx:189-200 ·
+// UMLSequenceDiagram.tsx:129-139 · CommunicationDiagram.tsx:160-170 · UMLPackageDiagram.tsx:109-120 ·
+// BPMNCollaborationDiagram.tsx:198-209). 글자의 세로 위치는 정적 마크업으로 잴 수 없어 Storybook
+// `Message Label Wrapper Gate` 스토리가 chromium 에서 잰다.
+// ──────────────────────────────────────────────
+
+/** 서체 속성이 없으면 물려받는다 — `inherit` 와 같은 뜻으로 맞춘다 */
+const INHERIT = 'inherit';
+
+const LOOK: Record<string, { mark: string; fontSize: string; fontFamily: string; fill: string }> = {
+  SequenceDiagram: { mark: 'SEQ_label', fontSize: '10', fontFamily: vvar('typography', 'titleFont'), fill: vvar('boundary', 'labelColor') },
+  UMLSequenceDiagram: { mark: 'USQ_label', fontSize: '10', fontFamily: INHERIT, fill: vvar('boundary', 'labelColor') },
+  CommunicationDiagram: { mark: 'COM_label', fontSize: '10', fontFamily: resolveLabelFont('1: COM_label'), fill: vvar('on', 'canvas', 'bg') },
+  UMLPackageDiagram: { mark: 'PKG_label', fontSize: '9', fontFamily: resolveLabelFont('PKG_label'), fill: vvar('boundary', 'labelColor') },
+  BPMNCollaborationDiagram: { mark: 'BPC_msg', fontSize: '9', fontFamily: resolveLabelFont('BPC_msg'), fill: vvar('boundary', 'labelColor') },
+};
+
+function decode(s: string): string {
+  return s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+}
+
+/** 글자를 담은 <text> 의 크기 · 서체 · 글자색, 그리고 그 글자가 EdgeLabel 안이면 바탕 상자의 칠 */
+function lookOf(html: string, mark: string) {
+  const m = new RegExp(`<text([^>]*)>(?:(?!</text>)[\\s\\S])*?${mark}`).exec(html);
+  if (!m) return null;
+  const attrs = decode(m[1]);
+  const attr = (n: string) => attrs.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1];
+  const fill = attrs.match(/style="[^"]*fill:\s*([^;"]+)/)?.[1]?.trim();
+  const root = html.lastIndexOf('data-bbangto-viz-edge-label', m.index);
+  const inLabel = root >= 0 && !html.slice(root, m.index).includes('</g>');
+  const bg = inLabel ? decode(html.slice(root, m.index)).match(/<rect[^>]*style="[^"]*fill:\s*([^;"]+)/)?.[1]?.trim() : undefined;
+  return { fontSize: attr('font-size'), fontFamily: attr('font-family') ?? INHERIT, fill, bg: bg ?? 'none' };
+}
+
+describe('가이드 없이 그린 메시지 · 의존 · 메시지 흐름 이름은 글자 모양이 그대로다 (KAN-090)', () => {
+  it.each(Object.entries(LOOK))('%s', (name, want) => {
+    const look = lookOf(renderToStaticMarkup(CASES[name].el), want.mark);
+    expect(look).toEqual({ fontSize: want.fontSize, fontFamily: want.fontFamily, fill: want.fill, bg: 'none' });
   });
 });
