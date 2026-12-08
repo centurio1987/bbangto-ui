@@ -275,8 +275,13 @@ export function DecisionSketch() {
   `:not([data-viz-wrapper-ghost]):not([data-viz-wrapper-underlay])` 를 붙인다.
 - 트리 가지 선(SitemapTree · WorkBreakdownStructure) · IsometricScene 의 입체 연결선 · UMLSequenceDiagram 의 생명선도
   원형 `Edge` · `Lifeline` 으로 그려, 가이드의 `Edge` · `Lifeline` wrapper 를 거친다.
+- 메시지 이름(SequenceDiagram · UMLSequenceDiagram · CommunicationDiagram), UMLPackageDiagram 의존의 스테레오타입,
+  BPMNCollaborationDiagram 메시지 흐름의 라벨도 원형 `EdgeLabel` 로 그려 가이드의 `EdgeLabel` wrapper 를 거친다.
+  메시지 이름은 상자의 화살표 쪽 끝을 기준점에 두므로(`anchor`) 가이드가 글자 크기 · 여백을 키워도 상자가 화살표와
+  겹치지 않는다.
 - 가이드에 wrapper 가 없으면 그림은 예전과 같다. UMLSequenceDiagram 의 생명선 머리만 SequenceDiagram 생명선과 같은
-  모양이 됐다 — 모서리가 각지고, 이름이 제목 글꼴로 머리 가운데에 놓인다. 가이드와 상관없이 바뀐다.
+  모양이 됐다. 모서리가 각지고, 이름이 제목 글꼴로 머리 가운데에 놓인다. 가이드와 상관없이 바뀐다. 위 다섯 템플릿의
+  라벨은 글자 · 크기 · 색 · 서체가 같고, 바탕 없는 상자가 하나 붙으며 글자 높이가 2px 안에서 움직인다.
 
 ### 3. 템플릿을 다른 그림 안에 끼워 넣는다
 

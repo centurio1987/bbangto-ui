@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 import { Canvas, type CanvasProps } from '../atoms/Canvas';
 import { Node } from '../internal/parts/Node';
 import { Edge } from '../internal/parts/Edge';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { NodeLabel } from '../internal/parts/NodeLabel';
 import { vvar } from '../tokens/contract';
 import { resolveLabelFont } from '../tokens/labelFont';
@@ -39,6 +40,13 @@ export interface UMLPackageDiagramProps extends Omit<CanvasProps, 'data' | 'chil
 
 /** UML Package Diagram (VT-102) — folder(탭) 패키지 + «import»/«access» 의존 엣지. headless. */
 /**
+ * 중점 라벨을 중점에서 올리는 정도 — 글자 크기 배수(KAN-090). 예전에는 글자 바닥을 중점에 두어 글자 가운데가 중점보다 글자 크기의
+ * 4분의 1 쯤 위였다(Storybook 「Message Label Wrapper Gate」에서 9px 글자로 2.0 ~ 2.3px). 연결선 라벨 원형은 글자 가운데를
+ * 기준점에 두므로 그만큼 올려 가이드 없는 그림의 글자 위치를 지킨다.
+ */
+const LABEL_RISE = 0.25;
+
+/**
  * @vizType VT-102 UML Package Diagram · A. 엔지니어링/소프트웨어 · dataShape: hierarchy, relationship · 구조: nested, relational
  * @useWhen 모듈/패키지 그룹의 구조를 정리할 때
  * @useWhen 패키지 간 의존 관계를 관리할 때
@@ -46,6 +54,7 @@ export interface UMLPackageDiagramProps extends Omit<CanvasProps, 'data' | 'chil
  * @avoidWhen 물리 배포는 Deployment(VT-104) 사용
  * @seeTypeMeta 유형 87종 채택 메타 정본 — `@centurio1987/bbangto-ui-visualization/type-meta`의 selectVizTypes()/vizTypeRegistry, 파일로는 type.manifest.json
  */
+
 export function UMLPackageDiagram({
   children,
   data,
@@ -105,19 +114,19 @@ export function UMLPackageDiagram({
         const my = (from.y + from.height / 2 + to.y + to.height / 2) / 2;
         const stereotype = d.label ?? (d.kind ? `«${d.kind}»` : null);
         if (!stereotype) return null;
+        // 연결선 라벨 원형으로 그려 가이드의 라벨 장식이 닿는다(KAN-090). 가이드가 없으면 바탕 없이 예전 글자 위치 · 모양 그대로다
         return (
-          <text
-            key={`lbl-${d.id}`}
-            data-bbangto-viz-package-dep-stereotype
-            x={mx}
-            y={my}
-            textAnchor="middle"
-            fontSize={9}
-            fontFamily={resolveLabelFont(stereotype)}
-            style={{ fill: vvar('boundary', 'labelColor') }}
-          >
-            {stereotype}
-          </text>
+          <g key={`lbl-${d.id}`} data-bbangto-viz-package-dep-stereotype>
+            <EdgeLabel
+              x={mx}
+              y={my - 9 * LABEL_RISE}
+              label={stereotype}
+              fontSize={9}
+              fontFamily={resolveLabelFont(stereotype)}
+              fill={vvar('boundary', 'labelColor')}
+              bgFill="none"
+            />
+          </g>
         );
       })}
     </Canvas>

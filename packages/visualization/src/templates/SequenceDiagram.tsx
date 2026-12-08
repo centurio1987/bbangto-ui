@@ -4,6 +4,7 @@ import type { CanvasProps } from '../atoms/Canvas';
 import { Edge } from '../internal/parts/Edge';
 import { Lifeline } from '../internal/parts/Lifeline';
 import { Boundary } from '../internal/parts/Boundary';
+import { EdgeLabel } from '../internal/parts/EdgeLabel';
 import { vvar } from '../tokens/contract';
 import { groupVizBoxes } from '../internal/templateBoxes';
 
@@ -61,6 +62,11 @@ export interface SequenceDiagramProps extends Omit<CanvasProps, 'data' | 'childr
 }
 
 const HEAD_HEIGHT = 36;
+/**
+ * 메시지 이름 상자 아래 끝과 화살표 사이(KAN-090). 화살표 굵기 1.5 의 위쪽 가장자리(0.75)를 넘지 않으면서, 가이드 없이 그린 글자
+ * 가운데가 예전(글자 바닥을 화살표 위 5px 에 둠)과 2px 안에 들도록 Storybook 「Message Label Wrapper Gate」에서 잰 값으로 골랐다.
+ */
+const MESSAGE_LABEL_GAP = 1;
 
 /**
  * @vizType VT-108 UML Sequence Diagram · A. 엔지니어링/소프트웨어 · dataShape: process, temporal · 구조: sequential, relational
@@ -186,17 +192,20 @@ export function SequenceDiagram({
               strokeDasharray={isReturn ? '5 3' : undefined}
               strokeWidth={1.5}
             />
+            {/* 메시지 이름 — 연결선 라벨 원형으로 그려 가이드의 라벨 장식이 닿는다(KAN-090). 상자 아래 끝을 화살표 위
+                MESSAGE_LABEL_GAP 에 두어(anchor="bottom") 가이드가 글자 크기 · 여백을 키워도 상자가 위로만 커져 화살표와 겹치지
+                않는다. 가이드가 없으면 바탕 없이(bgFill="none") 지금 글자 크기 · 서체 · 글자색 그대로다. */}
             {msg.label && (
-              <text
+              <EdgeLabel
                 x={(fromX + toX) / 2}
-                y={y - 5}
-                textAnchor="middle"
+                y={y - MESSAGE_LABEL_GAP}
+                anchor="bottom"
+                label={msg.label}
                 fontSize={10}
                 fontFamily={monoFont ? vvar('typography', 'monoFont') : vvar('typography', 'titleFont')}
-                style={{ fill: vvar('boundary', 'labelColor') }}
-              >
-                {msg.label}
-              </text>
+                fill={vvar('boundary', 'labelColor')}
+                bgFill="none"
+              />
             )}
           </React.Fragment>
         );
