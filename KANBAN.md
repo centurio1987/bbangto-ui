@@ -81,7 +81,7 @@
   - 목표: 카탈로그 가이드로 그린 시퀀스 메시지 이름에 가이드 라벨 모양이 붙고, UML 표기가 어떻게 바뀌는지 그림으로 확인했다
   - 실행 문서: KANBAN/cards/KAN-090-5W7X42.md (6/6 · 최근 12-07)
   - 계획 리포트: KANBAN/reports/KAN-090-5W7X42.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-090-5W7X42.review.md (승인 0/3 · 검토 대기)
+  - 검토 문서: KANBAN/reviews/KAN-090-5W7X42.review.md (승인 3/3 · 승인)
   - 원문:
     ```text
     KAN-086-CFXEHR 검토 4번 「메시지 라벨을 새 카드로 올릴까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다
