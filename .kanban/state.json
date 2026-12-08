@@ -1,6 +1,6 @@
 {
   "next_id": 91,
-  "next_seq": 366,
+  "next_seq": 367,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2059,12 +2059,12 @@
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     },
     "KAN-090-5W7X42": {
-      "col": "review",
+      "col": "done",
       "title": "시퀀스 메시지 이름에 가이드의 선 라벨 장식이 닿게 한다 — SequenceDiagram · UMLSequenceDiagram",
       "verbatim": "KAN-086-CFXEHR 검토 4번 「메시지 라벨을 새 카드로 올릴까요?」에서 고른 선택지(2026-12-07, 화면): 새 카드로 올린다",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-12-07",
+      "갱신": "2026-12-08",
       "title_hash": "c20a57981e0855a0e81205baed08f70c671fa851",
       "verbatim_hash": "edb86f5347e503e75adbe7720b242a984e8afc74",
       "short": "시퀀스 메시지 이름에 가이드 장식",
@@ -2193,6 +2193,16 @@
     "KAN-090-5W7X42"
   ],
   "recent": [
+    {
+      "seq": 366,
+      "t": "2026-12-08T23:28",
+      "a": "ai",
+      "id": "KAN-090-5W7X42",
+      "op": "move",
+      "w": "5VVW12",
+      "from": "review",
+      "to": "done"
+    },
     {
       "seq": 365,
       "t": "2026-12-07T17:20",
@@ -2754,20 +2764,6 @@
       "field": "memo",
       "before": "검토 표와 근거는 카드 문서 「전략」. 하위 다섯(라벨 → 화살표 종류·범례 / 배치 도식 / 객체·커뮤니케이션, SEI 프레임은 따로). KAN-080(P7·P8·P9·P11)과 같은 템플릿 파일을 고친다 — 순서는 유저 확인 대기",
       "after": "검토 표·근거·순서는 카드 문서 「전략」. KAN-080(P7·P8·P9·P11)과 같은 템플릿 파일을 고친다 — 순서는 유저 확인 대기"
-    },
-    {
-      "seq": 319,
-      "t": "2026-11-24T10:48",
-      "a": "ai",
-      "id": "KAN-082.4-FSH2T1",
-      "op": "brief",
-      "w": "S7030N",
-      "fields": {
-        "reason": "유형 목록은 object·communication 을 VT-101·VT-108 별칭으로 구현 완료 처리했지만, 인스턴스 표기도 링크 위 메시지 배치도 없다"
-      },
-      "before": {
-        "reason": "유형 목록은 object diagram 을 VT-101(ClassDiagram), communication 을 VT-108(시퀀스)의 별칭으로 구현 완료 처리했지만, ClassBox 에는 인스턴스 표기와 빈 칸 억제가 없고(P9) 시퀀스 템플릿은 수명선 배치라 노드-링크 배치를 그리지 못한다"
-      }
     }
   ],
   "waivers": [
