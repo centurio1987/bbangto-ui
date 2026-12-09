@@ -37,7 +37,7 @@ export const highContrastFoundation: BbangtoFoundation = {
       hover: '#ff0000',
       active: '#ff0000',
       subtle: '#000000',
-      foreground: '#ffffff',
+      foreground: '#000000',
     },
     success: {
       base: '#00ff00',

@@ -93,10 +93,10 @@ export const amberDarkFoundation: BbangtoFoundation = {
       base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#3a3a1f', foreground: '#181a20',
     },
     error: {
-      base: '#f6465d', hover: '#dc3545', active: '#c82333', subtle: '#4a2529', foreground: '#ffffff',
+      base: '#f6465d', hover: '#f8677a', active: '#c82333', subtle: '#4a2529', foreground: '#181a20',
     },
     success: {
-      base: '#0ecb81', hover: '#0ca86a', active: '#0a8a56', subtle: '#18382d', foreground: '#ffffff',
+      base: '#0ecb81', hover: '#51daa4', active: '#0a8a56', subtle: '#18382d', foreground: '#181a20',
     },
     warning: {
       base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#3a3a1f', foreground: '#181a20',
@@ -133,10 +133,10 @@ export const amberLightFoundation: BbangtoFoundation = {
       base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20',
     },
     error: {
-      base: '#f6465d', hover: '#dc3545', active: '#c82333', subtle: '#ffeef0', foreground: '#ffffff',
+      base: '#d43c50', hover: '#bb3546', active: '#c82333', subtle: '#ffeef0', foreground: '#ffffff',
     },
     success: {
-      base: '#0ecb81', hover: '#0ca86a', active: '#0a8a56', subtle: '#e6faf1', foreground: '#ffffff',
+      base: '#098655', hover: '#08764b', active: '#0a8a56', subtle: '#e6faf1', foreground: '#ffffff',
     },
     warning: {
       base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20',
