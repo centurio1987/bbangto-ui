@@ -108,7 +108,7 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 <!-- `S<n>`은 고정 id — 이름을 바꾸지 않는다. 체크 상태는 doc-step 이 갱신한다. -->
 - [x] `S1` 대비를 재는 함수 — tokens 에 `SOLID_FILL_CONTRAST_MIN`(4.5) · `SOLID_FILL_TOKENS`(다섯 색의 바탕 · 마우스 올림 바탕 · 글자 토큰 이름, neutral 은 정할 것 1 의 짝) · `solidFillContrast(semantic)` 를 더한다. 함수 시험은 포커스 대비 함수 시험이 있는 `packages/style-guide-catalog/src/accessibility.test.ts` 에 둔다(흰 바탕 흰 글자가 1.00 으로 잡힌다 · 색을 못 읽으면 통과가 아니라 측정 불가 · 충분히 짙은 짝은 통과). 완료 기준: 함수 시험이 먼저 빨갛고 더한 뒤 초록이다, typecheck 초록
 - [x] `S2` 게이트 셋을 먼저 쓴다 — ① `packages/foundations/src/solidFillContrast.test.ts`(확장 76개, 넣은 실패 fixture 포함) ② `auditSolidFillContrast` 와 기본 셋 · 스타일 가이드 색 스킴 153개 시험 ③ Button 스토리 「Solid Text Contrast」(기본 셋에서 그린 글자색 · 바탕색을 쉴 때와 마우스를 올린 뒤 잰다). 완료 기준: ① 은 76개 모두, ② 는 high-contrast error 와 153개 모두, ③ 은 세 테마의 neutral 과 high-contrast error 로 빨갛게 실패한다
-- [ ] `S3` Button 의 solid 처리가 `SOLID_FILL_TOKENS` 를 읽게 하고 neutral 을 글자색 바탕으로 바꾼다. 완료 기준: ③ 에서 neutral 이 세 테마 모두 통과한다(high-contrast error 는 S4 까지 빨강), 「Solid Hover Keeps Foreground」 등 Button 스토리 나머지가 초록이다
+- [x] `S3` Button 의 solid 처리가 `SOLID_FILL_TOKENS` 를 읽게 하고 neutral 을 글자색 바탕으로 바꾼다. 완료 기준: ③ 에서 neutral 이 세 테마 모두 통과한다(high-contrast error 는 S4 까지 빨강), 「Solid Hover Keeps Foreground」 등 Button 스토리 나머지가 초록이다
 - [ ] `S4` 고칠 값을 계산한다 — 정할 것 2 의 원칙을 스크립트로 옮겨 232벌의 새 값 표를 `KANBAN/docs/solid-fill-contrast/` 에 만들고, 기본 셋(high-contrast error)과 amber 2 를 고친다. 완료 기준: 표의 모든 줄이 쉴 때 · 마우스 올림 모두 4.5 이상이다, ③ 초록, ② 에서 기본 셋 줄이 없고 ① 에서 amber 줄이 없다
 - [ ] `S5` 브랜드 프리셋 74종을 표대로 고친다(`packages/foundations/src/themes/*.ts` 의 primary · success · warning · error). 완료 기준: ① 초록, foundations 패키지 시험 전체 초록
 - [ ] `S6` 스타일 가이드 색 스킴 153개를 표대로 고친다 — 상태색 기본값(`_foundation.ts`), 색 스킴마다의 primary 와 상태색 덮어쓰기. 완료 기준: ② 초록, style-guide-catalog 패키지 시험 전체 초록
@@ -135,3 +135,5 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - 2026-12-09T14:25 · s:93f5df4c · S1 done — tokens 에 SOLID_FILL_CONTRAST_MIN · SOLID_FILL_TOKENS · SOLID_FILL_COLORS · solidFillContrast 를 더함. 함수 시험 7개(accessibility.test.ts)가 더하기 전 7개 모두 빨강 → 더한 뒤 56/56 초록, typecheck 초록
 - 2026-12-09T14:25 · s:93f5df4c · S2 doing — 시작
 - 2026-12-09T14:28 · s:93f5df4c · S2 done — 게이트 셋이 고치기 전 값에서 빨강 — ① foundations solidFillContrast.test.ts: 확장 76개 모두, 218줄(색마다 success 76 · warning 74 · primary 32 · error 2, neutral 0) · fixture 5 초록 ② auditSolidFillContrast: 색 스킴 153개 모두 354줄(success 153 · warning 152 · primary 33 · error 1), 기본 셋은 high-contrast error 쉴 때 · 마우스 올림 4.00:1 두 줄 · fixture 5 초록 ③ Solid Text Contrast: light neutral hover 3.31, dark neutral rest 1.22 · hover 2.07, high-contrast error 4.00 두 줄 · neutral 1.00 · 1.25. Button 나머지 14 초록
+- 2026-12-09T14:28 · s:93f5df4c · S3 doing — 시작
+- 2026-12-09T14:30 · s:93f5df4c · S3 done — Button 의 solid 처리가 SOLID_FILL_TOKENS 를 읽음 — neutral 은 바탕 foreground.base · 글자 foreground.inverse · 마우스 올림 foreground.muted. Solid Text Contrast 에서 neutral 이 세 테마 모두 통과, 남은 실패는 high-contrast error 4.00:1 두 줄(S4). Button 스토리 나머지 16 초록, typecheck · build 초록

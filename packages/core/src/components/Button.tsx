@@ -1,5 +1,5 @@
 import React from 'react';
-import { cssVar } from '@centurio1987/bbangto-ui-tokens';
+import { cssVar, SOLID_FILL_TOKENS } from '@centurio1987/bbangto-ui-tokens';
 import { Spinner } from '../motion/Spinner';
 import { FOCUS_RING, useFocusVisible } from '../a11y';
 
@@ -65,10 +65,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const subtleColor = color === 'neutral' ? cssVar('semantic', 'background', 'sunken') : cssVar('semantic', semanticPrefix, 'subtle');
 
     if (variant === 'solid') {
-      bg = disabled ? cssVar('semantic', 'disabled', 'background') : baseColor;
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : (color === 'neutral' ? cssVar('semantic', 'foreground', 'base') : cssVar('semantic', color, 'foreground'));
-      hoverBg = disabled ? bg : hoverColor;
-      // hoverFg 는 위에서 기본 글자색일 때 복사해 둔 값이다. 바탕만 짙어지고 글자는 그 색의 foreground 그대로 둔다(KAN-091).
+      // 바탕 · 마우스 올림 바탕 · 글자는 대비 게이트가 재는 토큰 이름 표 그대로다 — 게이트가 재는 짝과 여기서 그리는
+      // 짝이 어긋나지 않는다. neutral 은 기본 글자색 바탕 위 반전 글자, 마우스를 올리면 흐린 글자색 바탕이다(KAN-092).
+      const solid = SOLID_FILL_TOKENS[color];
+      bg = disabled ? cssVar('semantic', 'disabled', 'background') : cssVar('semantic', ...solid.bg);
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : cssVar('semantic', ...solid.fg);
+      hoverBg = disabled ? bg : cssVar('semantic', ...solid.hoverBg);
+      // hoverFg 는 위에서 기본 글자색일 때 복사해 둔 값이다. 바탕만 바뀌고 글자는 쉴 때 글자 그대로 둔다(KAN-091).
       hoverFg = fg;
     } else if (variant === 'outline') {
       bg = 'transparent';
