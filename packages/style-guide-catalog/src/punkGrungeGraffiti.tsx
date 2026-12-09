@@ -137,7 +137,7 @@ const riotFoundations = makeColorway(foundations, {
     borderStrong: MAGENTA,
     focus: ALARM_RED,
     primaryBase: MAGENTA,
-    primaryHover: '#E01F63',
+    primaryHover: '#FF5B96',
     primaryActive: '#C01351',
     primarySubtle: '#FFE0EC',
     primaryFg: INK,

@@ -99,7 +99,7 @@ const darkFoundations = makeColorway(foundations, {
     primaryHover: '#FF3DA6',
     primaryActive: '#C8006E',
     primarySubtle: '#5A1038',
-    primaryFg: '#FFFFFF',
+    primaryFg: '#000000',
     accent: '#EC008C',
     accent2: '#35C4F0',
     accent3: '#F4C400',

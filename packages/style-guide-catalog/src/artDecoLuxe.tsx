@@ -75,8 +75,8 @@ const ivoryFoundations = makeColorway(foundations, {
     bg: '#F5EEDC', bgElevated: '#FBF6E9', bgSunken: '#EAE0C7', overlay: 'rgba(20,26,22,0.45)',
     fg: '#14201B', fgMuted: 'rgba(20,32,27,0.72)', fgSubtle: 'rgba(20,32,27,0.50)', fgInverse: '#FBF6E9',
     border: 'rgba(168,132,47,0.55)', borderMuted: 'rgba(168,132,47,0.28)', borderStrong: 'rgba(168,132,47,0.85)', focus: ANTIQUE_GOLD,
-    primaryBase: ANTIQUE_GOLD, primaryHover: '#8F6E22', primaryActive: '#75591A',
-    primarySubtle: 'rgba(168,132,47,0.16)', primaryFg: '#FBF6E9',
+    primaryBase: ANTIQUE_GOLD, primaryHover: '#B4954C', primaryActive: '#75591A',
+    primarySubtle: 'rgba(168,132,47,0.16)', primaryFg: '#14201B',
     accent: ANTIQUE_GOLD, accent2: GOLD, accent3: '#2C4A3E',
   }),
 });

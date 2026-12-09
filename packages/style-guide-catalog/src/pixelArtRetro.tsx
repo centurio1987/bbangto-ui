@@ -111,7 +111,7 @@ const synthwaveFoundations = makeColorway(foundations, {
     fg: '#F8ECFF', fgMuted: '#C9AEDC', fgSubtle: '#9179A6', fgInverse: '#17101E',
     border: '#4A3560', borderMuted: '#2C2038', borderStrong: '#6E4F8A', focus: '#3FCF6A',
     primaryBase: '#FF3DAE', primaryHover: '#E62698', primaryActive: '#C01880',
-    primarySubtle: '#3A1030', primaryFg: '#FFFFFF',
+    primarySubtle: '#3A1030', primaryFg: '#17101E',
     accent: '#FF3DAE', accent2: COBALT, accent3: '#FFD23F',
   }),
 });

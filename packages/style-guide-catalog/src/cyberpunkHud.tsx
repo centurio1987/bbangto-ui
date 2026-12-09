@@ -71,8 +71,8 @@ const lightFoundations = makeColorway(foundations, {
     fg: '#06131A', fgMuted: 'rgba(6,19,26,0.72)', fgSubtle: 'rgba(6,19,26,0.50)', fgInverse: '#EAF4F2',
     border: 'rgba(0,140,122,0.40)', borderMuted: 'rgba(0,140,122,0.18)', borderStrong: 'rgba(0,140,122,0.65)',
     focus: '#B26A00',
-    primaryBase: '#008C7A', primaryHover: '#00786A', primaryActive: '#00655A',
-    primarySubtle: 'rgba(0,140,122,0.14)', primaryFg: '#FFFFFF',
+    primaryBase: '#008C7A', primaryHover: '#1F9A8A', primaryActive: '#00655A',
+    primarySubtle: 'rgba(0,140,122,0.14)', primaryFg: '#06131A',
     accent: '#008C7A', accent2: '#C2185B', accent3: '#B26A00',
   }),
 });

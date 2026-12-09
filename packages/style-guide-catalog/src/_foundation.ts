@@ -1,3 +1,4 @@
+import { contrastRatio } from '@centurio1987/bbangto-ui-tokens';
 import type {
   BbangtoFoundation,
   ColorScale,
@@ -75,11 +76,26 @@ const DEFAULT_TYPE_SCALE: TypographyScale = {
 };
 
 /** 표준 의미색 기본값(상태/카테고리). preset이 입력으로 일부만 덮어쓴다. */
-const DEFAULT_STATUS = {
-  error: { base: '#D92D20', hover: '#B42318', active: '#912018', subtle: '#FEE4E2', foreground: '#FFFFFF' },
-  success: { base: '#079455', hover: '#067647', active: '#05603A', subtle: '#DCFAE6', foreground: '#FFFFFF' },
-  warning: { base: '#DC6803', hover: '#B54708', active: '#93370D', subtle: '#FEF0C7', foreground: '#FFFFFF' },
+const DEFAULT_ERROR = { base: '#D92D20', hover: '#B42318', active: '#912018', subtle: '#FEE4E2', foreground: '#FFFFFF' } as const;
+
+/**
+ * success · warning 기본값 두 벌 — solid 버튼 글자는 그 색 스킴의 반전 글자색(`fgInverse`)이고, 바탕과 마우스 올림 바탕은 그 글자와
+ * 4.5:1(WCAG 1.4.3 본문 글자 AA) 이상이다. 반전 글자가 밝은 색 스킴(밝은 화면)은 짙은 바탕을, 어두운 색 스킴(어두운 화면)은 밝은
+ * 바탕을 받는다. 값은 KANBAN/docs/solid-fill-contrast/compute.mts 가 계산했다 — 그 쪽 색 스킴 모두의 반전 글자와 4.5 이상이
+ * 되도록 옛 기본값(#079455 · #067647, #DC6803 · #B54708)을 글자에서 먼 쪽으로 옮겼다. 반전 글자가 검정 · 흰색에서 먼 색 스킴
+ * (예: blueprint 의 짙은 파랑)은 이 기본값에 맞추지 않고 그 파일에서 덮어쓴다. (KAN-092)
+ */
+const STATUS_UNDER_LIGHT_TEXT = {
+  success: { base: '#067946', hover: '#056A3E', active: '#05603A', subtle: '#DCFAE6' },
+  warning: { base: '#AC5102', hover: '#974702', active: '#93370D', subtle: '#FEF0C7' },
 } as const;
+const STATUS_UNDER_DARK_TEXT = {
+  success: { base: '#209F66', hover: '#44AE7E', active: '#05603A', subtle: '#DCFAE6' },
+  warning: { base: '#DD6B08', hover: '#E28330', active: '#93370D', subtle: '#FEF0C7' },
+} as const;
+
+/** 어두운 글자인가 — 검정보다 흰색과 대비가 크면 어둡다. 못 읽으면 밝은 글자로 본다. */
+const isDarkText = (c: string): boolean => (contrastRatio(c, '#FFFFFF') ?? 0) > (contrastRatio(c, '#000000') ?? 0);
 
 /** makeSemantic 입력 — preset이 신경 쓰는 핵심 색만 받는다. */
 export interface SemanticInput {
@@ -102,6 +118,7 @@ export function makeSemantic(i: SemanticInput): SemanticColors {
   const a1 = i.accent ?? i.primaryBase;
   const a2 = i.accent2 ?? a1;
   const a3 = i.accent3 ?? i.primaryBase;
+  const status = isDarkText(i.fgInverse) ? STATUS_UNDER_DARK_TEXT : STATUS_UNDER_LIGHT_TEXT;
   return {
     background: { base: i.bg, elevated: i.bgElevated, sunken: i.bgSunken, overlay: i.overlay },
     foreground: { base: i.fg, muted: i.fgMuted, subtle: i.fgSubtle, inverse: i.fgInverse },
@@ -110,9 +127,9 @@ export function makeSemantic(i: SemanticInput): SemanticColors {
       base: i.primaryBase, hover: i.primaryHover, active: i.primaryActive,
       subtle: i.primarySubtle, foreground: i.primaryFg,
     },
-    error: { ...DEFAULT_STATUS.error, ...i.error },
-    success: { ...DEFAULT_STATUS.success, ...i.success },
-    warning: { ...DEFAULT_STATUS.warning, ...i.warning },
+    error: { ...DEFAULT_ERROR, ...i.error },
+    success: { ...status.success, foreground: i.fgInverse, ...i.success },
+    warning: { ...status.warning, foreground: i.fgInverse, ...i.warning },
     disabled: {
       background: i.bgSunken, foreground: i.fgSubtle, border: i.borderMuted,
       ...i.disabled,

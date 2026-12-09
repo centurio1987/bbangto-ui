@@ -49,10 +49,10 @@ const foundations = makeFoundations({
     borderStrong: '#EBB9C8',
     focus: '#EB5D94', // CANDY 를 어둡게 — 밝은 바탕과 3:1 (KAN-060)
     primaryBase: CANDY,
-    primaryHover: '#FF5896',
+    primaryHover: '#FF86B3',
     primaryActive: '#F0427F',
     primarySubtle: '#FFE0EC',
-    primaryFg: '#FFFFFF',
+    primaryFg: '#3A2E33',
     accent: CANDY,
     accent2: SKY,
     accent3: '#FFB36F',
@@ -95,7 +95,7 @@ const skyFoundations = makeColorway(foundations, {
     fg: '#26323F', fgMuted: '#5E6E7E', fgSubtle: '#8C9AA8', fgInverse: '#FFFFFF',
     border: '#CFE2F3', borderMuted: '#E2EDF7', borderStrong: '#A9CBE8', focus: '#3B92E8',
     primaryBase: '#3B92E8', primaryHover: '#2B80D6', primaryActive: '#1E6EC0',
-    primarySubtle: '#D6E9FB', primaryFg: '#FFFFFF',
+    primarySubtle: '#D6E9FB', primaryFg: '#000000',
     accent: '#3B92E8', accent2: '#FF6FA5', accent3: '#FFB36F',
   }),
 });

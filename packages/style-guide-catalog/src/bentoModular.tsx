@@ -95,8 +95,8 @@ const tealFoundations = makeColorway(foundations, {
     bg: '#F5FAF9', bgElevated: '#FFFFFF', bgSunken: '#E7F1EF', overlay: 'rgba(6,26,24,0.50)',
     fg: '#12201D', fgMuted: '#3C4A47', fgSubtle: '#6B7A76', fgInverse: '#FFFFFF',
     border: '#D3E2DE', borderMuted: '#E7F1EF', borderStrong: '#B4C7C2', focus: '#0D9488',
-    primaryBase: '#0D9488', primaryHover: '#0F766E', primaryActive: '#115E59',
-    primarySubtle: '#D6F3EF', primaryFg: '#FFFFFF',
+    primaryBase: '#0D9488', primaryHover: '#2FA399', primaryActive: '#115E59',
+    primarySubtle: '#D6F3EF', primaryFg: '#000000',
     accent: '#0D9488', accent2: '#4F46E5', accent3: '#6B7A76',
   }),
 });

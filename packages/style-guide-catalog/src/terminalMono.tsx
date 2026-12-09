@@ -53,9 +53,10 @@ const foundations = makeFoundations({
     accent: GREEN,
     accent2: '#58A6FF',
     accent3: '#E3B341',
-    error: { base: '#F85149', subtle: 'rgba(248,81,73,0.15)', foreground: BG },
-    success: { base: GREEN, subtle: 'rgba(63,185,80,0.15)', foreground: BG },
-    warning: { base: '#E3B341', subtle: 'rgba(227,179,65,0.15)', foreground: BG },
+    // 마우스 올림 바탕을 기본값(짙은 색)에서 받으면 어두운 글자와 4.5 가 안 되어 밝은 쪽으로 따로 둔다(KAN-092).
+    error: { base: '#F85149', hover: '#F9706A', subtle: 'rgba(248,81,73,0.15)', foreground: BG },
+    success: { base: GREEN, hover: '#65C773', subtle: 'rgba(63,185,80,0.15)', foreground: BG },
+    warning: { base: '#E3B341', hover: '#EBC876', subtle: 'rgba(227,179,65,0.15)', foreground: BG },
   }),
 });
 

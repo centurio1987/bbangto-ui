@@ -108,8 +108,8 @@ const aquaFoundations = makeColorway(foundations, {
     bg: '#F5FCFD', bgElevated: '#FFFFFF', bgSunken: '#E3F6F9', overlay: 'rgba(8,30,36,0.55)',
     fg: '#0A2E33', fgMuted: '#35595E', fgSubtle: '#6A8B90', fgInverse: '#FFFFFF',
     border: '#C4E8ED', borderMuted: '#E0F4F7', borderStrong: '#A0D6DE', focus: '#0891B2',
-    primaryBase: '#0891B2', primaryHover: '#0E7490', primaryActive: '#155E75',
-    primarySubtle: '#CFFAFE', primaryFg: '#FFFFFF',
+    primaryBase: '#0891B2', primaryHover: '#2BA0BD', primaryActive: '#155E75',
+    primarySubtle: '#CFFAFE', primaryFg: '#000000',
     accent: '#DB2777', accent2: '#84CC16', accent3: '#FB7185',
   }),
 });

@@ -111,7 +111,7 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - [x] `S3` Button 의 solid 처리가 `SOLID_FILL_TOKENS` 를 읽게 하고 neutral 을 글자색 바탕으로 바꾼다. 완료 기준: ③ 에서 neutral 이 세 테마 모두 통과한다(high-contrast error 는 S4 까지 빨강), 「Solid Hover Keeps Foreground」 등 Button 스토리 나머지가 초록이다
 - [x] `S4` 고칠 값을 계산한다 — 정할 것 2 의 원칙을 스크립트로 옮겨 232벌의 새 값 표를 `KANBAN/docs/solid-fill-contrast/` 에 만들고, 기본 셋(high-contrast error)과 amber 2 를 고친다. 완료 기준: 표의 모든 줄이 쉴 때 · 마우스 올림 모두 4.5 이상이다, ③ 초록, ② 에서 기본 셋 줄이 없고 ① 에서 amber 줄이 없다
 - [x] `S5` 브랜드 프리셋 74종을 표대로 고친다(`packages/foundations/src/themes/*.ts` 의 primary · success · warning · error). 완료 기준: ① 초록, foundations 패키지 시험 전체 초록
-- [ ] `S6` 스타일 가이드 색 스킴 153개를 표대로 고친다 — 상태색 기본값(`_foundation.ts`), 색 스킴마다의 primary 와 상태색 덮어쓰기. 완료 기준: ② 초록, style-guide-catalog 패키지 시험 전체 초록
+- [x] `S6` 스타일 가이드 색 스킴 153개를 표대로 고친다 — 상태색 기본값(`_foundation.ts`), 색 스킴마다의 primary 와 상태색 덮어쓰기. 완료 기준: ② 초록, style-guide-catalog 패키지 시험 전체 초록
 - [ ] `S7` 마무리 — 루트 README 사례 6 의 대비 게이트 설명에 이 게이트를 더하고, 변경 기록(tokens minor · core · foundations · style-guide-catalog patch)을 쓰고, 기본 셋과 대표 색 스킴의 전후 그림을 찍고, 품질 게이트 다섯을 돌린다. 완료 기준: 다섯 모두 초록이고 전후 그림과 잰 값이 수행 내역에 있다
 
 ## 검증
@@ -142,3 +142,5 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - 2026-12-09T14:38 · s:93f5df4c · S4 done — compute.mts · apply.py · values.json · table.md 를 KANBAN/docs/solid-fill-contrast/ 에 둠. 232벌 524칸을 고치는 표 — 고친 뒤 4.5 아래 0칸, neutral 0벌. high-contrast error 글자 #000000, amber 2 의 error · success 8개 값을 표대로 고침(--check 같음). Solid Text Contrast 세 테마 초록(Button 17/17), 스타일 가이드 게이트의 기본 셋 시험 초록, foundations 게이트에서 amber 줄 0 — 남은 빨강은 브랜드 프리셋 74(S5)와 색 스킴 153(S6)
 - 2026-12-09T14:38 · s:93f5df4c · S5 doing — 시작
 - 2026-12-09T14:38 · s:93f5df4c · S5 done — apply.py themes 로 브랜드 프리셋 74개 파일의 값 402개를 표대로 고침. compute.mts --check(core · foundations 79벌) 표와 같음 · 4.5 이상. foundations 게이트 초록, foundations 패키지 시험 149/149 초록, foundations build 뒤 다시 만들어진 파일 변경 없음
+- 2026-12-09T14:39 · s:93f5df4c · S6 doing — 시작
+- 2026-12-09T14:42 · s:93f5df4c · S6 done — _foundation.ts: success · warning 기본값을 반전 글자 밝기로 두 벌(STATUS_UNDER_LIGHT_TEXT · STATUS_UNDER_DARK_TEXT), 글자는 그 색 스킴의 fgInverse, error 기본값은 그대로. apply_sg.py 로 primary 33칸(23개 파일 · 값 53개, scandi-warm 의 상수 WOOD_HOVER 자리는 문자열로), 손으로 덮어쓴 상태색 7칸(neobrutalism-editorial default success · warning, terminal-mono error · success · warning 마우스 올림, blueprint-technical default success · warning). compute.mts --check 232벌 전부 표와 같음 · 4.5 이상. style-guide-catalog 시험 130/130, typecheck · build 초록, 다시 만들어진 파일 변경 없음. scandi-warm 모티프 CSS 는 버튼 글자 #fff · 바탕을 !important 고정값으로 칠해 토큰 변경과 무관(범위 밖)

@@ -101,7 +101,7 @@ const lightFoundations = makeColorway(foundations, {
     fg: '#0A0A0A', fgMuted: '#525252', fgSubtle: '#737373', fgInverse: '#FAFAFA',
     border: '#D6D3CC', borderMuted: '#E7E4DD', borderStrong: '#9C988F', focus: ELECTRIC,
     primaryBase: ELECTRIC, primaryHover: '#E64400', primaryActive: '#C23A00',
-    primarySubtle: '#FFE7DC', primaryFg: '#FFFFFF',
+    primarySubtle: '#FFE7DC', primaryFg: '#0A0A0A',
     accent: ELECTRIC, accent2: '#92400E', accent3: '#525252',
   }),
 });

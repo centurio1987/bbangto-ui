@@ -94,8 +94,8 @@ const redFoundations = makeColorway(foundations, {
     bg: PAPER, bgElevated: '#FFFFFF', bgSunken: '#E7E2D6', overlay: 'rgba(26,26,26,0.55)',
     fg: INK, fgMuted: '#3D3D3D', fgSubtle: '#6B6B6B', fgInverse: '#FFFFFF',
     border: INK, borderMuted: 'rgba(26,26,26,0.30)', borderStrong: '#000000', focus: RED,
-    primaryBase: RED, primaryHover: '#C92D3B', primaryActive: '#A81F2C',
-    primarySubtle: 'rgba(230,57,70,0.14)', primaryFg: '#FFFFFF',
+    primaryBase: RED, primaryHover: '#EA5964', primaryActive: '#A81F2C',
+    primarySubtle: 'rgba(230,57,70,0.14)', primaryFg: '#000000',
     accent: BLUE, accent2: YELLOW, accent3: RED,
   }),
 });

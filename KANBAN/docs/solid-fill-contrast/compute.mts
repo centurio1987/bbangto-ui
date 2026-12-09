@@ -4,8 +4,10 @@
  * 실행(저장소 루트에서):
  *   cd packages/style-guide-catalog && node_modules/.bin/tsx --conditions=bbangto-source ../../KANBAN/docs/solid-fill-contrast/compute.mts
  *     → 같은 폴더에 values.json(232벌의 전후 값)과 table.md(사람이 읽는 표)를 쓴다.
- *   … compute.mts --check
- *     → 지금 소스 값이 values.json 의 「뒤」 값과 같은지, 232벌 모두 4.5 이상인지 본다. 다르면 종료코드 1.
+ *     표는 고치기 전 소스에서 만든다 — 다시 만들려면 `git switch --detach kan/KAN-092-NMGTAK/S3` 처럼 S4 전 커밋에서 돌린다
+ *     (S6 뒤에는 DEFAULT_STATUS 가 두 벌로 나뉘어 이 스크립트가 옛 기본값을 못 읽는다).
+ *   … compute.mts --check [--only=core:,foundations:]
+ *     → 지금 소스 값이 values.json 의 「뒤」 값과 같은지, 232벌 모두 4.5 이상인지 본다. 다르면 종료코드 1. 언제든 돌릴 수 있다.
  *
  * 원칙(카드 「정할 것」 2, 2026-12-09 승인):
  * - 걸린 칸(쉴 때나 마우스 올림이 4.5 아래)만 고친다. 통과하는 칸은 그대로 둔다.
