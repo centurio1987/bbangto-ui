@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from '@centurio1987/bbangto-ui-core';
+import { Button, FoundationProvider, darkFoundation, lightFoundation } from '@centurio1987/bbangto-ui-core';
 import {
   compositeOver,
   contrastRatio,
@@ -456,4 +456,42 @@ export const PageTextHoverKeepsForegroundDark: Story = {
   ...PageTextHoverKeepsForeground,
   name: 'Page Text Hover Keeps Foreground (dark)',
   globals: { foundation: 'dark' },
+};
+
+/**
+ * KAN-093 — 화면 위 글자 토큰 `text` 는 선택 키라, 없으면 Provider 가 CSS 변수를 낼 때 base 로 채운다. 그래서 바깥
+ * Provider 가 `primary.text` 를 두고 안쪽 Provider 가 두지 않아도 안쪽 버튼은 바깥 값이 아니라 안쪽 base 로 그려진다.
+ * 채우지 않으면 `--bbangto-semantic-primary-text` 가 바깥에서 상속돼 다른 테마의 글자색이 새어 든다.
+ */
+const OUTER_TEXT = '#123456';
+const outerWithText = {
+  ...lightFoundation,
+  semantic: { ...lightFoundation.semantic, primary: { ...lightFoundation.semantic.primary, text: OUTER_TEXT } },
+};
+
+export const PageTextNestedProvider: Story = {
+  name: 'Page Text Nested Provider',
+  args: { children: 'Button', variant: 'outline' },
+  render: () => (
+    <FoundationProvider foundation={outerWithText} fonts="none">
+      <Button variant="outline" color="primary">outer outline primary</Button>
+      <FoundationProvider foundation={darkFoundation} fonts="none">
+        <Button variant="outline" color="primary">inner outline primary</Button>
+      </FoundationProvider>
+    </FoundationProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const rgb = (hex: string) => {
+      const c = parseColor(hex)!;
+      return `rgb(${c.r}, ${c.g}, ${c.b})`;
+    };
+    const outer = await canvas.findByRole('button', { name: 'outer outline primary' });
+    const inner = await canvas.findByRole('button', { name: 'inner outline primary' });
+    await settle(outer);
+    await settle(inner);
+    await expect(getComputedStyle(outer).color).toBe(rgb(OUTER_TEXT));
+    const innerPrimary = darkFoundation.semantic.primary as { base: string; text?: string };
+    await expect(getComputedStyle(inner).color).toBe(rgb(innerPrimary.text ?? innerPrimary.base));
+  },
 };
