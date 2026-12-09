@@ -82,7 +82,7 @@
   - 메모: 수치와 원문은 KANBAN/reviews/KAN-091-YJN3AN.review.md 의 2번 · 3번 배경에 있다
   - 실행 문서: KANBAN/cards/KAN-092-NMGTAK.md (7/7 · 최근 12-09)
   - 계획 리포트: KANBAN/reports/KAN-092-NMGTAK.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-092-NMGTAK.review.md (승인 0/4 · 검토 대기)
+  - 검토 문서: KANBAN/reviews/KAN-092-NMGTAK.review.md (승인 4/4 · 승인)
   - 원문:
     ```text
     KAN-091-YJN3AN 검토 3번 「쉴 때부터 글자 대비가 4.5 아래인 solid 버튼 — 테마 토큰과 neutral 바탕을 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드 하나로 올린다 — 그 색의 글자와 바탕(쉴 때 · 마우스를 올렸을 때)을 재는 대비 게이트와 neutral solid 바탕을 한 카드에서 다룹니다
