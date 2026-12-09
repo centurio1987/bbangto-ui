@@ -2,7 +2,7 @@
 card: KAN-092-NMGTAK
 batch: 1
 created: 2026-12-09
-branch: KAN-092-NMGTAK
+branch: main
 status: 계획
 steps: S1, S2, S3
 stages: S1 > S2 > S3

@@ -1,6 +1,6 @@
 {
   "next_id": 93,
-  "next_seq": 375,
+  "next_seq": 376,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2121,7 +2121,7 @@
       ]
     },
     "KAN-092-NMGTAK": {
-      "col": "review",
+      "col": "done",
       "title": "solid 버튼의 쉴 때 글자 대비 — 대비 게이트와 테마 토큰 · neutral 바탕",
       "verbatim": "KAN-091-YJN3AN 검토 3번 「쉴 때부터 글자 대비가 4.5 아래인 solid 버튼 — 테마 토큰과 neutral 바탕을 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드 하나로 올린다 — 그 색의 글자와 바탕(쉴 때 · 마우스를 올렸을 때)을 재는 대비 게이트와 neutral solid 바탕을 한 카드에서 다룹니다\nKAN-091-YJN3AN 검토 2번 「마우스를 올린 solid 버튼의 글자 대비가 33개 조합에서는 4.5 아래로 내려갑니다 — 33개 모두 쉴 때부터 4.5 아래인 테마 토큰입니다」에서 고른 선택지(2026-12-09, 화면): Button 수정은 그대로 두고 토큰은 따로 고친다",
       "생성": "ai",
@@ -2254,6 +2254,16 @@
     "KAN-092-NMGTAK"
   ],
   "recent": [
+    {
+      "seq": 375,
+      "t": "2026-12-09T17:36",
+      "a": "ai",
+      "id": "KAN-092-NMGTAK",
+      "op": "move",
+      "w": "2K0QRE",
+      "from": "review",
+      "to": "done"
+    },
     {
       "seq": 374,
       "t": "2026-12-09T14:54",
@@ -2817,16 +2827,6 @@
       "reason": "세 부품은 면 색에서 글자색을 따로 계산해서, 가이드가 shape.stroke 글자색을 적으면 세 부품만 다른 색이 된다(KAN-083 검토 3번)",
       "goal": "가이드가 적은 진한 면 글자색이 모든 부품에 같게 나온다",
       "memo": "KAN-083 이 main 에 들어간 뒤 시작한다. 고칠 곳 packages/visualization/src/atoms/ 는 KAN-082 범위와 겹치므로 계획 때 순서를 정한다"
-    },
-    {
-      "seq": 327,
-      "t": "2026-11-25T10:52",
-      "a": "ai",
-      "id": "KAN-083-JSQKF4",
-      "op": "move",
-      "w": "3FTH46",
-      "from": "review",
-      "to": "done"
     }
   ],
   "waivers": [

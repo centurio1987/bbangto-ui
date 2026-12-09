@@ -2,10 +2,11 @@
 card: KAN-092-NMGTAK
 title: solid 버튼의 쉴 때 글자 대비 — 대비 게이트와 테마 토큰 · neutral 바탕
 created: 2026-12-09
-branch: KAN-092-NMGTAK
-worktree: /home/centurio/orca/workspaces/bbangto-ui/KAN-092-NMGTAK
+branch: main
+worktree: /home/centurio/bbangto-ui
 base: 12bd81083f6724f9c763ef69e977b9d1b5a7686c
 status: 검토 대기
+merged: a47fd6a09702
 ---
 
 # KAN-092-NMGTAK 검토 요청 — solid 버튼의 쉴 때 글자 대비 — 대비 게이트와 테마 토큰 · neutral 바탕
@@ -19,10 +20,10 @@ status: 검토 대기
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `KAN-092-NMGTAK` |
-| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-092-NMGTAK` |
+| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-092-NMGTAK` 의 끝 `a47fd6a09702` 을 main 에 병합), 대상은 아래 고정 범위 |
+| 워크트리 | `/home/centurio/bbangto-ui` |
 | 베이스 | `12bd81083f6724f9c763ef69e977b9d1b5a7686c` |
-| 변경 훑기 | `git diff 12bd81083f6724f9c763ef69e977b9d1b5a7686c...HEAD` |
+| 변경 훑기 | `git diff 12bd81083f6724f9c763ef69e977b9d1b5a7686c..a47fd6a09702` |
 
 **커밋 10건**
 
