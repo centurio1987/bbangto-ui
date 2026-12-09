@@ -52,7 +52,7 @@ export const honeyCreamFoundation: BbangtoFoundation = {
       hover: '#F54E00',
       active: '#F54E00',
       subtle: '#F54E0022',
-      foreground: '#ffffff',
+      foreground: '#111111',
     },
     error: {
       base: '#DC2626',
@@ -62,18 +62,18 @@ export const honeyCreamFoundation: BbangtoFoundation = {
       foreground: '#ffffff',
     },
     success: {
-      base: '#16A34A',
-      hover: '#15803D',
+      base: '#12863D',
+      hover: '#107636',
       active: '#166534',
       subtle: '#DCFCE7',
       foreground: '#ffffff',
     },
     warning: {
-      base: '#D97706',
-      hover: '#B45309',
+      base: '#B26205',
+      hover: '#9D5604',
       active: '#92400E',
       subtle: '#FEF3C7',
-      foreground: '#111111',
+      foreground: '#FFFFFF',
     },
     disabled: {
       background: '#F5F5F5',
