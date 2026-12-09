@@ -246,3 +246,19 @@ export const SolidHoverKeepsForeground: Story = {
     await expect(hovered).toEqual(rest);
   },
 };
+
+/**
+ * 같은 시험을 dark · high-contrast 로도 돈다. 고치기 전에는 dark 에서 warning 까지 네 색, high-contrast 에서
+ * primary · success · warning 이 마우스를 올리면 글자색이 바뀌었다(light 에서는 warning 이 기본 글자색과 같은 값이라 안 보인다).
+ */
+export const SolidHoverKeepsForegroundDark: Story = {
+  ...SolidHoverKeepsForeground,
+  name: 'Solid Hover Keeps Foreground (dark)',
+  globals: { foundation: 'dark' },
+};
+
+export const SolidHoverKeepsForegroundHighContrast: Story = {
+  ...SolidHoverKeepsForeground,
+  name: 'Solid Hover Keeps Foreground (high-contrast)',
+  globals: { foundation: 'high-contrast' },
+};
