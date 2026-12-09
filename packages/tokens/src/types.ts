@@ -60,6 +60,11 @@ export interface SemanticColors {
     readonly active: string;
     readonly subtle: string;
     readonly foreground: string;
+    /**
+     * 바탕을 칠하지 않고 화면 위에 이 색으로 쓰는 글자(outline · ghost · link · neon 버튼). `foreground` 는 이 색
+     * 바탕 위 글자다. 없으면 CSS 변수를 낼 때 `base` 로 채운다 — base 가 화면 위 글자로 4.5:1 에 못 미칠 때만 둔다. (KAN-093)
+     */
+    readonly text?: string;
   };
   readonly error: {
     readonly base: string;
@@ -67,6 +72,11 @@ export interface SemanticColors {
     readonly active: string;
     readonly subtle: string;
     readonly foreground: string;
+    /**
+     * 바탕을 칠하지 않고 화면 위에 이 색으로 쓰는 글자(outline · ghost · link · neon 버튼). `foreground` 는 이 색
+     * 바탕 위 글자다. 없으면 CSS 변수를 낼 때 `base` 로 채운다 — base 가 화면 위 글자로 4.5:1 에 못 미칠 때만 둔다. (KAN-093)
+     */
+    readonly text?: string;
   };
   readonly success: {
     readonly base: string;
@@ -74,6 +84,11 @@ export interface SemanticColors {
     readonly active: string;
     readonly subtle: string;
     readonly foreground: string;
+    /**
+     * 바탕을 칠하지 않고 화면 위에 이 색으로 쓰는 글자(outline · ghost · link · neon 버튼). `foreground` 는 이 색
+     * 바탕 위 글자다. 없으면 CSS 변수를 낼 때 `base` 로 채운다 — base 가 화면 위 글자로 4.5:1 에 못 미칠 때만 둔다. (KAN-093)
+     */
+    readonly text?: string;
   };
   readonly warning: {
     readonly base: string;
@@ -81,6 +96,11 @@ export interface SemanticColors {
     readonly active: string;
     readonly subtle: string;
     readonly foreground: string;
+    /**
+     * 바탕을 칠하지 않고 화면 위에 이 색으로 쓰는 글자(outline · ghost · link · neon 버튼). `foreground` 는 이 색
+     * 바탕 위 글자다. 없으면 CSS 변수를 낼 때 `base` 로 채운다 — base 가 화면 위 글자로 4.5:1 에 못 미칠 때만 둔다. (KAN-093)
+     */
+    readonly text?: string;
   };
   readonly disabled: {
     readonly background: string;

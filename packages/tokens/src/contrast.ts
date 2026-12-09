@@ -6,6 +6,8 @@
  * Storybook 대비 검증 play가 공유한다. (KAN-024)
  */
 
+import { withTextTokens } from './contract';
+
 /** 파싱된 색. r/g/b는 0~255, a(알파)는 0~1. */
 export interface RGBA {
   readonly r: number;
@@ -257,6 +259,108 @@ export function solidFillContrast(semantic: object): SolidFillContrast[] {
     for (const [state, path] of [['rest', t.bg], ['hover', t.hoverBg]] as const) {
       const bg = readToken(semantic, path);
       rows.push({ color, state, bg, fg, ratio: fillContrast(fg, bg) });
+    }
+  }
+  return rows;
+}
+
+/** 화면 위 글자가 화면 바탕 · 카드 바탕 · 마우스 올림 바탕과 가져야 하는 대비 하한 — solid 와 같은 WCAG 1.4.3 본문 글자 AA. (KAN-093) */
+export const PAGE_TEXT_CONTRAST_MIN = 4.5;
+
+/** 바탕을 칠하지 않고 화면 위에 그 색으로 글자를 쓰는 버튼 종류. */
+export type PageTextVariant = 'outline' | 'ghost' | 'link' | 'neon';
+
+/** `PAGE_TEXT_TOKENS` 의 차례. */
+export const PAGE_TEXT_VARIANTS: readonly PageTextVariant[] = ['outline', 'ghost', 'link', 'neon'];
+
+/** 화면 위 글자 버튼 한 색이 읽는 토큰 — 글자와 마우스를 올렸을 때 화면 바탕 위에 깔리는 바탕. 마우스를 올려도 글자는 그대로다. */
+export interface PageTextTokens {
+  readonly fg: SemanticTokenPath;
+  /** 없으면 null — 마우스를 올려도 바탕은 화면 바탕 그대로다(link · neon). */
+  readonly hoverBg: SemanticTokenPath | null;
+}
+
+const pageTextRow = (color: SolidFillColor, withHoverBg: boolean): PageTextTokens => {
+  const neutral = color === 'neutral';
+  return {
+    fg: neutral ? ['foreground', 'base'] : [color, 'text'],
+    hoverBg: !withHoverBg ? null : neutral ? ['background', 'sunken'] : [color, 'subtle'],
+  };
+};
+
+const pageTextColumn = (withHoverBg: boolean): Readonly<Record<SolidFillColor, PageTextTokens>> =>
+  Object.fromEntries(SOLID_FILL_COLORS.map((c) => [c, pageTextRow(c, withHoverBg)])) as Record<SolidFillColor, PageTextTokens>;
+
+/**
+ * 화면 위 글자 버튼이 종류 · 색마다 읽는 토큰 이름 표. Button 의 outline · ghost · link · neon 과 대비 게이트가 같은 표를
+ * 읽어, 게이트가 재는 짝과 버튼이 그리는 짝이 어긋나지 않는다. 네 색의 글자는 화면 위 글자 토큰 `<색>.text`(없으면
+ * base — `withTextTokens`), neutral 은 기본 글자색이다. outline · ghost 는 마우스를 올리면 `<색>.subtle`(neutral 은
+ * `background.sunken`)이 깔리고, link · neon 은 바탕이 그대로다. (KAN-093)
+ */
+export const PAGE_TEXT_TOKENS: Readonly<Record<PageTextVariant, Readonly<Record<SolidFillColor, PageTextTokens>>>> = {
+  outline: pageTextColumn(true),
+  ghost: pageTextColumn(true),
+  link: pageTextColumn(false),
+  neon: pageTextColumn(false),
+};
+
+/** `pageTextContrast` 한 줄 — 한 버튼 종류 · 한 색 · 한 상태를 한 바탕(화면 · 카드) 위에서 잰 값. */
+export interface PageTextContrast {
+  readonly variant: PageTextVariant;
+  readonly color: SolidFillColor;
+  readonly state: 'rest' | 'hover';
+  /** 버튼이 놓인 바탕 — 화면 바탕(`background.base`) · 카드 바탕(`background.elevated`, 반투명이면 화면 바탕 위 합성). */
+  readonly surface: 'base' | 'elevated';
+  /** 쉴 때는 그 바탕의 토큰 값, 마우스를 올렸을 때는 그 위에 깔리는 바탕의 토큰 값. */
+  readonly bg: string;
+  readonly fg: string;
+  /** 바탕이 그라디언트거나 반투명이면 가장 낮은 값이다. 글자나 바탕을 못 읽으면 null — 감사는 null 을 통과로 두지 않는다. */
+  readonly ratio: number | null;
+}
+
+/** 글자 하나와 이미 불투명으로 푼 바탕 색들 사이의 최저 대비. 못 읽으면 null. */
+function worstOver(fg: string, bgs: readonly RGBA[]): number | null {
+  const text = parseColor(fg);
+  if (!text || !bgs.length) return null;
+  let worst: number | null = null;
+  for (const b of bgs) {
+    const r = contrastRatio(text, b);
+    if (r != null && (worst == null || r < worst)) worst = r;
+  }
+  return worst;
+}
+
+/** 마우스 올림 바탕을 화면 표면 색마다 그 위에 깐 불투명 색. 반투명이면 합성하고, 못 읽으면 빈 배열이다. */
+function layerOver(layer: string, surface: readonly RGBA[]): RGBA[] {
+  const stops = extractColors(layer);
+  if (!stops.length) return [];
+  return surface.flatMap((s) => stops.map((h) => (h.a >= 1 ? h : compositeOver(h, s))));
+}
+
+/**
+ * 화면 위 글자 버튼(outline · ghost · link · neon) 다섯 색의 글자 대비를 잰다. 짝은 `PAGE_TEXT_TOKENS` 대로이고,
+ * 쉴 때는 화면 바탕과 카드 바탕 위에서, outline · ghost 의 마우스 올림은 그 위에 subtle 이 깔린 바탕에서 잰다.
+ * `text` 가 없으면 base 를 잰다. foundation · style guide 의 화면 위 글자 대비 게이트와 Button 스토리가 공유한다. (KAN-093)
+ */
+export function pageTextContrast(semantic: object): PageTextContrast[] {
+  const sem = withTextTokens(semantic);
+  const bgGroup = (sem as Record<string, unknown>).background as Record<string, unknown> | undefined;
+  const baseStr = typeof bgGroup?.base === 'string' ? bgGroup.base : '';
+  const elevStr = typeof bgGroup?.elevated === 'string' ? bgGroup.elevated : '';
+  const surfaces = surfaceColors({ base: baseStr, elevated: elevStr });
+  const surfaceStr = { base: baseStr, elevated: elevStr } as const;
+  const rows: PageTextContrast[] = [];
+  for (const variant of PAGE_TEXT_VARIANTS) {
+    for (const color of SOLID_FILL_COLORS) {
+      const t = PAGE_TEXT_TOKENS[variant][color];
+      const fg = readToken(sem, t.fg);
+      for (const surface of ['base', 'elevated'] as const) {
+        rows.push({ variant, color, state: 'rest', surface, bg: surfaceStr[surface], fg, ratio: worstOver(fg, surfaces[surface]) });
+        if (t.hoverBg) {
+          const bg = readToken(sem, t.hoverBg);
+          rows.push({ variant, color, state: 'hover', surface, bg, fg, ratio: worstOver(fg, layerOver(bg, surfaces[surface])) });
+        }
+      }
     }
   }
   return rows;

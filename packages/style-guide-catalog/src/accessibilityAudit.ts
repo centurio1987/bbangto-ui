@@ -18,7 +18,7 @@ import {
   FOCUS_CONTRAST_MIN,
   focusContrast,
   surfaceColors,
-  flattenToCSSVars,
+  foundationToStyleObject,
   solidFillContrast,
   SOLID_FILL_CONTRAST_MIN,
 } from '@centurio1987/bbangto-ui-tokens';
@@ -277,7 +277,8 @@ export function auditMotifFocusContrast(entries: readonly MotifAuditEntry[]): Mo
         : [{ key: 'default', foundations: sg.foundations, extendedFoundations: sg.extendedFoundations }];
     for (const p of presets) {
       const vars = {
-        ...flattenToCSSVars(p.foundations as unknown as Record<string, unknown>),
+        // Provider 가 내는 변수 그대로 — 화면 위 글자 토큰 `text` 를 채운 값까지(KAN-093).
+        ...foundationToStyleObject(p.foundations),
         ...(p.extendedFoundations ?? {}),
       };
       const surfaces = surfaceColors(p.foundations.semantic.background);

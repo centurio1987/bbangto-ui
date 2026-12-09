@@ -88,7 +88,7 @@
   - 이유: KAN-092 검토에서 화면 바탕이 단색인 212벌 가운데 150벌에 4.5 아래인 칸 317개가 남은 것을 찾았지만, 지금 게이트는 solid 버튼만 잰다
   - 목표: outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다
   - 메모: 수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다
-  - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (0/7 · 최근 12-09)
+  - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (1/7 · 최근 12-09)
   - 계획 리포트: KANBAN/reports/KAN-093-1WZ126.report.html (최신 아님)
   - 원문:
     ```text
