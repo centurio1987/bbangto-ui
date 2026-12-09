@@ -46,6 +46,7 @@ const foundations = makeFoundations({
     primarySubtle: 'rgba(124,92,255,0.18)',
     primaryFg: '#000000',
     primaryText: '#BEAEFF',
+    error: { text: '#EB928B' },
     success: { subtle: '#234938', text: '#67BE97' },
     warning: { subtle: '#5E3D20', text: '#EAA366' },
     accent: CYAN,

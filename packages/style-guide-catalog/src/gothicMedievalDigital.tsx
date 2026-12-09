@@ -92,7 +92,7 @@ const vellumFoundations = makeColorway(foundations, {
     fg: '#241C15', fgMuted: '#4A3D2E', fgSubtle: '#7A6A52', fgInverse: BONE,
     border: '#C9B892', borderMuted: '#DED0AF', borderStrong: GOLD, focus: '#3E5A00',
     primaryBase: OXBLOOD, primaryHover: '#9A2A22', primaryActive: '#5E1612',
-    primarySubtle: '#E8D2CC', primaryFg: BONE,
+    primarySubtle: '#E8D2CC', primaryFg: BONE, error: { text: '#C3291D' }, success: { text: '#067745' }, warning: { text: '#A54E02' },
     accent: '#8A6E2E', accent2: '#3E5A00', accent3: '#6B5B45',
   }),
 });

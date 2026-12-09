@@ -4,7 +4,7 @@
   "min": 4.5,
   "darkLum": 0.18,
   "step": 0.02,
-  "outlierExtra": 0.12,
+  "outlierExtra": 0,
   "darkPageSubtle": {
    "error": "#56231F",
    "success": "#1F4534",
@@ -13,33 +13,33 @@
  },
  "sgDefaultText": {
   "dark|error": {
-   "t": 0.5,
-   "hex": "#EC9690",
+   "t": 0.38,
+   "hex": "#E77D75",
    "members": 64
   },
   "dark|success:darkText": {
-   "t": 0.32,
-   "hex": "#67BE97",
+   "t": 0.28,
+   "hex": "#5EBA91",
    "members": 65
   },
   "light|error": {
-   "t": 0.14,
-   "hex": "#BB271C",
+   "t": 0.08,
+   "hex": "#C8291D",
    "members": 83
   },
   "light|success:lightText": {
-   "t": 0.08,
-   "hex": "#066F40",
+   "t": 0,
+   "hex": null,
    "members": 83
   },
   "light|warning:lightText": {
-   "t": 0.1,
-   "hex": "#9B4902",
+   "t": 0,
+   "hex": null,
    "members": 83
   },
   "dark|warning:darkText": {
-   "t": 0.34,
-   "hex": "#E99D5C",
+   "t": 0.28,
+   "hex": "#E7944D",
    "members": 64
   }
  },
@@ -4377,8 +4377,8 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97"
+    "error": "#E77D75",
+    "success": "#5EBA91"
    },
    "after": {
     "primary": {
@@ -4386,11 +4386,11 @@
      "subtle": "#3A3833"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
@@ -4404,9 +4404,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4414,15 +4412,15 @@
      "subtle": "#E6B3C3"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -4445,6 +4443,14 @@
      "before": "#FEE4E2",
      "after": "#56231F",
      "why": "어두운 화면용 기본값",
+     "base": "#D92D20"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#EB928B",
+     "why": "기본값에서 뺀 칸",
      "base": "#D92D20"
     },
     {
@@ -4480,16 +4486,14 @@
      "base": "#DD6B08"
     }
    ],
-   "defaultText": {
-    "error": "#EC9690"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#BEAEFF",
      "subtle": "rgba(124,92,255,0.18)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#EB928B",
      "subtle": "#56231F"
     },
     "success": {
@@ -4516,9 +4520,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4526,15 +4528,15 @@
      "subtle": "rgba(124,92,255,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -4631,12 +4633,26 @@
      "after": "#4063A7",
      "why": "칸마다",
      "base": "#5B8DEF"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067745",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A94F02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4644,15 +4660,15 @@
      "subtle": "#D8E2F5"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067745",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A94F02",
      "subtle": "#FEF0C7"
     }
    }
@@ -4703,8 +4719,8 @@
     }
    ],
    "defaultText": {
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -4716,11 +4732,11 @@
      "subtle": "#592723"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -4736,12 +4752,18 @@
      "after": "#496C45",
      "why": "칸마다",
      "base": "#6FA368"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A94F02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4749,15 +4771,15 @@
      "subtle": "#DCE7D6"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A94F02",
      "subtle": "#FEF0C7"
     }
    }
@@ -4767,9 +4789,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4777,15 +4797,15 @@
      "subtle": "#EADDFF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -4820,9 +4840,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -4830,15 +4850,15 @@
      "subtle": "#4F378B"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -4848,9 +4868,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4858,15 +4876,15 @@
      "subtle": "#9CF1EA"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -4876,9 +4894,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4886,15 +4902,15 @@
      "subtle": "#EEF2FF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -4937,9 +4953,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -4947,15 +4963,15 @@
      "subtle": "#312E81"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -4965,9 +4981,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -4975,15 +4989,15 @@
      "subtle": "#FEF3C7"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5002,9 +5016,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5012,15 +5024,15 @@
      "subtle": "#DBDBDB"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5055,9 +5067,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5065,15 +5077,15 @@
      "subtle": "#E2231A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5092,9 +5104,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5102,15 +5112,15 @@
      "subtle": "#DBDBDB"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5153,9 +5163,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5163,15 +5171,15 @@
      "subtle": "rgba(26,127,55,0.12)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5206,9 +5214,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5216,15 +5224,15 @@
      "subtle": "rgba(227,179,65,0.15)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5240,12 +5248,18 @@
      "after": "#5C50B2",
      "why": "칸마다",
      "base": "#7C6CF0"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A94F02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5253,15 +5267,15 @@
      "subtle": "rgba(124,108,240,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A94F02",
      "subtle": "#FEF0C7"
     }
    }
@@ -5296,9 +5310,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5306,15 +5320,15 @@
      "subtle": "rgba(185,168,255,0.20)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5333,9 +5347,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5343,15 +5355,15 @@
      "subtle": "rgba(255,111,165,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5361,9 +5373,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5371,15 +5381,15 @@
      "subtle": "rgba(26,23,20,0.08)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5414,9 +5424,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5424,15 +5434,15 @@
      "subtle": "rgba(241,232,217,0.10)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5442,9 +5452,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5452,15 +5460,15 @@
      "subtle": "rgba(31,78,121,0.10)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5470,9 +5478,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5480,15 +5486,15 @@
      "subtle": "rgba(29,53,87,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5523,9 +5529,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5533,15 +5539,15 @@
      "subtle": "rgba(255,202,58,0.18)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5560,9 +5566,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5570,15 +5574,15 @@
      "subtle": "rgba(230,57,70,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5594,28 +5598,48 @@
      "after": "#992F82",
      "why": "칸마다",
      "base": "#FF4FD8"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#BF281C",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067443",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A24C02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#992F82",
      "subtle": "rgba(255,79,216,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#BF281C",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067443",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A24C02",
      "subtle": "#FEF0C7"
     }
    }
@@ -5650,9 +5674,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5660,15 +5684,15 @@
      "subtle": "rgba(255,111,224,0.20)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5684,28 +5708,48 @@
      "after": "#246775",
      "why": "칸마다",
      "base": "#4FE0FF"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#BF281C",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067443",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A24C02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#246775",
      "subtle": "rgba(79,224,255,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#BF281C",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067443",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A24C02",
      "subtle": "#FEF0C7"
     }
    }
@@ -5748,9 +5792,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5758,15 +5802,15 @@
      "subtle": "rgba(255,106,213,0.18)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5785,9 +5829,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5795,15 +5837,15 @@
      "subtle": "rgba(216,27,154,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5838,9 +5880,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5848,15 +5890,15 @@
      "subtle": "rgba(38,247,253,0.18)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5875,9 +5917,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5885,15 +5925,15 @@
      "subtle": "rgba(255,46,151,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -5936,9 +5976,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -5946,15 +5986,15 @@
      "subtle": "rgba(255,79,168,0.22)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -5973,9 +6013,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -5983,15 +6021,15 @@
      "subtle": "rgba(122,77,255,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6026,9 +6064,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6036,15 +6074,15 @@
      "subtle": "rgba(0,255,209,0.14)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6063,9 +6101,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6073,15 +6109,15 @@
      "subtle": "rgba(0,140,122,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6124,9 +6160,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6134,15 +6170,15 @@
      "subtle": "rgba(255,42,109,0.16)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6168,11 +6204,27 @@
      "base": "#D92D20"
     },
     {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#EC9690",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
      "color": "success",
      "key": "subtle",
      "before": "#DCFAE6",
      "after": "#1F4534",
      "why": "어두운 화면용 기본값",
+     "base": "#209F66"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#67BE97",
+     "why": "기본값에서 뺀 칸",
      "base": "#209F66"
     },
     {
@@ -6182,13 +6234,17 @@
      "after": "#573517",
      "why": "어두운 화면용 기본값",
      "base": "#DD6B08"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#E99D5C",
+     "why": "기본값에서 뺀 칸",
+     "base": "#DD6B08"
     }
    ],
-   "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#D1A5FF",
@@ -6219,12 +6275,26 @@
      "after": "#7C27CF",
      "why": "칸마다",
      "base": "#8A2BE6"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067745",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A94F02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6232,15 +6302,15 @@
      "subtle": "rgba(138,43,230,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067745",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A94F02",
      "subtle": "#FEF0C7"
     }
    }
@@ -6340,9 +6410,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6350,15 +6418,15 @@
      "subtle": "rgba(166,121,79,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6401,9 +6469,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6411,15 +6479,15 @@
      "subtle": "rgba(201,155,99,0.20)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6438,9 +6506,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6448,15 +6514,15 @@
      "subtle": "rgba(95,115,85,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6491,9 +6557,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6501,15 +6567,15 @@
      "subtle": "rgba(201,168,106,0.16)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6528,9 +6594,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6538,15 +6602,15 @@
      "subtle": "rgba(138,109,52,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6581,9 +6645,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6591,15 +6655,15 @@
      "subtle": "rgba(199,205,214,0.16)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6699,9 +6763,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6709,15 +6773,15 @@
      "subtle": "rgba(199,144,85,0.22)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6793,9 +6857,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6803,15 +6865,15 @@
      "subtle": "rgba(255,92,162,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6846,9 +6908,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6856,15 +6918,15 @@
      "subtle": "rgba(255,122,182,0.22)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -6883,9 +6945,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6893,15 +6953,15 @@
      "subtle": "rgba(18,176,196,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6920,9 +6980,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -6930,15 +6988,15 @@
      "subtle": "rgba(91,184,240,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -6973,9 +7031,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -6983,15 +7041,15 @@
      "subtle": "rgba(110,200,255,0.20)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7010,9 +7068,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7020,15 +7076,15 @@
      "subtle": "rgba(126,217,87,0.20)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7044,28 +7100,48 @@
      "after": "#93452B",
      "why": "칸마다",
      "base": "#C75D3A"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#C3291D",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067745",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A54E02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#93452B",
      "subtle": "rgba(199,93,58,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C3291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067745",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A54E02",
      "subtle": "#FEF0C7"
     }
    }
@@ -7108,9 +7184,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7118,15 +7194,15 @@
      "subtle": "rgba(224,122,82,0.20)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7145,9 +7221,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7155,15 +7229,15 @@
      "subtle": "rgba(107,114,51,0.18)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7179,13 +7253,33 @@
      "after": "#9A2E22",
      "why": "칸마다",
      "base": "#C0392B"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#BB271C",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#066F40",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#9B4902",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#9A2E22",
@@ -7251,8 +7345,8 @@
     }
    ],
    "defaultText": {
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7264,11 +7358,11 @@
      "subtle": "#5D2C28"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7284,28 +7378,48 @@
      "after": "#256449",
      "why": "칸마다",
      "base": "#2E7D5B"
+    },
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#C3291D",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067745",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A54E02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
     }
    ],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "defaultText": {},
    "after": {
     "primary": {
      "text": "#256449",
      "subtle": "rgba(46,125,91,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C3291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067745",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A54E02",
      "subtle": "#FEF0C7"
     }
    }
@@ -7324,9 +7438,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7334,15 +7446,15 @@
      "subtle": "rgba(255,209,232,0.55)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7377,9 +7489,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7387,15 +7499,15 @@
      "subtle": "rgba(255,158,206,0.22)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7414,9 +7526,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7424,15 +7534,15 @@
      "subtle": "rgba(226,213,255,0.60)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7475,9 +7585,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7485,15 +7595,15 @@
      "subtle": "rgba(200,162,75,0.16)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7512,9 +7622,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7522,15 +7630,15 @@
      "subtle": "rgba(168,132,47,0.16)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7581,8 +7689,8 @@
     }
    ],
    "defaultText": {
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7594,11 +7702,11 @@
      "subtle": "#5D2C28"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7608,9 +7716,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7618,15 +7724,15 @@
      "subtle": "#EEF0FF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7669,9 +7775,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7679,15 +7785,15 @@
      "subtle": "#2A2F52"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7706,9 +7812,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7716,15 +7820,15 @@
      "subtle": "#D6F3EF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7759,9 +7863,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7769,15 +7873,15 @@
      "subtle": "#2A1408"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7796,9 +7900,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7806,15 +7908,15 @@
      "subtle": "#FFE7DC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -7849,9 +7951,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7859,15 +7961,15 @@
      "subtle": "#052A30"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7910,9 +8012,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -7920,15 +8022,15 @@
      "subtle": "rgba(59,130,246,0.16)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -7947,9 +8049,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -7957,15 +8057,15 @@
      "subtle": "rgba(37,99,235,0.14)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8008,9 +8108,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8018,15 +8118,15 @@
      "subtle": "rgba(139,92,246,0.18)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8045,9 +8145,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8055,15 +8153,15 @@
      "subtle": "#F6E5D8"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8106,9 +8204,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8116,15 +8214,15 @@
      "subtle": "#3A2A1F"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8134,9 +8232,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8144,15 +8240,15 @@
      "subtle": "#E6E9CF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8171,9 +8267,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8181,15 +8275,15 @@
      "subtle": "#FFE0EC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8224,9 +8318,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8234,15 +8328,15 @@
      "subtle": "#4A2E3C"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8261,9 +8355,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8271,15 +8363,15 @@
      "subtle": "#D6E9FB"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8289,9 +8381,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8299,15 +8389,15 @@
      "subtle": "#DCE2F2"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8350,9 +8440,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8360,15 +8450,15 @@
      "subtle": "#2A2E5C"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8387,9 +8477,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8397,15 +8485,15 @@
      "subtle": "#FBD6EA"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8488,9 +8576,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8498,15 +8584,15 @@
      "subtle": "rgba(11,61,145,0.10)"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8541,9 +8627,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8551,15 +8637,15 @@
      "subtle": "rgba(125,226,255,0.12)"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8578,9 +8664,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8588,15 +8672,15 @@
      "subtle": "#FFEDE8"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8631,9 +8715,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8641,15 +8725,15 @@
      "subtle": "#3A2A2E"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8659,9 +8743,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8669,15 +8751,15 @@
      "subtle": "#EBE7FF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8720,9 +8802,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8730,15 +8812,15 @@
      "subtle": "#2A1614"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8746,27 +8828,48 @@
   {
    "id": "sg:gothic-medieval-digital-01/light",
    "dark": false,
-   "cells": [],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "cells": [
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#C3291D",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067745",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A54E02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
+    }
+   ],
+   "defaultText": {},
    "after": {
     "primary": {
      "text": null,
      "subtle": "#E8D2CC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C3291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067745",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A54E02",
      "subtle": "#FEF0C7"
     }
    }
@@ -8809,9 +8912,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8819,15 +8922,15 @@
      "subtle": "#241636"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8862,9 +8965,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8872,15 +8975,15 @@
      "subtle": "#2A0A22"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8899,9 +9002,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8909,15 +9010,15 @@
      "subtle": "#FBD9F1"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -8952,9 +9053,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -8962,15 +9063,15 @@
      "subtle": "#05323A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -8989,9 +9090,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -8999,15 +9098,15 @@
      "subtle": "#FCE7F3"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9042,9 +9141,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9052,15 +9151,15 @@
      "subtle": "#3B1F35"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9079,9 +9178,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9089,15 +9186,15 @@
      "subtle": "#CFFAFE"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9132,9 +9229,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9142,15 +9239,15 @@
      "subtle": "#2A0E1E"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9169,9 +9266,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9179,15 +9274,15 @@
      "subtle": "#FBD9E8"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9222,9 +9317,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9232,15 +9327,15 @@
      "subtle": "#06232B"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9250,9 +9345,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9260,15 +9353,15 @@
      "subtle": "#FBE2EF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9311,9 +9404,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9321,15 +9414,15 @@
      "subtle": "#5A1038"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9348,9 +9441,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9358,15 +9449,15 @@
      "subtle": "#CDECF7"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9376,9 +9467,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9386,15 +9475,15 @@
      "subtle": "#DDE2EC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9437,9 +9526,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9447,15 +9536,15 @@
      "subtle": "#2C3A5A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9465,9 +9554,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9475,15 +9562,15 @@
      "subtle": "#F0D9D2"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9491,27 +9578,48 @@
   {
    "id": "sg:punk-grunge-graffiti-01/default",
    "dark": false,
-   "cells": [],
-   "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
-   },
+   "cells": [
+    {
+     "color": "error",
+     "key": "text",
+     "before": null,
+     "after": "#C3291D",
+     "why": "기본값에서 뺀 칸",
+     "base": "#D92D20"
+    },
+    {
+     "color": "success",
+     "key": "text",
+     "before": null,
+     "after": "#067443",
+     "why": "기본값에서 뺀 칸",
+     "base": "#067946"
+    },
+    {
+     "color": "warning",
+     "key": "text",
+     "before": null,
+     "after": "#A54E02",
+     "why": "기본값에서 뺀 칸",
+     "base": "#AC5102"
+    }
+   ],
+   "defaultText": {},
    "after": {
     "primary": {
      "text": null,
      "subtle": "#F0EDE4"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C3291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": "#067443",
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": "#A54E02",
      "subtle": "#FEF0C7"
     }
    }
@@ -9546,9 +9654,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9556,15 +9664,15 @@
      "subtle": "#2E2E0A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9583,9 +9691,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9593,15 +9699,15 @@
      "subtle": "#FFE0EC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9644,9 +9750,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9654,15 +9760,15 @@
      "subtle": "#1E1B33"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9672,9 +9778,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9682,15 +9786,15 @@
      "subtle": "#E9E2FB"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9725,9 +9829,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9735,15 +9839,15 @@
      "subtle": "#2A1020"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9778,9 +9882,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9788,15 +9892,15 @@
      "subtle": "#10242B"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9815,9 +9919,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9825,15 +9927,15 @@
      "subtle": "#CDEEF2"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -9868,9 +9970,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9878,15 +9980,15 @@
      "subtle": "#2A1226"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9929,9 +10031,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -9939,15 +10041,15 @@
      "subtle": "#1A2240"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -9966,9 +10068,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -9976,15 +10076,15 @@
      "subtle": "#D6DEFF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10019,9 +10119,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10029,15 +10129,15 @@
      "subtle": "#3A1030"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10080,9 +10180,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10090,15 +10190,15 @@
      "subtle": "#2A1216"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10117,9 +10217,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10127,15 +10225,15 @@
      "subtle": "#F6D9DE"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10170,9 +10268,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10180,15 +10278,15 @@
      "subtle": "#0A2530"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10198,9 +10296,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10208,15 +10304,15 @@
      "subtle": "#EFE7DC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10251,9 +10347,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10261,15 +10357,15 @@
      "subtle": "#3A342A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10279,9 +10375,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10289,15 +10383,15 @@
      "subtle": "#DDE3F7"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10307,9 +10401,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10317,15 +10409,15 @@
      "subtle": "#EAE6DD"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10360,9 +10452,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10370,15 +10462,15 @@
      "subtle": "#2A251F"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10388,9 +10480,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10398,15 +10488,15 @@
      "subtle": "#DBE4FB"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10416,9 +10506,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10426,15 +10514,15 @@
      "subtle": "#EAEEFF"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10469,9 +10557,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10479,15 +10567,15 @@
      "subtle": "#1A2440"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10506,9 +10594,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10516,15 +10602,15 @@
      "subtle": "#FFE1E5"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10534,9 +10620,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10544,15 +10628,15 @@
      "subtle": "#FBE4EA"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10587,9 +10671,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10597,15 +10681,15 @@
      "subtle": "#3A0E1A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10615,9 +10699,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10625,15 +10707,15 @@
      "subtle": "#D6E3FA"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10668,9 +10750,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10678,15 +10760,15 @@
      "subtle": "#241F3A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10705,9 +10787,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10715,15 +10795,15 @@
      "subtle": "#E4DCFA"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10758,9 +10838,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10768,15 +10848,15 @@
      "subtle": "#103029"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10786,9 +10866,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10796,15 +10874,15 @@
      "subtle": "#F7E7EE"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10839,9 +10917,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10849,15 +10927,15 @@
      "subtle": "#43304A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -10867,9 +10945,7 @@
    "dark": false,
    "cells": [],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10877,15 +10953,15 @@
      "subtle": "#E1EDD8"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10904,9 +10980,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -10914,15 +10988,15 @@
      "subtle": "#FBE0D6"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -10965,9 +11039,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -10975,15 +11049,15 @@
      "subtle": "#3A2620"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -11002,9 +11076,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -11012,15 +11084,15 @@
      "subtle": "#C7EAE4"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -11039,9 +11111,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -11049,15 +11119,15 @@
      "subtle": "#FCE8E8"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }
@@ -11092,9 +11162,9 @@
     }
    ],
    "defaultText": {
-    "error": "#EC9690",
-    "success": "#67BE97",
-    "warning": "#E99D5C"
+    "error": "#E77D75",
+    "success": "#5EBA91",
+    "warning": "#E7944D"
    },
    "after": {
     "primary": {
@@ -11102,15 +11172,15 @@
      "subtle": "#4A2A2A"
     },
     "error": {
-     "text": "#EC9690",
+     "text": "#E77D75",
      "subtle": "#56231F"
     },
     "success": {
-     "text": "#67BE97",
+     "text": "#5EBA91",
      "subtle": "#1F4534"
     },
     "warning": {
-     "text": "#E99D5C",
+     "text": "#E7944D",
      "subtle": "#573517"
     }
    }
@@ -11129,9 +11199,7 @@
     }
    ],
    "defaultText": {
-    "error": "#BB271C",
-    "success": "#066F40",
-    "warning": "#9B4902"
+    "error": "#C8291D"
    },
    "after": {
     "primary": {
@@ -11139,15 +11207,15 @@
      "subtle": "#DCEAFC"
     },
     "error": {
-     "text": "#BB271C",
+     "text": "#C8291D",
      "subtle": "#FEE4E2"
     },
     "success": {
-     "text": "#066F40",
+     "text": null,
      "subtle": "#DCFAE6"
     },
     "warning": {
-     "text": "#9B4902",
+     "text": null,
      "subtle": "#FEF0C7"
     }
    }

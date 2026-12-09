@@ -4,8 +4,8 @@
 
 - 벌 수: 232 (core 기본 셋 3 · foundations 확장 76 · 스타일 가이드 색 스킴 153)
 - 고치기 전 4.5 아래였던 줄(버튼 종류 × 색 × 상태 × 바탕): 5040
-- 칸마다 둔 text: 390 (primary 136 · error 87 · success 83 · warning 84)
-- 스타일 가이드 상태색 text 기본값을 받는 칸: 432 · 기본값에서 빼고 파일에서 덮어쓰는 칸: 18
+- 칸마다 둔 text: 421 (primary 136 · error 96 · success 93 · warning 96)
+- 스타일 가이드 상태색 text 기본값을 받는 칸: 259 · 기본값에서 빼고 파일에서 덮어쓰는 칸: 49
 - subtle 을 바꾼 칸: 205 (기본값 193 · 기본값을 바탕에서 떼어 파일에서 덮어씀 8 · 파일 4) · 바뀐 subtle 과 화면 바탕 사이 최저 대비 1.05
 - 고친 뒤 4.5 아래로 남은 줄: 0
 
@@ -13,12 +13,12 @@
 
 | 화면 · 벌 | base | text 기본값 | 옮긴 정도 | 색 스킴 수 |
 |---|---|---|---|---|
-| 어두운 화면 · error | #D92D20 | #EC9690 | 50% | 64 |
-| 어두운 화면 · success:darkText | #209F66 | #67BE97 | 32% | 65 |
-| 어두운 화면 · warning:darkText | #DD6B08 | #E99D5C | 34% | 64 |
-| 밝은 화면 · error | #D92D20 | #BB271C | 14% | 83 |
-| 밝은 화면 · success:lightText | #067946 | #066F40 | 8% | 83 |
-| 밝은 화면 · warning:lightText | #AC5102 | #9B4902 | 10% | 83 |
+| 어두운 화면 · error | #D92D20 | #E77D75 | 38% | 64 |
+| 어두운 화면 · success:darkText | #209F66 | #5EBA91 | 28% | 65 |
+| 어두운 화면 · warning:darkText | #DD6B08 | #E7944D | 28% | 64 |
+| 밝은 화면 · error | #D92D20 | #C8291D | 8% | 83 |
+| 밝은 화면 · success:lightText | #067946 | 없음(base 통과) | 0% | 83 |
+| 밝은 화면 · warning:lightText | #AC5102 | 없음(base 통과) | 0% | 83 |
 
 어두운 화면용 subtle 기본값: error #56231F · success #1F4534 · warning #573517 (base 를 #1E1E1E 에 30% 섞음).
 
@@ -319,6 +319,7 @@
 | sg:neobrutalism-editorial-01/midnight | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:glassmorphism-aurora-01/default | primary | text | (없음 — base #7C5CFF) | #BEAEFF | 칸마다 |
 | sg:glassmorphism-aurora-01/default | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
+| sg:glassmorphism-aurora-01/default | error | text | (없음 — base #D92D20) | #EB928B | 기본값에서 뺀 칸 |
 | sg:glassmorphism-aurora-01/default | success | subtle | #DCFAE6 | #234938 | 기본값을 바탕에서 뗌 |
 | sg:glassmorphism-aurora-01/default | success | text | (없음 — base #209F66) | #67BE97 | 기본값에서 뺀 칸 |
 | sg:glassmorphism-aurora-01/default | warning | subtle | #FEF0C7 | #5E3D20 | 기본값을 바탕에서 뗌 |
@@ -332,12 +333,15 @@
 | sg:glassmorphism-aurora-01/jade | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:glassmorphism-aurora-01/jade | warning | text | (없음 — base #DD6B08) | #EBA970 | 기본값에서 뺀 칸 |
 | sg:neumorphism-soft-01/default | primary | text | (없음 — base #5B8DEF) | #4063A7 | 칸마다 |
+| sg:neumorphism-soft-01/default | success | text | (없음 — base #067946) | #067745 | 기본값에서 뺀 칸 |
+| sg:neumorphism-soft-01/default | warning | text | (없음 — base #AC5102) | #A94F02 | 기본값에서 뺀 칸 |
 | sg:neumorphism-soft-01/dark | primary | text | (없음 — base #7FA9F5) | #8CB2F6 | 칸마다 |
 | sg:neumorphism-soft-01/dark | error | subtle | #FEE4E2 | #592723 | 기본값을 바탕에서 뗌 |
 | sg:neumorphism-soft-01/dark | error | text | (없음 — base #D92D20) | #E88179 | 기본값에서 뺀 칸 |
 | sg:neumorphism-soft-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:neumorphism-soft-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:neumorphism-soft-01/sage | primary | text | (없음 — base #6FA368) | #496C45 | 칸마다 |
+| sg:neumorphism-soft-01/sage | warning | text | (없음 — base #AC5102) | #A94F02 | 기본값에서 뺀 칸 |
 | sg:flat-material-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:flat-material-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:flat-material-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
@@ -355,6 +359,7 @@
 | sg:terminal-mono-01/amber | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:terminal-mono-01/amber | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:claymorphism-playful-01/default | primary | text | (없음 — base #7C6CF0) | #5C50B2 | 칸마다 |
+| sg:claymorphism-playful-01/default | warning | text | (없음 — base #AC5102) | #A94F02 | 기본값에서 뺀 칸 |
 | sg:claymorphism-playful-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:claymorphism-playful-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:claymorphism-playful-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
@@ -367,10 +372,16 @@
 | sg:bauhaus-geometric-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:bauhaus-geometric-01/red | primary | text | (없음 — base #E63946) | #B32C37 | 칸마다 |
 | sg:y2k-futurism-01/default | primary | text | (없음 — base #FF4FD8) | #992F82 | 칸마다 |
+| sg:y2k-futurism-01/default | error | text | (없음 — base #D92D20) | #BF281C | 기본값에서 뺀 칸 |
+| sg:y2k-futurism-01/default | success | text | (없음 — base #067946) | #067443 | 기본값에서 뺀 칸 |
+| sg:y2k-futurism-01/default | warning | text | (없음 — base #AC5102) | #A24C02 | 기본값에서 뺀 칸 |
 | sg:y2k-futurism-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:y2k-futurism-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:y2k-futurism-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:y2k-futurism-01/cyan | primary | text | (없음 — base #4FE0FF) | #246775 | 칸마다 |
+| sg:y2k-futurism-01/cyan | error | text | (없음 — base #D92D20) | #BF281C | 기본값에서 뺀 칸 |
+| sg:y2k-futurism-01/cyan | success | text | (없음 — base #067946) | #067443 | 기본값에서 뺀 칸 |
+| sg:y2k-futurism-01/cyan | warning | text | (없음 — base #AC5102) | #A24C02 | 기본값에서 뺀 칸 |
 | sg:vaporwave-synth-01/default | primary | text | (없음 — base #FF6AD5) | #FF76D8 | 칸마다 |
 | sg:vaporwave-synth-01/default | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:vaporwave-synth-01/default | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
@@ -395,9 +406,14 @@
 | sg:cyberpunk-hud-01/magenta | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:aurora-gradient-01/default | primary | text | (없음 — base #A24BFF) | #D1A5FF | 칸마다 |
 | sg:aurora-gradient-01/default | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
+| sg:aurora-gradient-01/default | error | text | (없음 — base #D92D20) | #EC9690 | 기본값에서 뺀 칸 |
 | sg:aurora-gradient-01/default | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
+| sg:aurora-gradient-01/default | success | text | (없음 — base #209F66) | #67BE97 | 기본값에서 뺀 칸 |
 | sg:aurora-gradient-01/default | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
+| sg:aurora-gradient-01/default | warning | text | (없음 — base #DD6B08) | #E99D5C | 기본값에서 뺀 칸 |
 | sg:aurora-gradient-01/light | primary | text | (없음 — base #8A2BE6) | #7C27CF | 칸마다 |
+| sg:aurora-gradient-01/light | success | text | (없음 — base #067946) | #067745 | 기본값에서 뺀 칸 |
+| sg:aurora-gradient-01/light | warning | text | (없음 — base #AC5102) | #A94F02 | 기본값에서 뺀 칸 |
 | sg:aurora-gradient-01/teal | primary | text | (없음 — base #2FE3B8) | #4CE7C2 | 칸마다 |
 | sg:aurora-gradient-01/teal | error | subtle | #FEE4E2 | #6A3D3A | 기본값을 바탕에서 뗌 |
 | sg:aurora-gradient-01/teal | error | text | (없음 — base #D92D20) | #EFA7A1 | 기본값에서 뺀 칸 |
@@ -441,18 +457,27 @@
 | sg:frutiger-aero-glossy-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:frutiger-aero-glossy-01/meadow | primary | text | (없음 — base #5FBF3F) | #3B7627 | 칸마다 |
 | sg:retro70s-warm-01/default | primary | text | (없음 — base #C75D3A) | #93452B | 칸마다 |
+| sg:retro70s-warm-01/default | error | text | (없음 — base #D92D20) | #C3291D | 기본값에서 뺀 칸 |
+| sg:retro70s-warm-01/default | success | text | (없음 — base #067946) | #067745 | 기본값에서 뺀 칸 |
+| sg:retro70s-warm-01/default | warning | text | (없음 — base #AC5102) | #A54E02 | 기본값에서 뺀 칸 |
 | sg:retro70s-warm-01/dark | primary | text | (없음 — base #E07A52) | #E69271 | 칸마다 |
 | sg:retro70s-warm-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:retro70s-warm-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:retro70s-warm-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:retro70s-warm-01/olive | primary | text | (없음 — base #6B7233) | #5A602B | 칸마다 |
 | sg:collage-scrapbook-01/default | primary | text | (없음 — base #C0392B) | #9A2E22 | 칸마다 |
+| sg:collage-scrapbook-01/default | error | text | (없음 — base #D92D20) | #BB271C | 기본값에서 뺀 칸 |
+| sg:collage-scrapbook-01/default | success | text | (없음 — base #067946) | #066F40 | 기본값에서 뺀 칸 |
+| sg:collage-scrapbook-01/default | warning | text | (없음 — base #AC5102) | #9B4902 | 기본값에서 뺀 칸 |
 | sg:collage-scrapbook-01/dark | primary | text | (없음 — base #E8705E) | #F0A398 | 칸마다 |
 | sg:collage-scrapbook-01/dark | error | subtle | #FEE4E2 | #5D2C28 | 기본값을 바탕에서 뗌 |
 | sg:collage-scrapbook-01/dark | error | text | (없음 — base #D92D20) | #EA8982 | 기본값에서 뺀 칸 |
 | sg:collage-scrapbook-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:collage-scrapbook-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
 | sg:collage-scrapbook-01/botanical | primary | text | (없음 — base #2E7D5B) | #256449 | 칸마다 |
+| sg:collage-scrapbook-01/botanical | error | text | (없음 — base #D92D20) | #C3291D | 기본값에서 뺀 칸 |
+| sg:collage-scrapbook-01/botanical | success | text | (없음 — base #067946) | #067745 | 기본값에서 뺀 칸 |
+| sg:collage-scrapbook-01/botanical | warning | text | (없음 — base #AC5102) | #A54E02 | 기본값에서 뺀 칸 |
 | sg:kawaii-pastel-01/default | primary | text | (없음 — base #FF7FB6) | #9E4F71 | 칸마다 |
 | sg:kawaii-pastel-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:kawaii-pastel-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
@@ -521,6 +546,9 @@
 | sg:gothic-medieval-digital-01/default | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:gothic-medieval-digital-01/default | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:gothic-medieval-digital-01/default | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
+| sg:gothic-medieval-digital-01/light | error | text | (없음 — base #D92D20) | #C3291D | 기본값에서 뺀 칸 |
+| sg:gothic-medieval-digital-01/light | success | text | (없음 — base #067946) | #067745 | 기본값에서 뺀 칸 |
+| sg:gothic-medieval-digital-01/light | warning | text | (없음 — base #AC5102) | #A54E02 | 기본값에서 뺀 칸 |
 | sg:gothic-medieval-digital-01/amethyst | primary | text | (없음 — base #5A2E8C) | #9579B5 | 칸마다 |
 | sg:gothic-medieval-digital-01/amethyst | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:gothic-medieval-digital-01/amethyst | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
@@ -553,6 +581,9 @@
 | sg:ukiyoe-woodblock-01/night | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:ukiyoe-woodblock-01/night | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:ukiyoe-woodblock-01/night | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |
+| sg:punk-grunge-graffiti-01/default | error | text | (없음 — base #D92D20) | #C3291D | 기본값에서 뺀 칸 |
+| sg:punk-grunge-graffiti-01/default | success | text | (없음 — base #067946) | #067443 | 기본값에서 뺀 칸 |
+| sg:punk-grunge-graffiti-01/default | warning | text | (없음 — base #AC5102) | #A54E02 | 기본값에서 뺀 칸 |
 | sg:punk-grunge-graffiti-01/dark | error | subtle | #FEE4E2 | #56231F | 어두운 화면용 기본값 |
 | sg:punk-grunge-graffiti-01/dark | success | subtle | #DCFAE6 | #1F4534 | 어두운 화면용 기본값 |
 | sg:punk-grunge-graffiti-01/dark | warning | subtle | #FEF0C7 | #573517 | 어두운 화면용 기본값 |

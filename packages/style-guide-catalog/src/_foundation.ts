@@ -107,17 +107,19 @@ const STATUS_SUBTLE = {
 
 /**
  * 상태색 화면 위 글자(`text`) 기본값 — 화면 밝기 · 상태색 벌(반전 글자 밝기)마다. base 를 화면에서 먼 쪽(밝은 화면이면 검정,
- * 어두운 화면이면 흰색)으로 옮겨, 그 쪽 색 스킴 모두의 화면 바탕 · 카드 바탕 · subtle 위에서 4.5:1 이상이 되는 값이다. base 나
- * subtle 을 파일에서 덮어쓴 색 스킴에는 쓰지 않는다(그 값으로 다시 계산해야 한다). 짝이 없는 칸은 base 를 쓴다. (KAN-093)
+ * 어두운 화면이면 흰색)으로 옮겨 화면 바탕 · 카드 바탕 · subtle 위에서 4.5:1 이상이 되는 값을 색 스킴마다 구하고, 그 쪽 색 스킴의
+ * 가운데 값을 기본값으로 둔다. 그보다 더 옮겨야 하는 색 스킴은 그 파일에서 덮어쓴다. base 나 subtle 을 파일에서 덮어쓴 색 스킴에는
+ * 쓰지 않는다(그 값으로 다시 계산해야 한다). 짝이 없는 칸은 base 를 쓴다 — 밝은 화면 success · warning 은 대부분 base 가 이미
+ * 통과해 기본값이 없다. (KAN-093)
  */
 const STATUS_TEXT: Record<'light' | 'dark', Record<'underLightText' | 'underDarkText', Partial<Record<StatusKey, string>>>> = {
   light: {
-    underLightText: { error: '#BB271C', success: '#066F40', warning: '#9B4902' },
-    underDarkText: { error: '#BB271C' },
+    underLightText: { error: '#C8291D' },
+    underDarkText: { error: '#C8291D' },
   },
   dark: {
-    underLightText: { error: '#EC9690' },
-    underDarkText: { error: '#EC9690', success: '#67BE97', warning: '#E99D5C' },
+    underLightText: { error: '#E77D75' },
+    underDarkText: { error: '#E77D75', success: '#5EBA91', warning: '#E7944D' },
   },
 };
 type StatusKey = 'error' | 'success' | 'warning';

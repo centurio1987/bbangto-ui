@@ -23,9 +23,11 @@
  * - text(정할 것 1): base 가 모든 짝에서 통과하면 넣지 않는다. 걸리면 base 를 화면에서 먼 쪽(밝은 화면이면 검정, 어두운 화면이면
  *   흰색)으로 2% 씩 섞어, 16진수로 반올림한 값이 모든 짝에서 4.5 를 넘는 첫 자리에서 멈춘다.
  * - 스타일 가이드의 상태색(error · success · warning)이 base 와 subtle 을 기본값 그대로 쓰는 칸은 text 도 기본값 하나로 둔다 —
- *   (화면 밝기 · 상태색 벌)마다 그 쪽 색 스킴 모두에서 통과하는 값(가장 많이 옮긴 칸)이다. 기본값에 맞추면 그 칸만의 값보다
- *   12% 넘게 더 옮겨지는 색 스킴은 기본값에서 빼고 그 파일에서 text 를 덮어쓴다(OUTLIER_EXTRA) — 한 곳 때문에 같은 쪽 색 스킴
- *   전부의 글자가 지나치게 짙어지지 않게 한다. 그 밖의 칸(primary, 상태색을 파일에서 덮어쓴 칸)은 칸마다 값을 둔다.
+ *   (화면 밝기 · 상태색 벌)마다 그 쪽 색 스킴이 칸마다 맞춘 값의 가운데 값이다. 가운데 값보다 더 옮겨야 하는 색 스킴은
+ *   기본값에서 빼고 그 파일에서 text 를 덮어쓴다(OUTLIER_EXTRA 0) — 몇 곳 때문에 같은 쪽 색 스킴 전부의 글자가 더 짙어지지 않게
+ *   한다. 가운데 값이 0% 이면 기본값을 두지 않는다(base 그대로). 그 밖의 칸(primary, 상태색을 파일에서 덮어쓴 칸)은 칸마다 값을 둔다.
+ *   처음에는 OUTLIER_EXTRA 를 0.12 로 두어 가운데 값보다 12% 넘게 더 옮기는 곳만 뺐는데, 어두운 화면 error 는 62곳 가운데 60곳이
+ *   38% 면 되는데도 48% · 50% 인 두 곳 때문에 모두 50% 를 받았다. 검토 근거를 만들다 찾아 0 으로 고쳤다(review-figs.mts 1).
  */
 import { writeFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -62,7 +64,7 @@ const DARK_MIX = 0.3;
  * (232벌 638칸, 가운데값 1.07 — S4 에서 잼).
  */
 const GAP_MIN = 1.05;
-const OUTLIER_EXTRA = 0.12;
+const OUTLIER_EXTRA = 0;
 const DARK_LUM = 0.18;
 
 const check = process.argv.includes('--check');
@@ -170,7 +172,7 @@ const plans = sets
     return { s, g, dark, subtle, text };
   });
 
-// 스타일 가이드 상태색 기본값 text — (화면 밝기 · 벌)마다 가장 많이 옮긴 칸. 지나치게 옮기는 칸은 파일에서 덮어쓴다.
+// 스타일 가이드 상태색 기본값 text — (화면 밝기 · 벌)마다 칸마다 맞춘 값의 가운데 값. 더 옮겨야 하는 칸은 파일에서 덮어쓴다.
 type GroupKey = string;
 const groupT = new Map<GroupKey, { t: number; members: { id: string; t: number }[] }>();
 for (const p of plans) {
@@ -188,7 +190,7 @@ for (const p of plans) {
 const outliers = new Set<string>();
 for (const [k, e] of groupT) {
   const ts = e.members.map((m) => m.t).sort((a, b) => a - b);
-  // 가운데 값보다 OUTLIER_EXTRA 넘게 더 옮기는 칸은 빼고, 남은 칸 가운데 가장 많이 옮긴 값을 기본값으로.
+  // 가운데 값보다 OUTLIER_EXTRA 넘게 더 옮기는 칸은 빼고, 남은 칸 가운데 가장 많이 옮긴 값(OUTLIER_EXTRA 0 이면 가운데 값)을 기본값으로.
   const median = ts[Math.floor(ts.length / 2)];
   for (const m of e.members) if (m.t > median + OUTLIER_EXTRA + 1e-9) outliers.add(`${m.id}|${k}`);
   e.t = Math.max(...e.members.filter((m) => !outliers.has(`${m.id}|${k}`)).map((m) => m.t));

@@ -50,6 +50,7 @@ const foundations = makeFoundations({
     primarySubtle: 'rgba(124,108,240,0.16)',
     primaryFg: '#000000',
     primaryText: '#5C50B2',
+    warning: { text: '#A94F02' },
     accent: ACCENT_PINK,
     accent2: ACCENT_MINT,
     accent3: '#FFD27E',

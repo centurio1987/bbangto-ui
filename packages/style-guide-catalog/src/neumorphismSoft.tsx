@@ -54,6 +54,8 @@ const foundations = makeFoundations({
     primarySubtle: '#D8E2F5',
     primaryFg: '#000000',
     primaryText: '#4063A7',
+    success: { text: '#067745' },
+    warning: { text: '#A94F02' },
     accent: PRIMARY,
     accent2: '#67C7A8',
     accent3: '#E0A458',
@@ -100,7 +102,7 @@ const sageFoundations = makeColorway(foundations, {
     border: 'rgba(59,66,56,0.10)', borderMuted: 'rgba(59,66,56,0.06)',
     borderStrong: 'rgba(59,66,56,0.18)', focus: '#4E7A4A',
     primaryBase: '#6FA368', primaryHover: '#5F9358', primaryActive: '#4E7A4A',
-    primarySubtle: '#DCE7D6', primaryFg: '#000000', primaryText: '#496C45',
+    primarySubtle: '#DCE7D6', primaryFg: '#000000', primaryText: '#496C45', warning: { text: '#A94F02' },
     accent: '#6FA368', accent2: '#67C7A8', accent3: '#E0A458',
   }),
 });

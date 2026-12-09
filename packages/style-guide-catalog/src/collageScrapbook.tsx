@@ -59,6 +59,9 @@ const foundations = makeFoundations({
     primarySubtle: 'rgba(192,57,43,0.15)',
     primaryFg: '#FFF7F2',
     primaryText: '#9A2E22',
+    error: { text: '#BB271C' },
+    success: { text: '#066F40' },
+    warning: { text: '#9B4902' },
     accent: STICKER,
     accent2: '#2A8C82',
     accent3: '#D6587E',
@@ -103,7 +106,7 @@ const botanicalFoundations = makeColorway(foundations, {
     fg: '#26281E', fgMuted: '#52543F', fgSubtle: '#7C7C63', fgInverse: '#FBF7EC',
     border: '#3F4A2E', borderMuted: 'rgba(63,74,46,0.30)', borderStrong: '#262E18', focus: '#B85C9E',
     primaryBase: '#2E7D5B', primaryHover: '#266B4D', primaryActive: '#1E573E',
-    primarySubtle: 'rgba(46,125,91,0.16)', primaryFg: '#F3FAF5', primaryText: '#256449',
+    primarySubtle: 'rgba(46,125,91,0.16)', primaryFg: '#F3FAF5', primaryText: '#256449', error: { text: '#C3291D' }, success: { text: '#067745' }, warning: { text: '#A54E02' },
     accent: '#E8A93B', accent2: '#C0587E', accent3: '#4C7BB0',
   }),
 });
