@@ -30,6 +30,7 @@ import {
   auditFocusContrast,
   auditMotifFocusContrast,
   auditSolidFillContrast,
+  auditPageTextContrast,
   motifFocusDecls,
   CONTRAST_THRESHOLDS,
   type AuditableEntry,
@@ -614,6 +615,71 @@ describe('화면 위 글자 토큰의 CSS 변수 (tokens)', () => {
     expect(foundationToStyleObject(both)['--bbangto-semantic-primary-text']).toBe('#AA0000');
     const other = mergeFoundation(baseF, { semantic: { primary: { hover: '#00FF00' } } });
     expect(foundationToStyleObject(other)['--bbangto-semantic-primary-text']).toBe('#123456');
+  });
+});
+
+/** 화면 위 글자 미달 목록을 고칠 사람이 바로 읽는 한 줄씩으로. 같은 짝이 여러 버튼에서 걸리면 버튼 이름을 한 줄에 모은다. */
+function describePageText(v: ReturnType<typeof auditPageTextContrast>): string[] {
+  const where = { base: '화면', elevated: '카드' } as const;
+  const lines = new Map<string, string[]>();
+  for (const x of v) {
+    const key = `${x.name}/${x.presetKey}: ${x.color} ${x.state} ${where[x.surface]} 글자 ${x.fg} / 바탕 ${x.bg} — ${x.measured ?? '측정 불가'}:1`;
+    lines.set(key, [...(lines.get(key) ?? []), x.variant]);
+  }
+  return [...lines].map(([key, variants]) => `${variants.join('·')} ${key}`);
+}
+
+describe('auditPageTextContrast — 미달 감지 (fixture)', () => {
+  it('(a) 흰 화면 위 흰 글자 → 네 버튼 · 두 바탕에서 below-threshold', () => {
+    const v = auditPageTextContrast([solidEntry('x', pageSemantic({ primary: { text: '#FFFFFF' } }))]);
+    expect(v.filter((x) => x.state === 'rest').map((x) => `${x.variant} ${x.surface}`)).toEqual([
+      'outline base', 'outline elevated', 'ghost base', 'ghost elevated', 'link base', 'link elevated', 'neon base', 'neon elevated',
+    ]);
+    expect(v[0]).toMatchObject({ name: 'x', presetKey: 'default', color: 'primary', reason: 'below-threshold', required: 4.5, measured: 1 });
+  });
+
+  it('(b) 모든 짝이 짙으면 위반 없음', () => {
+    expect(auditPageTextContrast([solidEntry('x', pageSemantic())])).toEqual([]);
+  });
+
+  it('(c) 색을 못 읽으면 조용히 통과하지 않고 unparseable', () => {
+    const v = auditPageTextContrast([solidEntry('x', pageSemantic({ error: { subtle: 'var(--danger-soft)' } }))]);
+    expect(v.map((x) => `${x.variant} ${x.color} ${x.state} ${x.surface} ${x.reason}`)).toEqual([
+      'outline error hover base unparseable', 'outline error hover elevated unparseable',
+      'ghost error hover base unparseable', 'ghost error hover elevated unparseable',
+    ]);
+  });
+
+  it('(d) 색 스킴(foundationPreset)마다 따로 잰다', () => {
+    const v = auditPageTextContrast([
+      solidEntry('sg', pageSemantic(), [
+        { key: 'light', semantic: pageSemantic() },
+        { key: 'dark', semantic: pageSemantic({ background: { base: '#111111', elevated: '#1F1F1F' } }) },
+      ]),
+    ]);
+    expect(new Set(v.map((x) => x.presetKey))).toEqual(new Set(['dark']));
+  });
+
+  it('(e) contrastIntent 선언과 무관하게 본다(low 도 감사 대상)', () => {
+    const e = { ...solidEntry('x', pageSemantic({ warning: { base: '#FDE68A' } })), meta: { accessibility: { contrastIntent: 'low' } } };
+    expect(auditPageTextContrast([e as AuditableEntry]).length).toBeGreaterThan(0);
+  });
+});
+
+describe('auditPageTextContrast — 실 카탈로그 게이트', () => {
+  it('모든 style guide 색 스킴에서 outline · ghost · link · neon 다섯 색이 화면 · 카드 바탕과 마우스 올림 바탕 위에서 4.5 이상이다', () => {
+    const violations = auditPageTextContrast(styleGuideCatalog);
+    expect(violations, describePageText(violations).join('\n')).toEqual([]);
+  });
+
+  it('core base foundation 3종(light·dark·high-contrast)도 4.5 이상이다', () => {
+    const base: AuditableEntry[] = [
+      { name: 'core-light', foundations: lightFoundation },
+      { name: 'core-dark', foundations: darkFoundation },
+      { name: 'core-high-contrast', foundations: highContrastFoundation },
+    ];
+    const violations = auditPageTextContrast(base);
+    expect(violations, describePageText(violations).join('\n')).toEqual([]);
   });
 });
 

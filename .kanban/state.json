@@ -2179,6 +2179,7 @@
         "packages/tokens/src/contract.ts",
         "packages/tokens/src/index.ts",
         "packages/tokens/src/utils.ts",
+        "bundle-budget.json",
         "packages/core/src/components/Button.tsx",
         "packages/core/src/FoundationProvider.tsx",
         "packages/core/src/StyleGuideProvider.tsx",
