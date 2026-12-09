@@ -1,6 +1,6 @@
 {
   "next_id": 93,
-  "next_seq": 372,
+  "next_seq": 373,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2255,6 +2255,16 @@
   ],
   "recent": [
     {
+      "seq": 372,
+      "t": "2026-12-09T13:58",
+      "a": "유저",
+      "id": "KAN-077-0YAFWG",
+      "op": "serialize",
+      "w": "CN8DDC",
+      "with_": "KAN-078-0TF6NT",
+      "reason": "077 은 앱 쪽 요청을 visualization README 「원하는 것이 없을 때」 절로 보낸다. 그 절은 078 이 재는 「지금 판」 README 에 들어 있어, 077 이 먼저 들어가면 078 의 조건이 바뀐다(076 과 같은 까닭). 2026-12-09 유저 승인. 착수 때 scope 를 정하면 기록이 풀리므로 다시 건다"
+    },
+    {
       "seq": 371,
       "t": "2026-12-09T13:58",
       "a": "유저",
@@ -2818,17 +2828,6 @@
       "w": "3FTH46",
       "from": "doing",
       "to": "review"
-    },
-    {
-      "seq": 325,
-      "t": "2026-11-24T16:11",
-      "a": "ai",
-      "id": "KAN-080-RN47PY",
-      "op": "edit",
-      "w": "S7030N",
-      "field": "memo",
-      "before": "보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다",
-      "after": "보고서: ~/resume/docs/viz-upstream-issues.md §P5~P11(0.3.0 실측). 2.0.0 재확인 2026-10-23: P5 templates/*.tsx 중 useVizWrapperComponent 0개 · P6 <Canvas 소유 64/65 · P10 src/geometry/text.ts:5. P8·P9·P11 현재 상태 확인 안 함. 참고 구현: ~/resume/design/style-guide/text-metrics.ts(전각 1em) · ~/resume/diagrams/_frame.tsx roleBoxHeight(contentBox 기준 균일 여백). 소비 측 계획: ~/.claude/plans/publish-report-skill.md 「상류 카드 A」. KAN-042와 같은 방식(진단 → 전략 → WBS)으로 착수한다 · 2026-11-24 유저 결정: P7·P8·P11 은 KAN-082.1·.2, P9 는 KAN-082.4 가 먼저 고친다 — 이 카드에는 P5·P6·P10 이 남는다"
     }
   ],
   "waivers": [
@@ -3105,6 +3104,18 @@
       ],
       "scope_hash": "94f6d9cdd1ea8248",
       "reason": "둘 다 packages/visualization-style-guide-catalog/src/memphisPattern.tsx 의 장식 Node(:253 그림자 · :260 무늬 덮개)를 고친다. 088 이 장식에 노드 표시를 안 다는 방식을 정하면 087 의 무늬 수정이 그 방식을 따른다. 2026-12-09 유저 승인. 착수 때 scope 를 정하면 기록이 풀리므로 다시 건다",
+      "created": "2026-12-09T13:58",
+      "by": "유저",
+      "restrategy_required": false
+    },
+    {
+      "pair": "KAN-077-0YAFWG|KAN-078-0TF6NT",
+      "order": [
+        "KAN-078-0TF6NT",
+        "KAN-077-0YAFWG"
+      ],
+      "scope_hash": "94f6d9cdd1ea8248",
+      "reason": "077 은 앱 쪽 요청을 visualization README 「원하는 것이 없을 때」 절로 보낸다. 그 절은 078 이 재는 「지금 판」 README 에 들어 있어, 077 이 먼저 들어가면 078 의 조건이 바뀐다(076 과 같은 까닭). 2026-12-09 유저 승인. 착수 때 scope 를 정하면 기록이 풀리므로 다시 건다",
       "created": "2026-12-09T13:58",
       "by": "유저",
       "restrategy_required": false
