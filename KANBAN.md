@@ -78,7 +78,7 @@
   - 이유: KAN-091 검토에서 쉴 때부터 4.5 아래인 조합 111개를 찾았지만 지금 게이트는 foreground.base 와 background.base 만 잰다
   - 목표: solid 버튼의 모든 색이 쉴 때와 마우스를 올렸을 때 모두 대비 기준을 넘고, 그것을 게이트가 지킨다
   - 메모: 수치와 원문은 KANBAN/reviews/KAN-091-YJN3AN.review.md 의 2번 · 3번 배경에 있다
-  - 실행 문서: KANBAN/cards/KAN-092-NMGTAK.md (6/7 · 최근 12-09)
+  - 실행 문서: KANBAN/cards/KAN-092-NMGTAK.md (7/7 · 최근 12-09)
   - 계획 리포트: KANBAN/reports/KAN-092-NMGTAK.report.html (최신 아님)
   - 원문:
     ```text

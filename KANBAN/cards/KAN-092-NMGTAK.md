@@ -112,7 +112,7 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - [x] `S4` 고칠 값을 계산한다 — 정할 것 2 의 원칙을 스크립트로 옮겨 232벌의 새 값 표를 `KANBAN/docs/solid-fill-contrast/` 에 만들고, 기본 셋(high-contrast error)과 amber 2 를 고친다. 완료 기준: 표의 모든 줄이 쉴 때 · 마우스 올림 모두 4.5 이상이다, ③ 초록, ② 에서 기본 셋 줄이 없고 ① 에서 amber 줄이 없다
 - [x] `S5` 브랜드 프리셋 74종을 표대로 고친다(`packages/foundations/src/themes/*.ts` 의 primary · success · warning · error). 완료 기준: ① 초록, foundations 패키지 시험 전체 초록
 - [x] `S6` 스타일 가이드 색 스킴 153개를 표대로 고친다 — 상태색 기본값(`_foundation.ts`), 색 스킴마다의 primary 와 상태색 덮어쓰기. 완료 기준: ② 초록, style-guide-catalog 패키지 시험 전체 초록
-- [ ] `S7` 마무리 — 루트 README 사례 6 의 대비 게이트 설명에 이 게이트를 더하고, 변경 기록(tokens minor · core · foundations · style-guide-catalog patch)을 쓰고, 기본 셋과 대표 색 스킴의 전후 그림을 찍고, 품질 게이트 다섯을 돌린다. 완료 기준: 다섯 모두 초록이고 전후 그림과 잰 값이 수행 내역에 있다
+- [x] `S7` 마무리 — 루트 README 사례 6 의 대비 게이트 설명에 이 게이트를 더하고, 변경 기록(tokens minor · core · foundations · style-guide-catalog patch)을 쓰고, 기본 셋과 대표 색 스킴의 전후 그림을 찍고, 품질 게이트 다섯을 돌린다. 완료 기준: 다섯 모두 초록이고 전후 그림과 잰 값이 수행 내역에 있다
 
 ## 검증
 - 품질 게이트 다섯이 초록이다: `pnpm typecheck` · `pnpm build` · `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test`(이 머신은 한국어 언어 설정이라 Calendar 스토리 7건이 글자를 못 찾는다 — HANDOFF.md) · `pnpm --filter storybook build` · `pnpm test:unit`.
@@ -144,3 +144,5 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - 2026-12-09T14:38 · s:93f5df4c · S5 done — apply.py themes 로 브랜드 프리셋 74개 파일의 값 402개를 표대로 고침. compute.mts --check(core · foundations 79벌) 표와 같음 · 4.5 이상. foundations 게이트 초록, foundations 패키지 시험 149/149 초록, foundations build 뒤 다시 만들어진 파일 변경 없음
 - 2026-12-09T14:39 · s:93f5df4c · S6 doing — 시작
 - 2026-12-09T14:42 · s:93f5df4c · S6 done — _foundation.ts: success · warning 기본값을 반전 글자 밝기로 두 벌(STATUS_UNDER_LIGHT_TEXT · STATUS_UNDER_DARK_TEXT), 글자는 그 색 스킴의 fgInverse, error 기본값은 그대로. apply_sg.py 로 primary 33칸(23개 파일 · 값 53개, scandi-warm 의 상수 WOOD_HOVER 자리는 문자열로), 손으로 덮어쓴 상태색 7칸(neobrutalism-editorial default success · warning, terminal-mono error · success · warning 마우스 올림, blueprint-technical default success · warning). compute.mts --check 232벌 전부 표와 같음 · 4.5 이상. style-guide-catalog 시험 130/130, typecheck · build 초록, 다시 만들어진 파일 변경 없음. scandi-warm 모티프 CSS 는 버튼 글자 #fff · 바탕을 !important 고정값으로 칠해 토큰 변경과 무관(범위 밖)
+- 2026-12-09T14:42 · s:93f5df4c · S7 doing — 시작
+- 2026-12-09T14:50 · s:93f5df4c · S7 done — README 사례 6 의 대비 게이트 절에 solid 버튼 글자 문단 · 코드 조각. 변경 기록 넷(tokens minor, core · foundations · style-guide-catalog patch). 전후 그림 KANBAN/docs/solid-fill-contrast/before-after.png(render.mts, 기본 셋 · 확장 4 · 스타일 가이드 4). 품질 게이트 다섯 종료코드 0 — pnpm test 203파일 · 1344건, test:unit hooks 115 · foundations 149 · visualization 788 · style-guide-catalog 130 · visualization-style-guide-catalog 152. Button 스토리 17/17(Solid Text Contrast · Solid Hover Keeps Foreground 세 테마씩). compute.mts --check 232벌 표와 같음 · 4.5 이상. 검토 근거로 motif-probe.mts — 모티프 CSS 가 모든 Button 에 글자 · 바탕을 !important 로 칠하는 스타일 가이드 45개 가운데 19개(색 스킴 39개)에서 어림값 4.5 아래 302칸, 이번 게이트는 토큰만 재서 이 자리를 안 잰다(검토서 판단 항목)

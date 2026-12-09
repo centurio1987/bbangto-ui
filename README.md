@@ -749,6 +749,23 @@ pnpm add @centurio1987/bbangto-ui-core @centurio1987/bbangto-ui-style-guide-cata
 
    스타일 가이드가 `makeMotifWrappers`로 자기 버튼 CSS를 넣으면, 그 CSS가 그리는 포커스 테두리도 같은 3:1로 잽니다. `:focus`가 든 규칙의 `outline`·`box-shadow` 색을 색 스킴마다 그 색 스킴이 까는 변수(확장 변수 `--bbangto-ext-*` 포함)로 풀어서 재요. 강조색 대신 `var(--bbangto-semantic-border-focus, <기본 포커스 색>)`을 읽게 두면 위 게이트를 통과한 포커스 색을 그대로 따라갑니다. 소스에 없는 `--bbangto-semantic-*` 변수(예: `--bbangto-semantic-focus`)를 쓰면 어느 색 스킴에서도 대체값만 그려지므로, 같은 테스트가 그런 참조도 잡습니다.
 
+   solid 버튼의 글자도 같은 자리에서 잽니다. 다섯 색(primary · error · success · warning · neutral)마다 버튼 글자가 버튼 바탕과 4.5:1(WCAG 1.4.3 본문 글자 AA) 이상이어야 하고, 마우스를 올렸을 때의 바탕도 따로 잽니다. 이쪽도 `contrastIntent` 선언과 상관없이 모든 색 스킴을 봅니다. 어느 토큰끼리 재는지는 `SOLID_FILL_TOKENS` 한 표에 있고 `Button`의 solid 처리도 같은 표를 읽으니, 게이트가 재는 짝과 화면에 그려지는 짝이 어긋나지 않아요.
+
+   ```ts
+   import { auditSolidFillContrast } from '@centurio1987/bbangto-ui-style-guide-catalog';
+   import { solidFillContrast, SOLID_FILL_CONTRAST_MIN, SOLID_FILL_TOKENS } from '@centurio1987/bbangto-ui-tokens';
+
+   SOLID_FILL_CONTRAST_MIN;                                         // 4.5
+   SOLID_FILL_TOKENS.success;                                       // { bg: ['success', 'base'], hoverBg: ['success', 'hover'], fg: ['success', 'foreground'] }
+   SOLID_FILL_TOKENS.neutral;                                       // { bg: ['foreground', 'base'], hoverBg: ['foreground', 'muted'], fg: ['foreground', 'inverse'] }
+   auditSolidFillContrast([coastalGridStyleGuide]);                 // [] 이면 통과
+   solidFillContrast(coastalGridStyleGuide.foundations.semantic);   // 다섯 색 × 쉴 때 · 마우스 올림 = 열 줄의 { color, state, bg, fg, ratio }
+   ```
+
+   흰 바탕에 흰 글자를 두면 1.00:1이라 `{ color: 'primary', state: 'rest', reason: 'below-threshold' }`가 나오고, 색을 못 읽으면 통과가 아니라 `unparseable`이 나옵니다. neutral은 따로 토큰을 두지 않고 기본 글자색 바탕 위에 반전 글자색을 씁니다. 마우스를 올리면 바탕이 흐린 글자색으로 바뀌어요. 그래서 `foreground.base`·`foreground.muted`가 `foreground.inverse`와 4.5 이상 떨어져 있어야 합니다.
+
+   고칠 때는 primary와 상태색의 방향이 다릅니다. primary는 브랜드 색이라 바탕을 두고 글자를 바꿉니다. 기본 글자색과 반전 글자색 가운데 바탕과 대비가 큰 쪽을 쓰고, 둘 다 모자라면 검정이나 흰색을 씁니다. 상태색은 글자를 반전 글자색으로 두고 바탕을 글자에서 먼 쪽으로 옮겨요. 반전 글자색은 화면 바탕과 가까운 색이라, 이렇게 옮긴 바탕은 outline·ghost 버튼처럼 그 색을 화면 위 글자로 쓰는 자리에서도 잘 읽힙니다. 마우스 올림 바탕을 옮길 때는 바탕과 붙지 않게 조금 더 옮겨, 마우스를 올렸을 때 바뀌는 것이 보이게 합니다. foundation을 새로 만들 때는 `packages/foundations/src/solidFillContrast.test.ts`가, 기본 셋 세 벌은 Storybook `Button`의 「Solid Text Contrast」가 브라우저에 그린 색으로 같은 기준을 잽니다.
+
    ```bash
    pnpm --filter @centurio1987/bbangto-ui-style-guide-catalog test
    ```
