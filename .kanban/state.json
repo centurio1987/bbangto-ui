@@ -1,6 +1,6 @@
 {
   "next_id": 95,
-  "next_seq": 378,
+  "next_seq": 379,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2155,7 +2155,7 @@
       ]
     },
     "KAN-093-1WZ126": {
-      "col": "backlog",
+      "col": "doing",
       "title": "outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰",
       "verbatim": "KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰",
       "생성": "ai",
@@ -2221,7 +2221,6 @@
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
     "KAN-089-AV2Y13",
-    "KAN-093-1WZ126",
     "KAN-094-DFH4NZ",
     "KAN-020",
     "KAN-025",
@@ -2311,9 +2310,20 @@
     "KAN-086-CFXEHR",
     "KAN-090-5W7X42",
     "KAN-091-YJN3AN",
-    "KAN-092-NMGTAK"
+    "KAN-092-NMGTAK",
+    "KAN-093-1WZ126"
   ],
   "recent": [
+    {
+      "seq": 378,
+      "t": "2026-12-09T23:19",
+      "a": "ai",
+      "id": "KAN-093-1WZ126",
+      "op": "move",
+      "w": "QS32V6",
+      "from": "backlog",
+      "to": "doing"
+    },
     {
       "seq": 377,
       "t": "2026-12-09T17:37",
@@ -2883,16 +2893,6 @@
       "w": "9Z2X8X",
       "from": "backlog",
       "to": "doing"
-    },
-    {
-      "seq": 329,
-      "t": "2026-11-25T15:18",
-      "a": "ai",
-      "id": "KAN-080-RN47PY",
-      "op": "serialize",
-      "w": "S7030N",
-      "with_": "KAN-082-MD50S0",
-      "reason": "같은 viz 템플릿 파일(P7·P8·P9·P11)을 고친다 — 2026-11-24 유저 결정 「KAN-082 먼저」. KAN-082 시작 때 기록"
     }
   ],
   "waivers": [
