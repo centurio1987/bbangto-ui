@@ -1,6 +1,6 @@
 {
   "next_id": 92,
-  "next_seq": 368,
+  "next_seq": 369,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -143,7 +143,7 @@
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     },
     "KAN-091-YJN3AN": {
-      "col": "doing",
+      "col": "review",
       "title": "색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형",
       "verbatim": "다른 저장소의 카드 검토 3번 「색을 채운 core 버튼에 마우스를 올리면 글자가 검게 바뀌는 bbangto-ui 결함을 어떻게 할까요 — 보고서는 이 결함을 감추지 않고 그대로 보입니다」에서 고른 선택지(2026-12-08, 화면): bbangto-ui 칸반에 고칠 카드를 더한다",
       "생성": "ai",
@@ -2220,6 +2220,16 @@
   ],
   "recent": [
     {
+      "seq": 368,
+      "t": "2026-12-09T09:29",
+      "a": "ai",
+      "id": "KAN-091-YJN3AN",
+      "op": "move",
+      "w": "PGFPHK",
+      "from": "doing",
+      "to": "review"
+    },
+    {
       "seq": 367,
       "t": "2026-12-09T09:14",
       "a": "ai",
@@ -2784,17 +2794,6 @@
       "reason": "publish-report 조립층이 색칠을 bbangto 계약으로 옮기는데 이 두 표현이 bbangto-ui 에 없어 스킬이 자체 대비 가드와 덧칠 사각형으로 메우고 있다",
       "goal": "--bbangto-viz-on-shape-stroke 가 가이드 30종에서 대비 4.5:1 을 넘고 가이드가 값을 직접 적을 수 있으며, Node 래퍼 전부가 넘겨받은 fill 로 칠한다",
       "memo": "publish-report M6-1 의 상류 일. 계획 정본은 ~/.claude/plans/publish-report-skill.md 2026-11-24 절"
-    },
-    {
-      "seq": 322,
-      "t": "2026-11-24T10:48",
-      "a": "ai",
-      "id": "KAN-082.3-TJ665Y",
-      "op": "edit",
-      "w": "S7030N",
-      "field": "memo",
-      "before": "간선 라벨 렌더 복구 뒤에 한다(UMLDeploymentDiagram·c4Types 를 함께 고친다). 새 export 는 유형 목록 §6 역방향 표와 typeMeta 등록을 함께 한다 — VT-104 별칭 「C4 deployment」가 실제 export 를 가리키게",
-      "after": ".1 뒤에 한다(UMLDeploymentDiagram·c4Types 공유). 새 export 는 유형 목록 §6 과 typeMeta 등록을 함께 — VT-104 별칭을 실제 export 로"
     }
   ],
   "waivers": [
