@@ -160,7 +160,12 @@
       "goal": "primary · error · success · warning 의 solid 버튼에 마우스를 올려도 글자색이 그대로이고, 그것을 지키는 시험이 있다",
       "goal_hash": "85eedee9eb81f46ccba56818d960695959c00553",
       "memo": "재현(2026-12-08): solid · primary 버튼의 글자색이 올리기 전 rgb(255,255,255), 올린 뒤 rgb(28,27,24). neutral 은 원래 기본 글자색이라 차이가 안 보인다. 비공개 앱 저장소의 검토에서 찾은 결함이라 그쪽 이름과 원문은 옮기지 않는다. 고친 판이 나오면 그 앱이 묶음을 올리고 앞뒤 화면을 비교한다",
-      "memo_hash": "64196cd9011b151ff927eefd2353db6d185e1596"
+      "memo_hash": "64196cd9011b151ff927eefd2353db6d185e1596",
+      "scope": [
+        "packages/core/src/components/Button.tsx",
+        "apps/storybook/src/stories/Button.stories.tsx",
+        ".changeset/**"
+      ]
     },
     "KAN-020": {
       "col": "done",
