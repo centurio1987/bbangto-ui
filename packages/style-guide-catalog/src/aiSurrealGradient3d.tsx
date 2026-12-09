@@ -60,6 +60,7 @@ const foundations = makeFoundations({
     primaryActive: '#6D28D9',
     primarySubtle: '#1E1B33',
     primaryFg: '#0A0B14',
+    primaryText: '#976CF7',
     accent: CYAN,
     accent2: MAGENTA,
     accent3: LIME,

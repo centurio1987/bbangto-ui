@@ -112,7 +112,7 @@ const scarletFoundations = makeColorway(foundations, {
     fg: OP_FG, fgMuted: '#3A3A3A', fgSubtle: '#6B6B6B', fgInverse: '#FFFFFF',
     border: OP_FG, borderMuted: '#E4CFCF', borderStrong: '#000000', focus: SCARLET,
     primaryBase: SCARLET, primaryHover: '#B10D20', primaryActive: '#8C0A19',
-    primarySubtle: '#FFE1E5', primaryFg: '#FFFFFF',
+    primarySubtle: '#FFE1E5', primaryFg: '#FFFFFF', primaryText: '#CE1228',
     accent: SCARLET, accent2: '#1B3FD9', accent3: '#E0A800',
   }),
 });

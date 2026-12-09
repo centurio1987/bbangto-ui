@@ -59,6 +59,7 @@ const foundations = makeFoundations({
     primaryActive: '#5E1612',
     primarySubtle: '#2A1614',
     primaryFg: BONE,
+    primaryText: '#AF7471',
     accent: GOLD_TEXT,
     accent2: NEON,
     accent3: '#B9BCC4',
@@ -115,7 +116,7 @@ const amethystFoundations = makeColorway(foundations, {
     fg: '#ECE6F5', fgMuted: '#C4BAD6', fgSubtle: '#857A9C', fgInverse: '#0C0A12',
     border: '#2E2440', borderMuted: '#1E1830', borderStrong: '#8A78C0', focus: '#3DE6FF',
     primaryBase: '#5A2E8C', primaryHover: '#6E3AA8', primaryActive: '#431F6E',
-    primarySubtle: '#241636', primaryFg: '#ECE6F5',
+    primarySubtle: '#241636', primaryFg: '#ECE6F5', primaryText: '#9579B5',
     accent: '#C9B8F0', accent2: '#3DE6FF', accent3: '#B9BCC4',
   }),
 });

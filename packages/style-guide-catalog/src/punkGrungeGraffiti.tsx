@@ -141,6 +141,7 @@ const riotFoundations = makeColorway(foundations, {
     primaryActive: '#C01351',
     primarySubtle: '#FFE0EC',
     primaryFg: INK,
+    primaryText: '#C2225B',
     accent: MAGENTA,
     accent2: SPOT_YELLOW,
     accent3: ALARM_RED,

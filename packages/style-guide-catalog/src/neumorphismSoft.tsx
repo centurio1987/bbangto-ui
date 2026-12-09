@@ -53,6 +53,7 @@ const foundations = makeFoundations({
     primaryActive: '#3D68BD',
     primarySubtle: '#D8E2F5',
     primaryFg: '#000000',
+    primaryText: '#4063A7',
     accent: PRIMARY,
     accent2: '#67C7A8',
     accent3: '#E0A458',
@@ -78,7 +79,7 @@ const darkFoundations = makeColorway(foundations, {
     border: 'rgba(228,233,242,0.10)', borderMuted: 'rgba(228,233,242,0.06)',
     borderStrong: 'rgba(228,233,242,0.20)', focus: '#7FA9F5',
     primaryBase: '#7FA9F5', primaryHover: '#93B7F7', primaryActive: '#6B99EF',
-    primarySubtle: '#38445C', primaryFg: '#10192B',
+    primarySubtle: '#38445C', primaryFg: '#10192B', primaryText: '#8CB2F6', error: { subtle: '#592723', text: '#E88179' },
     accent: '#7FA9F5', accent2: '#67C7A8', accent3: '#E0A458',
   }),
 });
@@ -99,7 +100,7 @@ const sageFoundations = makeColorway(foundations, {
     border: 'rgba(59,66,56,0.10)', borderMuted: 'rgba(59,66,56,0.06)',
     borderStrong: 'rgba(59,66,56,0.18)', focus: '#4E7A4A',
     primaryBase: '#6FA368', primaryHover: '#5F9358', primaryActive: '#4E7A4A',
-    primarySubtle: '#DCE7D6', primaryFg: '#000000',
+    primarySubtle: '#DCE7D6', primaryFg: '#000000', primaryText: '#496C45',
     accent: '#6FA368', accent2: '#67C7A8', accent3: '#E0A458',
   }),
 });

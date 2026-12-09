@@ -69,7 +69,7 @@ const darkFoundations = makeColorway(foundations, {
     fg: '#F1F5F9', fgMuted: '#CBD5E1', fgSubtle: '#94A3B8', fgInverse: '#0F172A',
     border: '#334155', borderMuted: '#1E293B', borderStrong: '#475569', focus: '#818CF8',
     primaryBase: '#818CF8', primaryHover: '#A5B4FC', primaryActive: '#C7D2FE',
-    primarySubtle: '#312E81', primaryFg: '#0F172A',
+    primarySubtle: '#312E81', primaryFg: '#0F172A', primaryText: '#939CF9',
     accent: '#818CF8', accent2: '#38BDF8', accent3: '#34D399',
   }),
 });

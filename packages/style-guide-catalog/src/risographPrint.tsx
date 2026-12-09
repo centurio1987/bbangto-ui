@@ -88,7 +88,7 @@ const darkFoundations = makeColorway(foundations, {
     fg: '#F4F0E6', fgMuted: '#C7BEDA', fgSubtle: '#948BAA', fgInverse: '#241A33',
     border: '#3D3352', borderMuted: '#2A2238', borderStrong: '#5E5278', focus: '#FF3FA8',
     primaryBase: '#4E6ACB', primaryHover: '#455DB3', primaryActive: '#B9C7F2',
-    primarySubtle: '#2A2E5C', primaryFg: '#FFFFFF',
+    primarySubtle: '#2A2E5C', primaryFg: '#FFFFFF', primaryText: '#8397DB',
     accent: '#FF3FA8', accent2: '#6E8FE0', accent3: '#FFE800',
   }),
 });
@@ -114,7 +114,7 @@ const fluoroFoundations = makeColorway(foundations, {
     fg: '#241A33', fgMuted: '#4A3F63', fgSubtle: '#6E6450', fgInverse: '#FAF7EF',
     border: '#D8CFB8', borderMuted: '#E6DECB', borderStrong: '#BCAF8E', focus: '#2D4DA7',
     primaryBase: '#EC008C', primaryHover: '#F13DA8', primaryActive: '#8F004F',
-    primarySubtle: '#FBD6EA', primaryFg: '#000000',
+    primarySubtle: '#FBD6EA', primaryFg: '#000000', primaryText: '#BD0070',
     accent: '#2D4DA7', accent2: '#EC008C', accent3: '#FFE800',
   }),
 });

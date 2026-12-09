@@ -53,6 +53,7 @@ const foundations = makeFoundations({
     primaryActive: '#F0427F',
     primarySubtle: '#FFE0EC',
     primaryFg: '#3A2E33',
+    primaryText: '#A3476A',
     accent: CANDY,
     accent2: SKY,
     accent3: '#FFB36F',
@@ -95,7 +96,7 @@ const skyFoundations = makeColorway(foundations, {
     fg: '#26323F', fgMuted: '#5E6E7E', fgSubtle: '#8C9AA8', fgInverse: '#FFFFFF',
     border: '#CFE2F3', borderMuted: '#E2EDF7', borderStrong: '#A9CBE8', focus: '#3B92E8',
     primaryBase: '#3B92E8', primaryHover: '#2B80D6', primaryActive: '#1E6EC0',
-    primarySubtle: '#D6E9FB', primaryFg: '#000000',
+    primarySubtle: '#D6E9FB', primaryFg: '#000000', primaryText: '#2A69A7',
     accent: '#3B92E8', accent2: '#FF6FA5', accent3: '#FFB36F',
   }),
 });

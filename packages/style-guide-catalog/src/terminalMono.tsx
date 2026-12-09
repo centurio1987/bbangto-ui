@@ -78,7 +78,7 @@ const paperFoundations = makeColorway(foundations, {
     fg: '#0F1A10', fgMuted: '#3C4A3C', fgSubtle: '#647063', fgInverse: '#F4F6F2',
     border: '#C6CEC2', borderMuted: '#DDE3D8', borderStrong: PAPER_GREEN, focus: PAPER_GREEN,
     primaryBase: PAPER_GREEN, primaryHover: '#166B2E', primaryActive: '#0F5624',
-    primarySubtle: 'rgba(26,127,55,0.12)', primaryFg: '#FFFFFF',
+    primarySubtle: 'rgba(26,127,55,0.12)', primaryFg: '#FFFFFF', primaryText: '#187533',
     accent: PAPER_GREEN, accent2: '#0969DA', accent3: '#9A6700',
   }),
 });

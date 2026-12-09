@@ -50,6 +50,7 @@ const foundations = makeFoundations({
     primaryActive: '#E83477',
     primarySubtle: 'rgba(255,92,162,0.18)',
     primaryFg: INK,
+    primaryText: '#A83D6B',
     accent: CYAN,
     accent2: YELLOW,
     accent3: PASTEL,
@@ -96,7 +97,7 @@ const cyanFoundations = makeColorway(foundations, {
     fg: INK, fgMuted: '#3F4A49', fgSubtle: '#6E7A79', fgInverse: '#FFFFFF',
     border: INK, borderMuted: 'rgba(26,26,26,0.25)', borderStrong: '#000000', focus: INK,
     primaryBase: '#12B0C4', primaryHover: '#0E97A9', primaryActive: '#0B7E8D',
-    primarySubtle: 'rgba(18,176,196,0.18)', primaryFg: INK,
+    primarySubtle: 'rgba(18,176,196,0.18)', primaryFg: INK, primaryText: '#0C717D',
     accent: PINK, accent2: YELLOW, accent3: PASTEL,
   }),
 });

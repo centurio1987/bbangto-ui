@@ -51,6 +51,7 @@ const foundations = makeFoundations({
     primaryActive: '#A8842F',
     primarySubtle: 'rgba(200,162,75,0.16)',
     primaryFg: INK,
+    primaryText: '#C9A44F',
     accent: GOLD,
     accent2: GOLD_BRIGHT,
     accent3: '#9FB7A6',
@@ -76,7 +77,7 @@ const ivoryFoundations = makeColorway(foundations, {
     fg: '#14201B', fgMuted: 'rgba(20,32,27,0.72)', fgSubtle: 'rgba(20,32,27,0.50)', fgInverse: '#FBF6E9',
     border: 'rgba(168,132,47,0.55)', borderMuted: 'rgba(168,132,47,0.28)', borderStrong: 'rgba(168,132,47,0.85)', focus: ANTIQUE_GOLD,
     primaryBase: ANTIQUE_GOLD, primaryHover: '#B4954C', primaryActive: '#75591A',
-    primarySubtle: 'rgba(168,132,47,0.16)', primaryFg: '#14201B',
+    primarySubtle: 'rgba(168,132,47,0.16)', primaryFg: '#14201B', primaryText: '#765C21',
     accent: ANTIQUE_GOLD, accent2: GOLD, accent3: '#2C4A3E',
   }),
 });
@@ -97,7 +98,7 @@ const jadeFoundations = makeColorway(foundations, {
     fg: '#EAF3EC', fgMuted: 'rgba(234,243,236,0.78)', fgSubtle: 'rgba(234,243,236,0.52)', fgInverse: '#0B1210',
     border: 'rgba(63,185,139,0.50)', borderMuted: 'rgba(63,185,139,0.24)', borderStrong: 'rgba(63,185,139,0.82)', focus: '#7FE3C0',
     primaryBase: JADE, primaryHover: '#5ACFA1', primaryActive: '#2E9B72',
-    primarySubtle: 'rgba(63,185,139,0.16)', primaryFg: '#06120D',
+    primarySubtle: 'rgba(63,185,139,0.16)', primaryFg: '#06120D', primaryText: '#62C6A0', error: { subtle: '#5D2C28', text: '#EA8982' },
     accent: JADE, accent2: '#C9D6CC', accent3: GOLD,
   }),
 });

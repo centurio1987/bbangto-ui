@@ -72,7 +72,7 @@ const lightFoundations = makeColorway(foundations, {
     border: 'rgba(0,140,122,0.40)', borderMuted: 'rgba(0,140,122,0.18)', borderStrong: 'rgba(0,140,122,0.65)',
     focus: '#B26A00',
     primaryBase: '#008C7A', primaryHover: '#1F9A8A', primaryActive: '#00655A',
-    primarySubtle: 'rgba(0,140,122,0.14)', primaryFg: '#06131A',
+    primarySubtle: 'rgba(0,140,122,0.14)', primaryFg: '#06131A', primaryText: '#007062',
     accent: '#008C7A', accent2: '#C2185B', accent3: '#B26A00',
   }),
 });
@@ -94,7 +94,7 @@ const magentaFoundations = makeColorway(foundations, {
     border: 'rgba(255,42,109,0.45)', borderMuted: 'rgba(255,42,109,0.20)', borderStrong: 'rgba(255,42,109,0.72)',
     focus: NEON_CYAN,
     primaryBase: NEON_MAGENTA, primaryHover: '#FF5488', primaryActive: '#D91E58',
-    primarySubtle: 'rgba(255,42,109,0.16)', primaryFg: '#160208',
+    primarySubtle: 'rgba(255,42,109,0.16)', primaryFg: '#160208', primaryText: '#FF447F',
     accent: NEON_MAGENTA, accent2: NEON_CYAN, accent3: NEON_YELLOW,
   }),
 });
