@@ -1,6 +1,6 @@
 {
-  "next_id": 93,
-  "next_seq": 376,
+  "next_id": 94,
+  "next_seq": 377,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2153,6 +2153,26 @@
         "KANBAN/docs/solid-fill-contrast/**",
         ".changeset/**"
       ]
+    },
+    "KAN-093-1WZ126": {
+      "col": "backlog",
+      "title": "outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰",
+      "verbatim": "KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-09",
+      "title_hash": "60841e4eca5e2f113c63b7762c14e1dafbe2b5b7",
+      "verbatim_hash": "1905dea74a6c834c041070b2866576261e56e900",
+      "short": "outline 글자 대비 게이트",
+      "short_hash": "1a00e5aa0e54731e2bce1b8db0e29578b376325b",
+      "purpose": "outline · ghost · link 버튼이 화면 위에 글자로 쓰는 그 색의 바탕 · 마우스 올림 바탕을 재는 대비 게이트를 두고, 걸리는 토큰을 고친다",
+      "purpose_hash": "353ba560652f5826cd440fc22595cc07eaff5f30",
+      "reason": "KAN-092 검토에서 화면 바탕이 단색인 212벌 가운데 150벌에 4.5 아래인 칸 317개가 남은 것을 찾았지만, 지금 게이트는 solid 버튼만 잰다",
+      "reason_hash": "0e21b50444086a7631df95c20e564e504398b3d3",
+      "goal": "outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다",
+      "goal_hash": "b6b843dc4c3d590578a7026a68b37ddbc65fbaa5",
+      "memo": "수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다",
+      "memo_hash": "3c7f70a3213eb759de304470f632f79ab725bdd1"
     }
   },
   "order": [
@@ -2251,9 +2271,27 @@
     "KAN-086-CFXEHR",
     "KAN-090-5W7X42",
     "KAN-091-YJN3AN",
-    "KAN-092-NMGTAK"
+    "KAN-092-NMGTAK",
+    "KAN-093-1WZ126"
   ],
   "recent": [
+    {
+      "seq": 376,
+      "t": "2026-12-09T17:37",
+      "a": "ai",
+      "id": "KAN-093-1WZ126",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰",
+      "verbatim": "KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰",
+      "parent": null,
+      "short": "outline 글자 대비 게이트",
+      "purpose": "outline · ghost · link 버튼이 화면 위에 글자로 쓰는 그 색의 바탕 · 마우스 올림 바탕을 재는 대비 게이트를 두고, 걸리는 토큰을 고친다",
+      "reason": "KAN-092 검토에서 화면 바탕이 단색인 212벌 가운데 150벌에 4.5 아래인 칸 317개가 남은 것을 찾았지만, 지금 게이트는 solid 버튼만 잰다",
+      "goal": "outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다",
+      "memo": "수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다"
+    },
     {
       "seq": 375,
       "t": "2026-12-09T17:36",
@@ -2810,23 +2848,6 @@
       "field": "reason",
       "before": "2026-11-24 검토에서 템플릿 11개가 간선 라벨을 받고도 그리지 않고(6개는 서버 렌더로 확인), 범례 부품·C4 Deployment·객체 도식·커뮤니케이션 도식·SEI 프레임이 없다는 것을 확인했다",
       "after": "2026-11-24 검토에서 템플릿 12개가 간선 라벨을 받고도 그리지 않고(6개는 서버 렌더, 6개는 코드로 확인), 범례 부품·C4 Deployment·객체 도식·커뮤니케이션 도식·SEI 프레임이 없다는 것을 확인했다"
-    },
-    {
-      "seq": 327,
-      "t": "2026-11-24T16:18",
-      "a": "ai",
-      "id": "KAN-084-QGNC19",
-      "op": "create",
-      "w": "S7030N",
-      "col": "todo",
-      "title": "가이드가 적은 진한 면 글자색을 VS 구분선 · 이정표 표시 · 번호 배지에도 닿게 한다",
-      "verbatim": "KAN-083-JSQKF4 검토 3번 「세 부품을 어떻게 할까요?」 — 고름: 별도 카드로 할 일에 올린다 (2026-11-24, 검토 화면)",
-      "parent": null,
-      "short": "세 부품 진한 면 글자색",
-      "purpose": "VsDivider · MilestoneMarker · IndexBadge 가 진한 면 글자색을 --bbangto-viz-on-shape-stroke 에서 읽게 한다",
-      "reason": "세 부품은 면 색에서 글자색을 따로 계산해서, 가이드가 shape.stroke 글자색을 적으면 세 부품만 다른 색이 된다(KAN-083 검토 3번)",
-      "goal": "가이드가 적은 진한 면 글자색이 모든 부품에 같게 나온다",
-      "memo": "KAN-083 이 main 에 들어간 뒤 시작한다. 고칠 곳 packages/visualization/src/atoms/ 는 KAN-082 범위와 겹치므로 계획 때 순서를 정한다"
     }
   ],
   "waivers": [
