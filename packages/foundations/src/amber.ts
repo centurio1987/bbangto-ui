@@ -93,7 +93,7 @@ export const amberDarkFoundation: BbangtoFoundation = {
       base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#3a3a1f', foreground: '#181a20',
     },
     error: {
-      base: '#f6465d', hover: '#f8677a', active: '#c82333', subtle: '#4a2529', foreground: '#181a20',
+      base: '#f6465d', hover: '#f8677a', active: '#c82333', subtle: '#4a2529', foreground: '#181a20', text: '#f8677a',
     },
     success: {
       base: '#0ecb81', hover: '#51daa4', active: '#0a8a56', subtle: '#18382d', foreground: '#181a20',
@@ -130,16 +130,16 @@ export const amberLightFoundation: BbangtoFoundation = {
       base: '#eaecef', muted: '#eaecef', strong: '#cdd1d6', focus: '#3b82f6',
     },
     primary: {
-      base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20',
+      base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20', text: '#836f1c',
     },
     error: {
-      base: '#d43c50', hover: '#bb3546', active: '#c82333', subtle: '#ffeef0', foreground: '#ffffff',
+      base: '#d43c50', hover: '#bb3546', active: '#c82333', subtle: '#ffeef0', foreground: '#ffffff', text: '#c7384b',
     },
     success: {
-      base: '#098655', hover: '#08764b', active: '#0a8a56', subtle: '#e6faf1', foreground: '#ffffff',
+      base: '#098655', hover: '#08764b', active: '#0a8a56', subtle: '#e6faf1', foreground: '#ffffff', text: '#098152',
     },
     warning: {
-      base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20',
+      base: '#fcd535', hover: '#f0b90b', active: '#f0b90b', subtle: '#fff8d6', foreground: '#181a20', text: '#836f1c',
     },
     disabled: { background: '#fafafa', foreground: '#929aa5', border: '#eaecef' },
     category: {

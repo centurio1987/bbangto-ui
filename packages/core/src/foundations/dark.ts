@@ -31,6 +31,7 @@ export const darkFoundation: BbangtoFoundation = {
       active: '#3384ff',
       subtle: '#27406E',
       foreground: '#1C1B18',
+      text: '#77adff',
     },
     error: {
       base: '#ff8c8c',
@@ -38,6 +39,7 @@ export const darkFoundation: BbangtoFoundation = {
       active: '#ff6363',
       subtle: '#A84B4B',
       foreground: '#1C1B18',
+      text: '#ffe1e1',
     },
     success: {
       base: '#49e57d',
@@ -45,6 +47,7 @@ export const darkFoundation: BbangtoFoundation = {
       active: '#1dd35a',
       subtle: '#3E6B4F',
       foreground: '#1C1B18',
+      text: '#95f0b4',
     },
     warning: {
       base: '#ffc06d',
@@ -52,6 +55,7 @@ export const darkFoundation: BbangtoFoundation = {
       active: '#ffa838',
       subtle: '#8A6313',
       foreground: '#1C1B18',
+      text: '#ffe7c8',
     },
     disabled: {
       background: '#2a2824',

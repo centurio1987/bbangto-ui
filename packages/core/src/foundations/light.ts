@@ -64,6 +64,7 @@ export const lightFoundation: BbangtoFoundation = {
       active: '#27406E',
       subtle: '#c3d1ec',
       foreground: '#ffffff',
+      text: '#40598A',
     },
     error: {
       base: '#A84B4B',
@@ -71,6 +72,7 @@ export const lightFoundation: BbangtoFoundation = {
       active: '#6e2b2b',
       subtle: '#f2d3d3',
       foreground: '#ffffff',
+      text: '#9B4545',
     },
     success: {
       base: '#3E6B4F',
@@ -85,6 +87,7 @@ export const lightFoundation: BbangtoFoundation = {
       active: '#8A6313',
       subtle: '#F0DCA8',
       foreground: '#1C1B18',
+      text: '#795B23',
     },
     disabled: {
       background: '#E2DED2',
