@@ -25,9 +25,9 @@ solid 처리에서 gradient 와 같이 `hoverFg = fg` 를 적는다. 마우스�
 일이 세 단계이고 되돌릴 코드 파일이 둘이라, SKILL.md 4.7 「인스턴트 예외」로 묶음 문서와 계획 리포트를 만들지 않는다. 2026-12-09 유저가 「예외로 바로 진행」을 골랐다.
 
 ## 실행 계획
-- [ ] `S1` 시험을 먼저 쓴다 — Button 스토리에 solid 의 primary · error · success · warning · neutral 버튼 다섯을 그리고, 마우스를 올려 색 전환(`transition: all`, `Button.tsx:156`)이 끝난 뒤의 글자색이 올리기 전과 같은지 보는 `play` 함수. 완료 기준: 지금 코드에서 primary · error · success · warning 넷이 실패하고 neutral 은 통과한다
-- [ ] `S2` `Button.tsx` solid 처리에 `hoverFg = fg` 를 적는다. 완료 기준: S1 시험과 Button 스토리 전체가 초록이다
-- [ ] `S3` 품질 게이트 다섯을 돌리고 core 패키지 patch 변경 기록을 쓴다. 완료 기준: 다섯 모두 초록이고 `.changeset/` 에 이 결함을 적은 기록이 있다
+- [x] `S1` 시험을 먼저 쓴다 — Button 스토리에 solid 의 primary · error · success · warning · neutral 버튼 다섯을 그리고, 마우스를 올려 색 전환(`transition: all`, `Button.tsx:156`)이 끝난 뒤의 글자색이 올리기 전과 같은지 보는 `play` 함수. 완료 기준: 지금 코드에서 primary · error · success · warning 넷이 실패하고 neutral 은 통과한다
+- [x] `S2` `Button.tsx` solid 처리에 `hoverFg = fg` 를 적는다. 완료 기준: S1 시험과 Button 스토리 전체가 초록이다
+- [x] `S3` 품질 게이트 다섯을 돌리고 core 패키지 patch 변경 기록을 쓴다. 완료 기준: 다섯 모두 초록이고 `.changeset/` 에 이 결함을 적은 기록이 있다
 
 ## 검증
 - 품질 게이트 다섯이 초록이다: `pnpm typecheck` · `pnpm build` · `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pnpm test`(이 머신은 한국어 언어 설정이라 Calendar 스토리 7건이 글자를 못 찾는다 — HANDOFF.md) · `pnpm --filter storybook build` · `pnpm test:unit`.
@@ -38,3 +38,13 @@ solid 처리에서 gradient 와 같이 `hoverFg = fg` 를 적는다. 마우스�
 - 2026-12-09T09:14 · s:2eeb1621 — 「전략」 고침
 - 2026-12-09T09:14 · s:2eeb1621 — 「실행 계획」 고침
 - 2026-12-09T09:14 · s:2eeb1621 — 「검증」 고침
+- 2026-12-09T09:14 · s:2eeb1621 — 실행 표시 켬 — 승인받은 계획대로 이 세션이 이어 간다
+- 2026-12-09T09:14 · s:2eeb1621 · S1 doing — 시작
+- 2026-12-09T09:16 · s:2eeb1621 · S1 done — Button 스토리 「Solid Hover Keeps Foreground」 — solid 다섯 색에 마우스를 올려 전환이 끝난 뒤 글자색을 견준다. 지금 코드에서 primary · error · success 가 rgb(255,255,255) → rgb(28,27,24) 로 실패. warning 은 기본 테마에서 warning 글자색 토큰이 기본 글자색과 같은 값(rgb(28,27,24))이라 고치기 전에도 통과 — 완료 기준의 「넷」은 셋이 맞다
+- 2026-12-09T09:16 · s:2eeb1621 · S2 doing — 시작
+- 2026-12-09T09:17 · s:2eeb1621 · S2 done — Button.tsx solid 처리에 hoverFg = fg — Button 스토리 12건 초록(새 시험 포함). Storybook 이 미리 묶은 캐시(apps/storybook/node_modules/.cache/storybook)가 옛 dist 를 써서 한 번 지우고 돌림
+- 2026-12-09T09:17 · s:2eeb1621 · S3 doing — 시작
+- 2026-12-09T09:20 · s:2eeb1621 — 마우스를 올린 solid 버튼 글자 대비를 foundation 79개(core 셋 · 확장 76) × primary · error · success · warning 316 조합에서 잼(tokens contrastRatio, 글자 <색>.foreground · 바탕 <색>.hover, 고치기 전 글자는 foreground.base). 4.5 아래 → 위 203 조합(light primary 2.25 → 7.67), 위 → 아래 33 조합(primary 32 · success 1 — 33 모두 쉴 때 <색>.foreground on <색>.base 부터 4.5 아래, 예: cosmonaut primary base · foreground 모두 #FFFFFF 라 1.00). 쉴 때 4.5 아래는 111 조합(success 76 · primary 32 · error 3). 이와 따로 확장 프리셋 74종의 warning 은 hover 바탕 #B45309 위 #111111 이 3.76 으로 고치기 전과 같다. 기존 대비 게이트는 foreground.base on background.base 만 본다(packages/foundations/src/meta/manifest.ts:93)
+- 2026-12-09T09:20 · s:2eeb1621 · S3 done — 품질 게이트 다섯 초록 — typecheck · build(번들 게이트 23) · pnpm test 1339/203 파일(새 시험 1 더함) · storybook build · test:unit(hooks 115 · foundations 143 · visualization 788 · style-guide-catalog 116 · viz-catalog 152). core patch 변경 기록 .changeset/kan-091-solid-button-hover-foreground.md
+- 2026-12-09T09:25 · s:2eeb1621 — 시험을 dark · high-contrast 로도 돌게 함(스토리 둘 더함, globals.foundation). 고치기 전 코드(6799b18)에서 세 시험 모두 실패 — light 3색 · dark 4색(warning 포함) · high-contrast 3색(primary · success · warning) — 고친 코드에서 Button 스토리 14건 초록. 기본 테마 셋으로 찍은 전후 그림에서 따로 본 것: neutral solid 은 쉴 때 바탕 border.strong 위 글자 foreground.base 라 dark 1.22 · high-contrast 1.00(둘 다 #ffffff), light 4.69 — 이 수정과 상관없이 전부터 그렇다
+- 2026-12-09T09:29 · s:2eeb1621 — 실행 표시 풀림 — 검토로 옮김

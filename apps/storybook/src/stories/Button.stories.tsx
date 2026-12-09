@@ -203,3 +203,62 @@ export const Pill: Story = {
     await expect(radius).toBeGreaterThan(100);
   },
 };
+
+/**
+ * KAN-091 — solid 버튼에 마우스를 올려도 글자색이 그 색의 foreground 토큰 그대로 남는다.
+ * 고치기 전에는 마우스를 올렸을 때의 글자색이 기본 글자색(foreground.base)으로 남아 있어서, 흰 글자가 어두운 글자로 바뀌었다.
+ * 버튼에 `transition: all` 이 걸려 있으므로 전환이 끝난 뒤의 글자색을 견준다 — 전환 첫 순간은 늘 올리기 전 색이다.
+ */
+const SOLID_COLORS = ['primary', 'error', 'success', 'warning', 'neutral'] as const;
+
+const settle = async (el: HTMLElement) => {
+  getComputedStyle(el).color; // 스타일을 다시 계산하게 해 전환을 시작시킨다
+  await Promise.all(el.getAnimations().map((a) => a.finished));
+};
+
+export const SolidHoverKeepsForeground: Story = {
+  name: 'Solid Hover Keeps Foreground',
+  args: { children: 'Button', variant: 'solid' },
+  render: () => (
+    <div style={{ display: 'flex', gap: 8 }}>
+      {SOLID_COLORS.map((c) => (
+        <Button key={c} variant="solid" color={c}>{`solid ${c}`}</Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const rest: Record<string, string> = {};
+    const hovered: Record<string, string> = {};
+    for (const c of SOLID_COLORS) {
+      const button = await canvas.findByRole('button', { name: `solid ${c}` });
+      rest[c] = getComputedStyle(button).color;
+      const restBg = button.style.backgroundColor;
+      await userEvent.hover(button);
+      // 마우스 처리가 돌았다 — 바탕은 마우스를 올렸을 때의 색으로 바뀐다
+      await expect(button.style.backgroundColor).not.toBe(restBg);
+      await settle(button);
+      hovered[c] = getComputedStyle(button).color;
+      await userEvent.unhover(button);
+      await settle(button);
+    }
+    // 다섯 색 모두 마우스를 올린 뒤의 글자색이 올리기 전과 같다
+    await expect(hovered).toEqual(rest);
+  },
+};
+
+/**
+ * 같은 시험을 dark · high-contrast 로도 돈다. 고치기 전에는 dark 에서 warning 까지 네 색, high-contrast 에서
+ * primary · success · warning 이 마우스를 올리면 글자색이 바뀌었다(light 에서는 warning 이 기본 글자색과 같은 값이라 안 보인다).
+ */
+export const SolidHoverKeepsForegroundDark: Story = {
+  ...SolidHoverKeepsForeground,
+  name: 'Solid Hover Keeps Foreground (dark)',
+  globals: { foundation: 'dark' },
+};
+
+export const SolidHoverKeepsForegroundHighContrast: Story = {
+  ...SolidHoverKeepsForeground,
+  name: 'Solid Hover Keeps Foreground (high-contrast)',
+  globals: { foundation: 'high-contrast' },
+};
