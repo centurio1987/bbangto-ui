@@ -2,10 +2,11 @@
 card: KAN-091-YJN3AN
 title: 색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형
 created: 2026-12-09
-branch: KAN-091-YJN3AN
-worktree: /home/centurio/orca/workspaces/bbangto-ui/KAN-091-YJN3AN
+branch: main
+worktree: /home/centurio/bbangto-ui
 base: eed16e6
 status: 검토 대기
+merged: 64b6fe3377a7
 ---
 
 # KAN-091-YJN3AN 검토 요청 — 색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형
@@ -19,10 +20,10 @@ status: 검토 대기
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `KAN-091-YJN3AN` |
-| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-091-YJN3AN` |
+| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-091-YJN3AN` 의 끝 `64b6fe3377a7` 을 main 에 병합), 대상은 아래 고정 범위 |
+| 워크트리 | `/home/centurio/bbangto-ui` |
 | 베이스 | `eed16e6` |
-| 변경 훑기 | `git diff eed16e6...HEAD` |
+| 변경 훑기 | `git diff eed16e6..64b6fe3377a7` |
 
 **커밋 5건**
 

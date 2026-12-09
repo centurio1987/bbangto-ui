@@ -2,20 +2,20 @@
  "card": "KAN-091-YJN3AN",
  "front": {
   "base": "eed16e6",
-  "branch": "KAN-091-YJN3AN",
+  "branch": "main",
   "card": "KAN-091-YJN3AN",
   "created": "2026-12-09",
   "inherits": null,
-  "merged": null,
+  "merged": "64b6fe3377a7",
   "status": "검토 대기",
   "title": "색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형",
-  "worktree": "/home/centurio/orca/workspaces/bbangto-ui/KAN-091-YJN3AN"
+  "worktree": "/home/centurio/bbangto-ui"
  },
  "inherited_md": "",
- "md_fp": "ed66adbe9ed0ebdaeeddc554f6817d323868ccb2",
- "md_src_fp": "4ca54155e82e9999e33aea9d118786f7bb1b4c9a",
+ "md_fp": "df25a4ea5fcba09124514978ec516b6c3feafa06",
+ "md_src_fp": "8fbd625c3badb9aac64566b9b951ecb59c159be0",
  "schema": 1,
- "target_md": "| 항목 | 값 |\n|---|---|\n| 브랜치 | `KAN-091-YJN3AN` |\n| 워크트리 | `/home/centurio/orca/workspaces/bbangto-ui/KAN-091-YJN3AN` |\n| 베이스 | `eed16e6` |\n| 변경 훑기 | `git diff eed16e6...HEAD` |\n\n**커밋 5건**\n\n```text\n7e80b67 test(core): KAN-091 — 마우스 올림 글자색 시험을 dark · high-contrast 로도 돈다\n53594d1 kanban: KAN-091-YJN3AN S3 — 품질 게이트 다섯 초록, core patch 변경 기록 · 마우스 올림 글자 대비 측정 기록\n4220421 fix(core): KAN-091 S2 — solid Button 에 마우스를 올려도 글자색이 그 색의 foreground 그대로\n6799b18 test(core): KAN-091 S1 — solid Button 에 마우스를 올려도 글자색이 그대로인지 시험 먼저\n5c95950 kanban: KAN-091-YJN3AN → 진행 중 — 인스턴트 예외(유저 동의)\n```\n\n**변경 파일 9개 (+109 −28)**\n\n| 파일 | 상태 | 추가 | 삭제 |\n|---|:--:|---:|---:|\n| `.changeset/kan-091-solid-button-hover-foreground.md` | M | 11 | 0 |\n| `.kanban/archive.jsonl` | M | 1 | 0 |\n| `.kanban/log.md` | M | 1 | 1 |\n| `.kanban/state.json` | M | 15 | 16 |\n| `KANBAN.board.html` | M | 2 | 2 |\n| `KANBAN.md` | M | 6 | 6 |\n| `KANBAN/cards/KAN-091-YJN3AN.md` | M | 12 | 3 |\n| `apps/storybook/src/stories/Button.stories.tsx` | M | 59 | 0 |\n| `packages/core/src/components/Button.tsx` | M | 2 | 0 |\n\n**롤백 태그 3개**\n\n```text\nkan/KAN-091-YJN3AN/S1\nkan/KAN-091-YJN3AN/S2\nkan/KAN-091-YJN3AN/S3\n```",
+ "target_md": "| 항목 | 값 |\n|---|---|\n| 브랜치 | `main` — **머지됨**(카드 브랜치 `KAN-091-YJN3AN` 의 끝 `64b6fe3377a7` 을 main 에 병합), 대상은 아래 고정 범위 |\n| 워크트리 | `/home/centurio/bbangto-ui` |\n| 베이스 | `eed16e6` |\n| 변경 훑기 | `git diff eed16e6..64b6fe3377a7` |\n\n**커밋 5건**\n\n```text\n7e80b67 test(core): KAN-091 — 마우스 올림 글자색 시험을 dark · high-contrast 로도 돈다\n53594d1 kanban: KAN-091-YJN3AN S3 — 품질 게이트 다섯 초록, core patch 변경 기록 · 마우스 올림 글자 대비 측정 기록\n4220421 fix(core): KAN-091 S2 — solid Button 에 마우스를 올려도 글자색이 그 색의 foreground 그대로\n6799b18 test(core): KAN-091 S1 — solid Button 에 마우스를 올려도 글자색이 그대로인지 시험 먼저\n5c95950 kanban: KAN-091-YJN3AN → 진행 중 — 인스턴트 예외(유저 동의)\n```\n\n**변경 파일 9개 (+109 −28)**\n\n| 파일 | 상태 | 추가 | 삭제 |\n|---|:--:|---:|---:|\n| `.changeset/kan-091-solid-button-hover-foreground.md` | M | 11 | 0 |\n| `.kanban/archive.jsonl` | M | 1 | 0 |\n| `.kanban/log.md` | M | 1 | 1 |\n| `.kanban/state.json` | M | 15 | 16 |\n| `KANBAN.board.html` | M | 2 | 2 |\n| `KANBAN.md` | M | 6 | 6 |\n| `KANBAN/cards/KAN-091-YJN3AN.md` | M | 12 | 3 |\n| `apps/storybook/src/stories/Button.stories.tsx` | M | 59 | 0 |\n| `packages/core/src/components/Button.tsx` | M | 2 | 0 |\n\n**롤백 태그 3개**\n\n```text\nkan/KAN-091-YJN3AN/S1\nkan/KAN-091-YJN3AN/S2\nkan/KAN-091-YJN3AN/S3\n```",
  "verdicts": [
   {
    "at": "2026-12-09",
