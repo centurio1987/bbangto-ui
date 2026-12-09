@@ -26,7 +26,7 @@ solid 처리에서 gradient 와 같이 `hoverFg = fg` 를 적는다. 마우스�
 
 ## 실행 계획
 - [x] `S1` 시험을 먼저 쓴다 — Button 스토리에 solid 의 primary · error · success · warning · neutral 버튼 다섯을 그리고, 마우스를 올려 색 전환(`transition: all`, `Button.tsx:156`)이 끝난 뒤의 글자색이 올리기 전과 같은지 보는 `play` 함수. 완료 기준: 지금 코드에서 primary · error · success · warning 넷이 실패하고 neutral 은 통과한다
-- [ ] `S2` `Button.tsx` solid 처리에 `hoverFg = fg` 를 적는다. 완료 기준: S1 시험과 Button 스토리 전체가 초록이다
+- [x] `S2` `Button.tsx` solid 처리에 `hoverFg = fg` 를 적는다. 완료 기준: S1 시험과 Button 스토리 전체가 초록이다
 - [ ] `S3` 품질 게이트 다섯을 돌리고 core 패키지 patch 변경 기록을 쓴다. 완료 기준: 다섯 모두 초록이고 `.changeset/` 에 이 결함을 적은 기록이 있다
 
 ## 검증
@@ -41,3 +41,5 @@ solid 처리에서 gradient 와 같이 `hoverFg = fg` 를 적는다. 마우스�
 - 2026-12-09T09:14 · s:2eeb1621 — 실행 표시 켬 — 승인받은 계획대로 이 세션이 이어 간다
 - 2026-12-09T09:14 · s:2eeb1621 · S1 doing — 시작
 - 2026-12-09T09:16 · s:2eeb1621 · S1 done — Button 스토리 「Solid Hover Keeps Foreground」 — solid 다섯 색에 마우스를 올려 전환이 끝난 뒤 글자색을 견준다. 지금 코드에서 primary · error · success 가 rgb(255,255,255) → rgb(28,27,24) 로 실패. warning 은 기본 테마에서 warning 글자색 토큰이 기본 글자색과 같은 값(rgb(28,27,24))이라 고치기 전에도 통과 — 완료 기준의 「넷」은 셋이 맞다
+- 2026-12-09T09:16 · s:2eeb1621 · S2 doing — 시작
+- 2026-12-09T09:17 · s:2eeb1621 · S2 done — Button.tsx solid 처리에 hoverFg = fg — Button 스토리 12건 초록(새 시험 포함). Storybook 이 미리 묶은 캐시(apps/storybook/node_modules/.cache/storybook)가 옛 dist 를 써서 한 번 지우고 돌림

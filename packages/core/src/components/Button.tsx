@@ -68,6 +68,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       bg = disabled ? cssVar('semantic', 'disabled', 'background') : baseColor;
       fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : (color === 'neutral' ? cssVar('semantic', 'foreground', 'base') : cssVar('semantic', color, 'foreground'));
       hoverBg = disabled ? bg : hoverColor;
+      // hoverFg 는 위에서 기본 글자색일 때 복사해 둔 값이다. 바탕만 짙어지고 글자는 그 색의 foreground 그대로 둔다(KAN-091).
+      hoverFg = fg;
     } else if (variant === 'outline') {
       bg = 'transparent';
       fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
