@@ -47,8 +47,20 @@ export {
   FOCUS_CONTRAST_MIN,
   surfaceColors,
   focusContrast,
+  SOLID_FILL_CONTRAST_MIN,
+  SOLID_FILL_TOKENS,
+  SOLID_FILL_COLORS,
+  solidFillContrast,
 } from './contrast';
-export type { RGBA, SurfaceColors, FocusContrast } from './contrast';
+export type {
+  RGBA,
+  SurfaceColors,
+  FocusContrast,
+  SolidFillColor,
+  SemanticTokenPath,
+  SolidFillTokens,
+  SolidFillContrast,
+} from './contrast';
 export { mergeFoundation } from './utils';
 export { breakpoints, up, down } from './breakpoints';
 export type { Breakpoint } from './breakpoints';

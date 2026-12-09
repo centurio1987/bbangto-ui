@@ -183,3 +183,81 @@ export function focusContrast(semantic: {
   }
   return worst;
 }
+
+/** solid 버튼 글자가 그 바탕과 가져야 하는 대비 하한 — WCAG 1.4.3 본문 글자 AA. 크기와 `contrastIntent` 와 상관없이 하나다. (KAN-092) */
+export const SOLID_FILL_CONTRAST_MIN = 4.5;
+
+/** solid 버튼의 색. Button 의 `color` 와 같은 다섯이다. */
+export type SolidFillColor = 'primary' | 'error' | 'success' | 'warning' | 'neutral';
+
+/** semantic 아래 토큰 하나의 자리 — `[묶음, 이름]`. `cssVar('semantic', 묶음, 이름)` 과 `semantic[묶음][이름]` 이 같은 값을 가리킨다. */
+export type SemanticTokenPath = readonly [group: string, key: string];
+
+/** solid 버튼 한 색이 읽는 토큰 셋 — 바탕 · 마우스를 올렸을 때 바탕 · 글자. 마우스를 올려도 글자는 그대로다(KAN-091). */
+export interface SolidFillTokens {
+  readonly bg: SemanticTokenPath;
+  readonly hoverBg: SemanticTokenPath;
+  readonly fg: SemanticTokenPath;
+}
+
+/**
+ * solid 버튼이 색마다 칠하는 토큰 이름 표. Button 의 solid 처리와 대비 게이트가 같은 표를 읽어, 게이트가 재는 짝과
+ * 버튼이 그리는 짝이 어긋나지 않는다. neutral 은 테두리 색이 아니라 글자색 짝(기본 글자 바탕 · 반전 글자)이다. (KAN-092)
+ */
+export const SOLID_FILL_TOKENS: Readonly<Record<SolidFillColor, SolidFillTokens>> = {
+  primary: { bg: ['primary', 'base'], hoverBg: ['primary', 'hover'], fg: ['primary', 'foreground'] },
+  error: { bg: ['error', 'base'], hoverBg: ['error', 'hover'], fg: ['error', 'foreground'] },
+  success: { bg: ['success', 'base'], hoverBg: ['success', 'hover'], fg: ['success', 'foreground'] },
+  warning: { bg: ['warning', 'base'], hoverBg: ['warning', 'hover'], fg: ['warning', 'foreground'] },
+  neutral: { bg: ['foreground', 'base'], hoverBg: ['foreground', 'muted'], fg: ['foreground', 'inverse'] },
+};
+
+/** `SOLID_FILL_TOKENS` 의 차례 — Button 의 `ButtonColor` 와 같다. */
+export const SOLID_FILL_COLORS: readonly SolidFillColor[] = ['primary', 'error', 'success', 'warning', 'neutral'];
+
+/** `solidFillContrast` 한 줄 — 한 색의 한 상태(쉴 때 · 마우스 올림)에서 그 바탕과 글자, 그리고 둘의 대비. */
+export interface SolidFillContrast {
+  readonly color: SolidFillColor;
+  readonly state: 'rest' | 'hover';
+  readonly bg: string;
+  readonly fg: string;
+  /** 바탕이 그라디언트면 가장 낮은 스톱의 값이다. 바탕이나 글자를 못 읽으면 null — 감사는 null 을 통과로 두지 않는다. */
+  readonly ratio: number | null;
+}
+
+/** `semantic[묶음][이름]` 을 읽는다. 없으면 빈 문자열 — 색으로 못 읽으므로 측정 불가로 잡힌다. */
+function readToken(semantic: object, [group, key]: SemanticTokenPath): string {
+  const g = (semantic as Record<string, unknown>)[group];
+  const v = g && typeof g === 'object' ? (g as Record<string, unknown>)[key] : undefined;
+  return typeof v === 'string' ? v : '';
+}
+
+/** 글자 하나와 (그라디언트일 수 있는) 바탕 사이의 최저 대비. 못 읽으면 null. */
+function fillContrast(fg: string, bg: string): number | null {
+  const text = parseColor(fg);
+  const stops = effectiveBgColors(extractColors(bg));
+  if (!text || !stops.length) return null;
+  let worst: number | null = null;
+  for (const s of stops) {
+    const r = contrastRatio(text, s);
+    if (r != null && (worst == null || r < worst)) worst = r;
+  }
+  return worst;
+}
+
+/**
+ * solid 버튼 다섯 색의 글자 대비를 쉴 때와 마우스를 올렸을 때로 잰다 — 열 줄. 짝은 `SOLID_FILL_TOKENS` 대로다.
+ * foundation · style guide 의 solid 대비 게이트와 Button 스토리가 공유한다. (KAN-092)
+ */
+export function solidFillContrast(semantic: object): SolidFillContrast[] {
+  const rows: SolidFillContrast[] = [];
+  for (const color of SOLID_FILL_COLORS) {
+    const t = SOLID_FILL_TOKENS[color];
+    const fg = readToken(semantic, t.fg);
+    for (const [state, path] of [['rest', t.bg], ['hover', t.hoverBg]] as const) {
+      const bg = readToken(semantic, path);
+      rows.push({ color, state, bg, fg, ratio: fillContrast(fg, bg) });
+    }
+  }
+  return rows;
+}

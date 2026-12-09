@@ -11,6 +11,10 @@ import {
   focusContrast,
   flattenToCSSVars,
   FOCUS_CONTRAST_MIN,
+  solidFillContrast,
+  SOLID_FILL_CONTRAST_MIN,
+  SOLID_FILL_TOKENS,
+  type SemanticColors,
 } from '@centurio1987/bbangto-ui-tokens';
 import { darkFoundation, highContrastFoundation, lightFoundation } from '@centurio1987/bbangto-ui-core';
 import { styleGuideCatalog } from './index';
@@ -291,6 +295,84 @@ describe('auditFocusContrast — 실 카탈로그 게이트', () => {
     ];
     const violations = auditFocusContrast(base);
     expect(violations, describeFocus(violations)).toEqual([]);
+  });
+});
+
+// ── solid 버튼 글자 대비 (KAN-092) ─────────────────────────────────────────────
+
+type SolidSwatch = { base: string; hover: string; foreground: string };
+
+/** 다섯 색이 모두 4.5 를 넘는 semantic 에서 고를 칸만 바꾼다. */
+function solidSemantic(over: {
+  primary?: Partial<SolidSwatch>;
+  error?: Partial<SolidSwatch>;
+  success?: Partial<SolidSwatch>;
+  warning?: Partial<SolidSwatch>;
+  foreground?: Partial<{ base: string; muted: string; inverse: string }>;
+} = {}): SemanticColors {
+  const pass: SolidSwatch = { base: '#1D4ED8', hover: '#1E40AF', foreground: '#FFFFFF' };
+  return {
+    primary: { ...pass, ...over.primary },
+    error: { ...pass, ...over.error },
+    success: { ...pass, ...over.success },
+    warning: { ...pass, ...over.warning },
+    foreground: { base: '#111111', muted: '#333333', subtle: '#666666', inverse: '#FFFFFF', ...over.foreground },
+  } as unknown as SemanticColors;
+}
+
+describe('solidFillContrast (tokens)', () => {
+  it('하한은 WCAG 1.4.3 본문 글자의 4.5:1', () => {
+    expect(SOLID_FILL_CONTRAST_MIN).toBe(4.5);
+  });
+
+  it('토큰 이름 표 — 네 색은 제 묶음의 base · hover · foreground, neutral 은 글자색 짝', () => {
+    for (const c of ['primary', 'error', 'success', 'warning'] as const) {
+      expect(SOLID_FILL_TOKENS[c]).toEqual({ bg: [c, 'base'], hoverBg: [c, 'hover'], fg: [c, 'foreground'] });
+    }
+    expect(SOLID_FILL_TOKENS.neutral).toEqual({
+      bg: ['foreground', 'base'],
+      hoverBg: ['foreground', 'muted'],
+      fg: ['foreground', 'inverse'],
+    });
+  });
+
+  it('다섯 색 × 쉴 때 · 마우스 올림 = 열 줄이고, 마우스 올림은 바탕만 바뀐다', () => {
+    const rows = solidFillContrast(solidSemantic({ success: { base: '#079455', hover: '#067647', foreground: '#FFFFFF' } }));
+    expect(rows).toHaveLength(10);
+    const rest = rows.find((r) => r.color === 'success' && r.state === 'rest')!;
+    const hover = rows.find((r) => r.color === 'success' && r.state === 'hover')!;
+    expect(rest).toMatchObject({ bg: '#079455', fg: '#FFFFFF' });
+    expect(hover).toMatchObject({ bg: '#067647', fg: '#FFFFFF' });
+    const neutral = rows.find((r) => r.color === 'neutral' && r.state === 'hover')!;
+    expect(neutral).toMatchObject({ bg: '#333333', fg: '#FFFFFF' });
+  });
+
+  it('흰 바탕 흰 글자는 1.00 으로 잡힌다 (cosmonaut 의 primary)', () => {
+    const rows = solidFillContrast(solidSemantic({ primary: { base: '#FFFFFF', foreground: '#FFFFFF' } }));
+    const rest = rows.find((r) => r.color === 'primary' && r.state === 'rest')!;
+    expect(rest.ratio).toBeCloseTo(1, 5);
+  });
+
+  it('충분히 짙은 짝은 쉴 때 · 마우스 올림 모두 4.5 이상', () => {
+    for (const r of solidFillContrast(solidSemantic())) {
+      expect(r.ratio, `${r.color}/${r.state}`).toBeGreaterThanOrEqual(SOLID_FILL_CONTRAST_MIN);
+    }
+  });
+
+  it('색을 못 읽으면 통과가 아니라 null(측정 불가)', () => {
+    const rows = solidFillContrast(solidSemantic({ warning: { base: 'var(--brand)' }, foreground: { inverse: 'currentColor' } }));
+    expect(rows.find((r) => r.color === 'warning' && r.state === 'rest')!.ratio).toBeNull();
+    expect(rows.find((r) => r.color === 'warning' && r.state === 'hover')!.ratio).not.toBeNull();
+    expect(rows.filter((r) => r.color === 'neutral').map((r) => r.ratio)).toEqual([null, null]);
+  });
+
+  it('그라디언트 바탕은 가장 낮은 스톱으로 잰다', () => {
+    const rows = solidFillContrast(
+      solidSemantic({ primary: { base: 'linear-gradient(90deg, #1D4ED8 0%, #93C5FD 100%)' } }),
+    );
+    const rest = rows.find((r) => r.color === 'primary' && r.state === 'rest')!;
+    expect(rest.ratio).toBeCloseTo(contrastRatio('#FFFFFF', '#93C5FD')!, 5);
+    expect(rest.ratio!).toBeLessThan(SOLID_FILL_CONTRAST_MIN);
   });
 });
 
