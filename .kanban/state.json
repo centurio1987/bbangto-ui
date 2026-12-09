@@ -2138,7 +2138,21 @@
       "goal": "solid 버튼의 모든 색이 쉴 때와 마우스를 올렸을 때 모두 대비 기준을 넘고, 그것을 게이트가 지킨다",
       "goal_hash": "f25560d97f29c9704a1e132355d2bacf2761eb83",
       "memo": "수치와 원문은 KANBAN/reviews/KAN-091-YJN3AN.review.md 의 2번 · 3번 배경에 있다",
-      "memo_hash": "e447768720ce58ba147d810746fcd2cab3a060a8"
+      "memo_hash": "e447768720ce58ba147d810746fcd2cab3a060a8",
+      "scope": [
+        "packages/tokens/src/contrast.ts",
+        "packages/tokens/src/index.ts",
+        "packages/core/src/components/Button.tsx",
+        "packages/core/src/foundations/**",
+        "packages/foundations/src/amber.ts",
+        "packages/foundations/src/themes/**",
+        "packages/foundations/src/solidFillContrast.test.ts",
+        "packages/style-guide-catalog/src/**",
+        "apps/storybook/src/stories/Button.stories.tsx",
+        "README.md",
+        "KANBAN/docs/solid-fill-contrast/**",
+        ".changeset/**"
+      ]
     }
   },
   "order": [
