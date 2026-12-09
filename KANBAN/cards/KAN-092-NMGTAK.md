@@ -14,7 +14,7 @@ scope: packages/tokens/src/contrast.ts, packages/tokens/src/index.ts, packages/c
 
 ### 무엇이 문제인가
 
-solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.hover`) 위에 그 색의 글자(`<색>.foreground`)를 쓴다(`packages/core/src/components/Button.tsx:67-72`). neutral 만 다르다. 바탕은 테두리 토큰(`border.strong`, 마우스를 올리면 `border.focus`)이고 글자는 기본 글자색(`foreground.base`)이다(`Button.tsx:59-60`). 지금 대비 게이트는 기본 글자와 화면 바탕(`foreground.base` 대 `background.base`)만 잰다(`packages/foundations/src/meta/manifest.ts:93`). 버튼 글자와 버튼 바탕은 아무도 재지 않는다.
+solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.hover`) 위에 그 색의 글자(`<색>.foreground`)를 쓴다(`packages/core/src/components/Button.tsx:67-72`). neutral 만 다르다. 바탕은 테두리 토큰(`border.strong`, 마우스를 올리면 `border.focus`)이고 글자는 기본 글자색(`foreground.base`)이다(`Button.tsx:61-63` · `:69`). 지금 대비 게이트는 기본 글자와 화면 바탕(`foreground.base` 대 `background.base`)만 잰다(`packages/foundations/src/meta/manifest.ts:93`). 버튼 글자와 버튼 바탕은 아무도 재지 않는다.
 
 2026-12-09 에 다시 쟀다. 글자 대비 기준은 4.5(WCAG AA 본문 글자)이고, 쉴 때와 마우스를 올렸을 때 가운데 하나라도 4.5 아래면 걸린 것으로 셌다.
 
@@ -63,9 +63,9 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 
 ### 하지 않는 것
 
-- outline · ghost · soft · link · neon 버튼의 글자 대비는 재지 않는다. 마우스 올림 바탕 토큰을 이 버튼들이 마우스를 올렸을 때의 글자색으로도 쓰므로(`Button.tsx:78-118`) 위 표의 「4.5 아래로 내려감」 8곳이 여기서 생긴다.
+- outline · ghost · soft · link · neon 버튼의 글자 대비는 재지 않는다. 마우스 올림 바탕 토큰을 이 버튼들이 마우스를 올렸을 때의 글자색으로도 쓰므로(`Button.tsx:73-127`) 위 표의 「4.5 아래로 내려감」 8곳이 여기서 생긴다.
 - gradient 의 neutral(테두리 색 바탕 · 반전 글자)은 그대로 둔다.
-- active 토큰은 고치지 않는다. solid 는 쓰지 않고 gradient 의 세 번째 색으로만 쓴다(`Button.tsx:98`).
+- active 토큰은 고치지 않는다. solid 는 쓰지 않고 gradient 의 세 번째 색으로만 쓴다(`Button.tsx:103`).
 - 스타일 가이드 모티프 CSS 가 `!important` 로 버튼 바탕과 글자를 덮는 경우는 재지 않는다. 예: packages/style-guide-catalog/src/aiSurrealGradient3d.tsx:156-158
 - 버튼 바탕과 화면 바탕 사이의 대비(모양 대비 3:1)는 재지 않는다. cosmonaut 의 primary 는 바탕 `#FFFFFF` 그대로 글자만 어두워져서, 흰 화면 위에서는 버튼 모양이 보이지 않는 채로 남는다.
 - 누를 수 없는 버튼(disabled)은 재지 않는다. WCAG 가 글자 대비 기준에서 뺀다.
@@ -128,3 +128,4 @@ solid 버튼은 그 색의 바탕(`<색>.base`, 마우스를 올리면 `<색>.ho
 - 2026-12-09T13:54 · s:93f5df4c — 「실행 계획」 고침
 - 2026-12-09T13:54 · s:93f5df4c — 「검증」 고침
 - 2026-12-09T13:55 · s:93f5df4c — 「전략」 고침
+- 2026-12-09T14:07 · s:93f5df4c — 「전략」 고침
