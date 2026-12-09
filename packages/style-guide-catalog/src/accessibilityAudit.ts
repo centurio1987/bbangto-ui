@@ -19,8 +19,10 @@ import {
   focusContrast,
   surfaceColors,
   flattenToCSSVars,
+  solidFillContrast,
+  SOLID_FILL_CONTRAST_MIN,
 } from '@centurio1987/bbangto-ui-tokens';
-import type { BbangtoFoundation, FoundationPreset, StyleGuideMeta } from '@centurio1987/bbangto-ui-tokens';
+import type { BbangtoFoundation, FoundationPreset, SolidFillColor, StyleGuideMeta } from '@centurio1987/bbangto-ui-tokens';
 
 /** contrastIntent → 본문 텍스트 WCAG 대비 하한. tokens/contrast.ts로 승격(UI/viz 공유), 하위호환 re-export. */
 export { CONTRAST_THRESHOLDS };
@@ -127,6 +129,48 @@ export function auditFocusContrast(catalog: readonly AuditableEntry[]): FocusCon
         out.push({ ...base, measured: null, against: null, reason: 'unparseable' });
       } else if (fc.ratio + 1e-6 < FOCUS_CONTRAST_MIN) {
         out.push({ ...base, measured: round(fc.ratio), against: fc.against, reason: 'below-threshold' });
+      }
+    }
+  }
+  return out;
+}
+
+// ── solid 버튼 글자 대비 (KAN-092) ──────────────────────────────────────────────
+
+/** solid 버튼 글자 대비 미달 1건. `measured:null` 은 바탕이나 글자 색을 못 읽은 것이다. */
+export interface SolidFillViolation {
+  readonly name: string;
+  readonly presetKey: string;
+  readonly color: SolidFillColor;
+  readonly state: 'rest' | 'hover';
+  readonly bg: string;
+  readonly fg: string;
+  readonly required: number;
+  readonly measured: number | null;
+  readonly reason: 'below-threshold' | 'unparseable';
+}
+
+/**
+ * solid 버튼 글자 대비 감사 — 모든 색 스킴(foundationPreset)에서 solid 다섯 색의 글자가 바탕과 4.5:1(WCAG 1.4.3
+ * 본문 글자 AA) 이상인지 쉴 때와 마우스를 올렸을 때로 본다. 짝은 tokens 의 `SOLID_FILL_TOKENS` 이고 Button 의 solid
+ * 처리도 같은 표를 읽는다. `contrastIntent` 선언과 무관하게 전부 본다 — 버튼 글자는 저대비를 고른 style guide 에서도
+ * 읽혀야 한다. 색을 못 읽으면 통과로 두지 않고 `unparseable` 이다. 빈 배열 = 미달 없음.
+ */
+export function auditSolidFillContrast(catalog: readonly AuditableEntry[]): SolidFillViolation[] {
+  const out: SolidFillViolation[] = [];
+  for (const sg of catalog) {
+    const presets: readonly { key: string; foundations: BbangtoFoundation }[] =
+      sg.foundationPresets?.length
+        ? sg.foundationPresets
+        : [{ key: 'default', foundations: sg.foundations }];
+    for (const p of presets) {
+      for (const r of solidFillContrast(p.foundations.semantic)) {
+        const base = {
+          name: sg.name, presetKey: p.key, color: r.color, state: r.state, bg: r.bg, fg: r.fg,
+          required: SOLID_FILL_CONTRAST_MIN,
+        };
+        if (r.ratio == null) out.push({ ...base, measured: null, reason: 'unparseable' });
+        else if (r.ratio + 1e-6 < SOLID_FILL_CONTRAST_MIN) out.push({ ...base, measured: round(r.ratio), reason: 'below-threshold' });
       }
     }
   }

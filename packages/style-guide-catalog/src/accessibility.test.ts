@@ -23,6 +23,7 @@ import {
   auditContrast,
   auditFocusContrast,
   auditMotifFocusContrast,
+  auditSolidFillContrast,
   motifFocusDecls,
   CONTRAST_THRESHOLDS,
   type AuditableEntry,
@@ -373,6 +374,67 @@ describe('solidFillContrast (tokens)', () => {
     const rest = rows.find((r) => r.color === 'primary' && r.state === 'rest')!;
     expect(rest.ratio).toBeCloseTo(contrastRatio('#FFFFFF', '#93C5FD')!, 5);
     expect(rest.ratio!).toBeLessThan(SOLID_FILL_CONTRAST_MIN);
+  });
+});
+
+/** solid 미달 목록을 고칠 사람이 바로 읽는 한 줄씩으로. */
+const describeSolid = (v: ReturnType<typeof auditSolidFillContrast>) =>
+  v.map((x) => `${x.name}/${x.presetKey}: ${x.color} ${x.state} 글자 ${x.fg} / 바탕 ${x.bg} — ${x.measured ?? '측정 불가'}:1`).join('\n');
+
+const solidEntry = (name: string, semantic: SemanticColors, presets?: { key: string; semantic: SemanticColors }[]) =>
+  ({
+    name,
+    foundations: { semantic },
+    foundationPresets: presets?.map((p) => ({ key: p.key, label: p.key, foundations: { semantic: p.semantic } })),
+  }) as unknown as AuditableEntry;
+
+describe('auditSolidFillContrast — 미달 감지 (fixture)', () => {
+  it('(a) 흰 바탕 흰 글자 → below-threshold, 쉴 때와 마우스 올림이 따로 잡힌다', () => {
+    const v = auditSolidFillContrast([solidEntry('x', solidSemantic({ primary: { base: '#FFFFFF', hover: '#FFFFFF', foreground: '#FFFFFF' } }))]);
+    expect(v.map((x) => [x.color, x.state])).toEqual([['primary', 'rest'], ['primary', 'hover']]);
+    expect(v[0]).toMatchObject({ name: 'x', presetKey: 'default', reason: 'below-threshold', required: 4.5, measured: 1 });
+  });
+
+  it('(b) 다섯 색 모두 짙은 짝 → 위반 없음', () => {
+    expect(auditSolidFillContrast([solidEntry('x', solidSemantic())])).toEqual([]);
+  });
+
+  it('(c) 색을 못 읽으면 조용히 통과하지 않고 unparseable', () => {
+    const v = auditSolidFillContrast([solidEntry('x', solidSemantic({ error: { hover: 'var(--danger-hover)' } }))]);
+    expect(v).toHaveLength(1);
+    expect(v[0]).toMatchObject({ color: 'error', state: 'hover', reason: 'unparseable', measured: null });
+  });
+
+  it('(d) 색 스킴(foundationPreset)마다 따로 잰다', () => {
+    const v = auditSolidFillContrast([
+      solidEntry('sg', solidSemantic(), [
+        { key: 'light', semantic: solidSemantic() },
+        { key: 'dark', semantic: solidSemantic({ success: { base: '#4ADE80' } }) },
+      ]),
+    ]);
+    expect(v.map((x) => `${x.presetKey} ${x.color} ${x.state}`)).toEqual(['dark success rest']);
+  });
+
+  it('(e) contrastIntent 선언과 무관하게 본다(low 도 감사 대상)', () => {
+    const e = { ...solidEntry('x', solidSemantic({ warning: { base: '#FDE68A' } })), meta: { accessibility: { contrastIntent: 'low' } } };
+    expect(auditSolidFillContrast([e as AuditableEntry])).toHaveLength(1);
+  });
+});
+
+describe('auditSolidFillContrast — 실 카탈로그 게이트', () => {
+  it('모든 style guide 색 스킴에서 solid 다섯 색이 쉴 때 · 마우스를 올렸을 때 모두 4.5 이상이다', () => {
+    const violations = auditSolidFillContrast(styleGuideCatalog);
+    expect(violations, describeSolid(violations)).toEqual([]);
+  });
+
+  it('core base foundation 3종(light·dark·high-contrast)도 4.5 이상이다', () => {
+    const base: AuditableEntry[] = [
+      { name: 'core-light', foundations: lightFoundation },
+      { name: 'core-dark', foundations: darkFoundation },
+      { name: 'core-high-contrast', foundations: highContrastFoundation },
+    ];
+    const violations = auditSolidFillContrast(base);
+    expect(violations, describeSolid(violations)).toEqual([]);
   });
 });
 

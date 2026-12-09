@@ -97,14 +97,17 @@ export {
 } from './select';
 
 // accessibility over-claim 감사 (팔레트 실측 WCAG 대비 vs contrastIntent 선언, KAN-024)
-// + 포커스 테두리 대비 감사 (border.focus vs 표면 3:1, KAN-060).
+// + 포커스 테두리 대비 감사 (border.focus vs 표면 3:1, KAN-060)
+// + solid 버튼 글자 대비 감사 (다섯 색 × 쉴 때 · 마우스 올림 4.5:1, KAN-092).
 export {
   auditContrast,
   auditFocusContrast,
+  auditSolidFillContrast,
   CONTRAST_THRESHOLDS,
   type AuditableEntry,
   type ContrastViolation,
   type FocusContrastViolation,
+  type SolidFillViolation,
 } from './accessibilityAudit';
 
 // 트렌드 표 자동생성 (매니페스트 → style-guide-catalog.md 색인 표, KAN-025).

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@centurio1987/bbangto-ui-core';
+import { contrastRatio, SOLID_FILL_CONTRAST_MIN } from '@centurio1987/bbangto-ui-tokens';
 import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
@@ -260,5 +261,57 @@ export const SolidHoverKeepsForegroundDark: Story = {
 export const SolidHoverKeepsForegroundHighContrast: Story = {
   ...SolidHoverKeepsForeground,
   name: 'Solid Hover Keeps Foreground (high-contrast)',
+  globals: { foundation: 'high-contrast' },
+};
+
+/**
+ * KAN-092 — solid 버튼 다섯 색의 글자가 쉴 때와 마우스를 올렸을 때 모두 바탕과 4.5:1(WCAG 1.4.3 본문 글자 AA)
+ * 이상이다. 토큰 표(`SOLID_FILL_TOKENS`)만 재는 게이트는 Button 이 실제로 다른 짝을 그려도 모르므로, 여기서는
+ * 브라우저가 계산한 글자색과 바탕색을 그대로 잰다. 고치기 전에는 세 테마의 neutral(테두리 색 바탕 위 기본 글자)과
+ * high-contrast 의 error 가 걸렸다.
+ */
+export const SolidTextContrast: Story = {
+  name: 'Solid Text Contrast',
+  args: { children: 'Button', variant: 'solid' },
+  render: () => (
+    <div style={{ display: 'flex', gap: 8 }}>
+      {SOLID_COLORS.map((c) => (
+        <Button key={c} variant="solid" color={c}>{`solid ${c}`}</Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const below: string[] = [];
+    const measure = (c: string, state: string, el: HTMLElement) => {
+      const { color, backgroundColor } = getComputedStyle(el);
+      const ratio = contrastRatio(color, backgroundColor);
+      if (ratio == null || ratio + 1e-6 < SOLID_FILL_CONTRAST_MIN) {
+        below.push(`${c} ${state}: 글자 ${color} / 바탕 ${backgroundColor} — ${ratio == null ? '측정 불가' : ratio.toFixed(2)}:1`);
+      }
+    };
+    for (const c of SOLID_COLORS) {
+      const button = await canvas.findByRole('button', { name: `solid ${c}` });
+      await settle(button);
+      measure(c, 'rest', button);
+      await userEvent.hover(button);
+      await settle(button);
+      measure(c, 'hover', button);
+      await userEvent.unhover(button);
+      await settle(button);
+    }
+    await expect(below).toEqual([]);
+  },
+};
+
+export const SolidTextContrastDark: Story = {
+  ...SolidTextContrast,
+  name: 'Solid Text Contrast (dark)',
+  globals: { foundation: 'dark' },
+};
+
+export const SolidTextContrastHighContrast: Story = {
+  ...SolidTextContrast,
+  name: 'Solid Text Contrast (high-contrast)',
   globals: { foundation: 'high-contrast' },
 };
