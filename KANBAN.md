@@ -84,19 +84,6 @@
 ## 진행 중
 
 ## 검토
-- `KAN-093-1WZ126` outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰 — 생성:ai · 최종:ai · 갱신:2026-12-10
-  - 짧은 제목: outline 글자 대비 게이트
-  - 목적: outline · ghost · link 버튼이 화면 위에 글자로 쓰는 그 색의 바탕 · 마우스 올림 바탕을 재는 대비 게이트를 두고, 걸리는 토큰을 고친다
-  - 이유: KAN-092 검토에서 화면 바탕이 단색인 212벌 가운데 150벌에 4.5 아래인 칸 317개가 남은 것을 찾았지만, 지금 게이트는 solid 버튼만 잰다
-  - 목표: outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다
-  - 메모: 수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다
-  - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (7/7 · 최근 12-10)
-  - 계획 리포트: KANBAN/reports/KAN-093-1WZ126.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-093-1WZ126.review.md (승인 4/4 · 추가 의견 총 2 · 승인)
-  - 원문:
-    ```text
-    KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰
-    ```
 
 ## 완료
 - `KAN-020` visualization **유형(패턴/템플릿) 축** 매니페스트 + selector 인프라 구현 — 생성:유저 · 최종:유저 · 갱신:2026-08-14
@@ -947,4 +934,17 @@
     ```text
     KAN-091-YJN3AN 검토 3번 「쉴 때부터 글자 대비가 4.5 아래인 solid 버튼 — 테마 토큰과 neutral 바탕을 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드 하나로 올린다 — 그 색의 글자와 바탕(쉴 때 · 마우스를 올렸을 때)을 재는 대비 게이트와 neutral solid 바탕을 한 카드에서 다룹니다
     KAN-091-YJN3AN 검토 2번 「마우스를 올린 solid 버튼의 글자 대비가 33개 조합에서는 4.5 아래로 내려갑니다 — 33개 모두 쉴 때부터 4.5 아래인 테마 토큰입니다」에서 고른 선택지(2026-12-09, 화면): Button 수정은 그대로 두고 토큰은 따로 고친다
+    ```
+- `KAN-093-1WZ126` outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰 — 생성:ai · 최종:ai · 갱신:2026-12-10
+  - 짧은 제목: outline 글자 대비 게이트
+  - 목적: outline · ghost · link 버튼이 화면 위에 글자로 쓰는 그 색의 바탕 · 마우스 올림 바탕을 재는 대비 게이트를 두고, 걸리는 토큰을 고친다
+  - 이유: KAN-092 검토에서 화면 바탕이 단색인 212벌 가운데 150벌에 4.5 아래인 칸 317개가 남은 것을 찾았지만, 지금 게이트는 solid 버튼만 잰다
+  - 목표: outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다
+  - 메모: 수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다
+  - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (7/7 · 최근 12-10)
+  - 계획 리포트: KANBAN/reports/KAN-093-1WZ126.report.html (지난 계획)
+  - 검토 문서: KANBAN/reviews/KAN-093-1WZ126.review.md (승인 4/4 · 추가 의견 총 2 · 승인)
+  - 원문:
+    ```text
+    KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰
     ```
