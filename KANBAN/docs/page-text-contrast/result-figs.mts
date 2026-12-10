@@ -115,6 +115,14 @@ async function shot(name: string, title: string, lead: string, body: string) {
     `<table><tr><th>색</th><th>고치기 전</th><th>고친 뒤</th></tr>${rows.join('')}</table><h2>같은 subtle 위 다른 부품의 글자 (dark)</h2><table>${parts.join('')}</table>`);
 }
 
+// GlobalBanner 는 subtle 위에 <색>.foreground 를 쓴다 — 세 테마에서 지금 짝과, 기본 글자색으로 바꿨을 때.
+for (const id of ['core:light', 'core:dark', 'core:high-contrast']) {
+  const sem = semOf(id);
+  const rows = ['primary', 'error', 'success', 'warning'].map((c) =>
+    `${c} ${(contrastRatio(P(sem[c].foreground), P(sem[c].subtle)) ?? 0).toFixed(2)} · 기본 글자색 ${(contrastRatio(P(sem.foreground.base), P(sem[c].subtle)) ?? 0).toFixed(2)}`);
+  console.log(`5. GlobalBanner ${id} — ${rows.join(' | ')}`);
+}
+
 // ── 6. soft 버튼 ───────────────────────────────────────────────────────────────────
 {
   let beforeOk = 0;
