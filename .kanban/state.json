@@ -1,6 +1,6 @@
 {
-  "next_id": 95,
-  "next_seq": 378,
+  "next_id": 96,
+  "next_seq": 379,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2211,6 +2211,26 @@
       "goal_hash": "7e7fe8b89e9216daee92634869d5a13f866ce7eb",
       "memo": "근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 4번 · KANBAN/docs/solid-fill-contrast/motif-probe.mts 에 있다",
       "memo_hash": "4f395f584ddd74de61a19105dbb5c8ac2bfa0b58"
+    },
+    "KAN-095-F1H0K4": {
+      "col": "backlog",
+      "title": "GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로",
+      "verbatim": "KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-10",
+      "title_hash": "ce4d2fc3675995046e7d830f601a37cca17f59dc",
+      "verbatim_hash": "b4ff1b70658bbbd04d8c2b38f0c2ee26af234752",
+      "short": "GlobalBanner 글자 대비",
+      "short_hash": "839a8af23ae5c5c7f17ad0824aece29b125a8df2",
+      "purpose": "GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다",
+      "purpose_hash": "e4678f585dea6950d9de3b7189f25d0d34047851",
+      "reason": "GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다",
+      "reason_hash": "8c91c636f21bff6e8a02afbe666f4979460387b6",
+      "goal": "GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다",
+      "goal_hash": "4a3a49e06142c61811684cd1873f9e7bb0d6e217",
+      "memo": "근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다",
+      "memo_hash": "45274ebc61885c7fc12763d4406c41cca02d19b2"
     }
   },
   "order": [
@@ -2311,9 +2331,27 @@
     "KAN-086-CFXEHR",
     "KAN-090-5W7X42",
     "KAN-091-YJN3AN",
-    "KAN-092-NMGTAK"
+    "KAN-092-NMGTAK",
+    "KAN-095-F1H0K4"
   ],
   "recent": [
+    {
+      "seq": 378,
+      "t": "2026-12-10T13:58",
+      "a": "ai",
+      "id": "KAN-095-F1H0K4",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로",
+      "verbatim": "KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다",
+      "parent": null,
+      "short": "GlobalBanner 글자 대비",
+      "purpose": "GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다",
+      "reason": "GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다",
+      "goal": "GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다",
+      "memo": "근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다"
+    },
     {
       "seq": 377,
       "t": "2026-12-09T17:37",
@@ -2883,16 +2921,6 @@
       "w": "9Z2X8X",
       "from": "backlog",
       "to": "doing"
-    },
-    {
-      "seq": 329,
-      "t": "2026-11-25T15:18",
-      "a": "ai",
-      "id": "KAN-080-RN47PY",
-      "op": "serialize",
-      "w": "S7030N",
-      "with_": "KAN-082-MD50S0",
-      "reason": "같은 viz 템플릿 파일(P7·P8·P9·P11)을 고친다 — 2026-11-24 유저 결정 「KAN-082 먼저」. KAN-082 시작 때 기록"
     }
   ],
   "waivers": [

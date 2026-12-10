@@ -75,6 +75,7 @@
   - 목표: outline · ghost · link 버튼의 글자가 쉴 때와 마우스를 올렸을 때 모두 화면 바탕과 대비 기준을 넘고, 그것을 게이트가 지킨다
   - 메모: 수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다
   - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (0/7 · 최근 12-09)
+  - 계획 리포트: KANBAN/reports/KAN-093-1WZ126.report.html (최신 아님)
   - 원문:
     ```text
     KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰
@@ -88,6 +89,16 @@
   - 원문:
     ```text
     KAN-092-NMGTAK 검토 4번 「스타일 가이드 모티프 CSS 가 덮어 칠하는 버튼은 이번 게이트가 재지 않습니다 — 어림해 보니 19개 스타일 가이드에서 4.5 아래입니다. 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 모티프 버튼을 브라우저에 그려 재는 게이트와 걸리는 CSS 수정
+    ```
+- `KAN-095-F1H0K4` GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로 — 생성:ai · 최종:ai · 갱신:2026-12-10
+  - 짧은 제목: GlobalBanner 글자 대비
+  - 목적: GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다
+  - 이유: GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다
+  - 목표: GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다
+  - 메모: 근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다
+  - 원문:
+    ```text
+    KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다
     ```
 
 ## 할 일
