@@ -116,11 +116,24 @@ async function shot(name: string, title: string, lead: string, body: string) {
 }
 
 // GlobalBanner 는 subtle 위에 <색>.foreground 를 쓴다 — 세 테마에서 지금 짝과, 기본 글자색으로 바꿨을 때.
-for (const id of ['core:light', 'core:dark', 'core:high-contrast']) {
-  const sem = semOf(id);
-  const rows = ['primary', 'error', 'success', 'warning'].map((c) =>
-    `${c} ${(contrastRatio(P(sem[c].foreground), P(sem[c].subtle)) ?? 0).toFixed(2)} · 기본 글자색 ${(contrastRatio(P(sem.foreground.base), P(sem[c].subtle)) ?? 0).toFixed(2)}`);
-  console.log(`5. GlobalBanner ${id} — ${rows.join(' | ')}`);
+{
+  const trs: string[] = [];
+  for (const id of ['core:light', 'core:dark', 'core:high-contrast']) {
+    const sem = semOf(id);
+    const rows = ['primary', 'error', 'success', 'warning'].map((c) =>
+      `${c} ${(contrastRatio(P(sem[c].foreground), P(sem[c].subtle)) ?? 0).toFixed(2)} · 기본 글자색 ${(contrastRatio(P(sem.foreground.base), P(sem[c].subtle)) ?? 0).toFixed(2)}`);
+    console.log(`5. GlobalBanner ${id} — ${rows.join(' | ')}`);
+    const cols = ['primary', 'error', 'success', 'warning'].map((c) => {
+      const sub = sem[c].subtle;
+      const now = contrastRatio(P(sem[c].foreground), P(sub)) ?? 0;
+      const alt = contrastRatio(P(sem.foreground.base), P(sub)) ?? 0;
+      return `<td><div class="page" style="background:${esc(sem.background.base)}">${chip('지금', sem[c].foreground, sub, now)}${chip('기본 글자색', sem.foreground.base, sub, alt)}</div></td>`;
+    });
+    trs.push(`<tr><td class="set">${esc(id)}</td>${cols.join('')}</tr>`);
+  }
+  await shot('7-global-banner', 'GlobalBanner 글자 — 지금(<색>.foreground) · 기본 글자색(foreground.base)으로 바꿨을 때',
+    '칩마다 GlobalBanner 한 줄입니다(바탕 subtle). 「지금」은 solid 버튼 글자용 <색>.foreground, 「기본 글자색」은 foreground.base 입니다. core dark 는 검토 1 을 반영한 subtle 입니다. 빨간 테두리는 4.5 아래입니다.',
+    `<table><tr><th>테마</th><th>primary</th><th>error</th><th>success</th><th>warning</th></tr>${trs.join('')}</table>`);
 }
 
 // ── 6. soft 버튼 ───────────────────────────────────────────────────────────────────
