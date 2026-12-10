@@ -1,6 +1,6 @@
 {
   "next_id": 96,
-  "next_seq": 379,
+  "next_seq": 381,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -142,30 +142,45 @@
       "memo": "",
       "memo_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     },
-    "KAN-091-YJN3AN": {
-      "col": "done",
-      "title": "색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형",
-      "verbatim": "다른 저장소의 카드 검토 3번 「색을 채운 core 버튼에 마우스를 올리면 글자가 검게 바뀌는 bbangto-ui 결함을 어떻게 할까요 — 보고서는 이 결함을 감추지 않고 그대로 보입니다」에서 고른 선택지(2026-12-08, 화면): bbangto-ui 칸반에 고칠 카드를 더한다",
+    "KAN-094-DFH4NZ": {
+      "col": "backlog",
+      "title": "스타일 가이드 모티프 버튼의 글자 대비 — 브라우저에 그려 재는 게이트와 CSS 수정",
+      "verbatim": "KAN-092-NMGTAK 검토 4번 「스타일 가이드 모티프 CSS 가 덮어 칠하는 버튼은 이번 게이트가 재지 않습니다 — 어림해 보니 19개 스타일 가이드에서 4.5 아래입니다. 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 모티프 버튼을 브라우저에 그려 재는 게이트와 걸리는 CSS 수정",
       "생성": "ai",
       "최종": "ai",
       "갱신": "2026-12-09",
-      "title_hash": "0ad945b410970fb5d2794e9ceebe03fc11025284",
-      "verbatim_hash": "223c863355e0241479bfc7a79958f1d7a13e66c3",
-      "short": "solid 버튼 올림 글자색",
-      "short_hash": "aae2a5c51809c8887675b79eaca98536b9ac9e3a",
-      "purpose": "solid 변형 Button 에 마우스를 올려도 글자색이 그 색의 foreground 토큰 그대로 남게 한다",
-      "purpose_hash": "56c622aa0e05d757a0344d9b854ab0bb279ec6dd",
-      "reason": "Button.tsx 51행이 hoverFg 를 기본 글자색(foreground.base)일 때 복사해 두고, solid 처리(69행)는 fg 만 바꿔서 마우스를 올리면(175행) 흰 글자가 어두운 글자로 바뀐다",
-      "reason_hash": "9faadb8ffa4be6a6a3c29efea587fc0e02df5d4c",
-      "goal": "primary · error · success · warning 의 solid 버튼에 마우스를 올려도 글자색이 그대로이고, 그것을 지키는 시험이 있다",
-      "goal_hash": "85eedee9eb81f46ccba56818d960695959c00553",
-      "memo": "재현(2026-12-08): solid · primary 버튼의 글자색이 올리기 전 rgb(255,255,255), 올린 뒤 rgb(28,27,24). neutral 은 원래 기본 글자색이라 차이가 안 보인다. 비공개 앱 저장소의 검토에서 찾은 결함이라 그쪽 이름과 원문은 옮기지 않는다. 고친 판이 나오면 그 앱이 묶음을 올리고 앞뒤 화면을 비교한다",
-      "memo_hash": "64196cd9011b151ff927eefd2353db6d185e1596",
-      "scope": [
-        "packages/core/src/components/Button.tsx",
-        "apps/storybook/src/stories/Button.stories.tsx",
-        ".changeset/**"
-      ]
+      "title_hash": "e80bcdd31e8afdce91fd5681992b037c587895e9",
+      "verbatim_hash": "e718c1d2ab3a4cd8caffdcb5b3765f4416cb7064",
+      "short": "모티프 버튼 대비 게이트",
+      "short_hash": "a232352b489b0cdb80bfe9c68b886e0a9e1a45e1",
+      "purpose": "스타일 가이드 모티프 CSS 가 칠하는 버튼을 브라우저에 그려 글자 대비를 재는 게이트를 두고, 걸리는 모티프 CSS 를 고친다",
+      "purpose_hash": "c519882707ecad3dfe260ff33f7dcf18947102e1",
+      "reason": "KAN-092 게이트는 토큰만 재서 모티프 CSS 가 글자 · 바탕을 !important 로 덮는 버튼을 안 잰다 — CSS 규칙만 읽은 어림값으로 스타일 가이드 19개(색 스킴 39개)에서 302칸이 4.5 아래다",
+      "reason_hash": "79cff34268cca4afb504ca71bffd5c3380be1c6d",
+      "goal": "모티프 CSS 로 그린 버튼도 쉴 때와 마우스를 올렸을 때 모두 글자 대비 기준을 넘고, 그것을 게이트가 지킨다",
+      "goal_hash": "7e7fe8b89e9216daee92634869d5a13f866ce7eb",
+      "memo": "근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 4번 · KANBAN/docs/solid-fill-contrast/motif-probe.mts 에 있다",
+      "memo_hash": "4f395f584ddd74de61a19105dbb5c8ac2bfa0b58"
+    },
+    "KAN-095-F1H0K4": {
+      "col": "backlog",
+      "title": "GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로",
+      "verbatim": "KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-10",
+      "title_hash": "ce4d2fc3675995046e7d830f601a37cca17f59dc",
+      "verbatim_hash": "b4ff1b70658bbbd04d8c2b38f0c2ee26af234752",
+      "short": "GlobalBanner 글자 대비",
+      "short_hash": "839a8af23ae5c5c7f17ad0824aece29b125a8df2",
+      "purpose": "GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다",
+      "purpose_hash": "e4678f585dea6950d9de3b7189f25d0d34047851",
+      "reason": "GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다",
+      "reason_hash": "8c91c636f21bff6e8a02afbe666f4979460387b6",
+      "goal": "GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다",
+      "goal_hash": "4a3a49e06142c61811684cd1873f9e7bb0d6e217",
+      "memo": "근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다",
+      "memo_hash": "45274ebc61885c7fc12763d4406c41cca02d19b2"
     },
     "KAN-020": {
       "col": "done",
@@ -2120,6 +2135,31 @@
         ".changeset/**"
       ]
     },
+    "KAN-091-YJN3AN": {
+      "col": "done",
+      "title": "색을 채운 Button 에 마우스를 올리면 글자색이 기본 글자색으로 바뀌는 결함을 고친다 — solid 변형",
+      "verbatim": "다른 저장소의 카드 검토 3번 「색을 채운 core 버튼에 마우스를 올리면 글자가 검게 바뀌는 bbangto-ui 결함을 어떻게 할까요 — 보고서는 이 결함을 감추지 않고 그대로 보입니다」에서 고른 선택지(2026-12-08, 화면): bbangto-ui 칸반에 고칠 카드를 더한다",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-09",
+      "title_hash": "0ad945b410970fb5d2794e9ceebe03fc11025284",
+      "verbatim_hash": "223c863355e0241479bfc7a79958f1d7a13e66c3",
+      "short": "solid 버튼 올림 글자색",
+      "short_hash": "aae2a5c51809c8887675b79eaca98536b9ac9e3a",
+      "purpose": "solid 변형 Button 에 마우스를 올려도 글자색이 그 색의 foreground 토큰 그대로 남게 한다",
+      "purpose_hash": "56c622aa0e05d757a0344d9b854ab0bb279ec6dd",
+      "reason": "Button.tsx 51행이 hoverFg 를 기본 글자색(foreground.base)일 때 복사해 두고, solid 처리(69행)는 fg 만 바꿔서 마우스를 올리면(175행) 흰 글자가 어두운 글자로 바뀐다",
+      "reason_hash": "9faadb8ffa4be6a6a3c29efea587fc0e02df5d4c",
+      "goal": "primary · error · success · warning 의 solid 버튼에 마우스를 올려도 글자색이 그대로이고, 그것을 지키는 시험이 있다",
+      "goal_hash": "85eedee9eb81f46ccba56818d960695959c00553",
+      "memo": "재현(2026-12-08): solid · primary 버튼의 글자색이 올리기 전 rgb(255,255,255), 올린 뒤 rgb(28,27,24). neutral 은 원래 기본 글자색이라 차이가 안 보인다. 비공개 앱 저장소의 검토에서 찾은 결함이라 그쪽 이름과 원문은 옮기지 않는다. 고친 판이 나오면 그 앱이 묶음을 올리고 앞뒤 화면을 비교한다",
+      "memo_hash": "64196cd9011b151ff927eefd2353db6d185e1596",
+      "scope": [
+        "packages/core/src/components/Button.tsx",
+        "apps/storybook/src/stories/Button.stories.tsx",
+        ".changeset/**"
+      ]
+    },
     "KAN-092-NMGTAK": {
       "col": "done",
       "title": "solid 버튼의 쉴 때 글자 대비 — 대비 게이트와 테마 토큰 · neutral 바탕",
@@ -2155,12 +2195,12 @@
       ]
     },
     "KAN-093-1WZ126": {
-      "col": "backlog",
+      "col": "done",
       "title": "outline · ghost · link 버튼의 화면 위 글자 대비 — 대비 게이트와 걸리는 토큰",
       "verbatim": "KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰",
       "생성": "ai",
       "최종": "ai",
-      "갱신": "2026-12-09",
+      "갱신": "2026-12-10",
       "title_hash": "60841e4eca5e2f113c63b7762c14e1dafbe2b5b7",
       "verbatim_hash": "1905dea74a6c834c041070b2866576261e56e900",
       "short": "outline 글자 대비 게이트",
@@ -2178,6 +2218,8 @@
         "packages/tokens/src/types.ts",
         "packages/tokens/src/contract.ts",
         "packages/tokens/src/index.ts",
+        "packages/tokens/src/utils.ts",
+        "bundle-budget.json",
         "packages/core/src/components/Button.tsx",
         "packages/core/src/FoundationProvider.tsx",
         "packages/core/src/StyleGuideProvider.tsx",
@@ -2191,46 +2233,6 @@
         "KANBAN/docs/page-text-contrast/**",
         ".changeset/**"
       ]
-    },
-    "KAN-094-DFH4NZ": {
-      "col": "backlog",
-      "title": "스타일 가이드 모티프 버튼의 글자 대비 — 브라우저에 그려 재는 게이트와 CSS 수정",
-      "verbatim": "KAN-092-NMGTAK 검토 4번 「스타일 가이드 모티프 CSS 가 덮어 칠하는 버튼은 이번 게이트가 재지 않습니다 — 어림해 보니 19개 스타일 가이드에서 4.5 아래입니다. 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 모티프 버튼을 브라우저에 그려 재는 게이트와 걸리는 CSS 수정",
-      "생성": "ai",
-      "최종": "ai",
-      "갱신": "2026-12-09",
-      "title_hash": "e80bcdd31e8afdce91fd5681992b037c587895e9",
-      "verbatim_hash": "e718c1d2ab3a4cd8caffdcb5b3765f4416cb7064",
-      "short": "모티프 버튼 대비 게이트",
-      "short_hash": "a232352b489b0cdb80bfe9c68b886e0a9e1a45e1",
-      "purpose": "스타일 가이드 모티프 CSS 가 칠하는 버튼을 브라우저에 그려 글자 대비를 재는 게이트를 두고, 걸리는 모티프 CSS 를 고친다",
-      "purpose_hash": "c519882707ecad3dfe260ff33f7dcf18947102e1",
-      "reason": "KAN-092 게이트는 토큰만 재서 모티프 CSS 가 글자 · 바탕을 !important 로 덮는 버튼을 안 잰다 — CSS 규칙만 읽은 어림값으로 스타일 가이드 19개(색 스킴 39개)에서 302칸이 4.5 아래다",
-      "reason_hash": "79cff34268cca4afb504ca71bffd5c3380be1c6d",
-      "goal": "모티프 CSS 로 그린 버튼도 쉴 때와 마우스를 올렸을 때 모두 글자 대비 기준을 넘고, 그것을 게이트가 지킨다",
-      "goal_hash": "7e7fe8b89e9216daee92634869d5a13f866ce7eb",
-      "memo": "근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 4번 · KANBAN/docs/solid-fill-contrast/motif-probe.mts 에 있다",
-      "memo_hash": "4f395f584ddd74de61a19105dbb5c8ac2bfa0b58"
-    },
-    "KAN-095-F1H0K4": {
-      "col": "backlog",
-      "title": "GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로",
-      "verbatim": "KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다",
-      "생성": "ai",
-      "최종": "ai",
-      "갱신": "2026-12-10",
-      "title_hash": "ce4d2fc3675995046e7d830f601a37cca17f59dc",
-      "verbatim_hash": "b4ff1b70658bbbd04d8c2b38f0c2ee26af234752",
-      "short": "GlobalBanner 글자 대비",
-      "short_hash": "839a8af23ae5c5c7f17ad0824aece29b125a8df2",
-      "purpose": "GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다",
-      "purpose_hash": "e4678f585dea6950d9de3b7189f25d0d34047851",
-      "reason": "GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다",
-      "reason_hash": "8c91c636f21bff6e8a02afbe666f4979460387b6",
-      "goal": "GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다",
-      "goal_hash": "4a3a49e06142c61811684cd1873f9e7bb0d6e217",
-      "memo": "근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다",
-      "memo_hash": "45274ebc61885c7fc12763d4406c41cca02d19b2"
     }
   },
   "order": [
@@ -2241,8 +2243,8 @@
     "KAN-087-J793WB",
     "KAN-088-E6AZQE",
     "KAN-089-AV2Y13",
-    "KAN-093-1WZ126",
     "KAN-094-DFH4NZ",
+    "KAN-095-F1H0K4",
     "KAN-020",
     "KAN-025",
     "KAN-024",
@@ -2332,9 +2334,29 @@
     "KAN-090-5W7X42",
     "KAN-091-YJN3AN",
     "KAN-092-NMGTAK",
-    "KAN-095-F1H0K4"
+    "KAN-093-1WZ126"
   ],
   "recent": [
+    {
+      "seq": 380,
+      "t": "2026-12-10T13:59",
+      "a": "ai",
+      "id": "KAN-093-1WZ126",
+      "op": "move",
+      "w": "QS32V6",
+      "from": "review",
+      "to": "done"
+    },
+    {
+      "seq": 379,
+      "t": "2026-12-10T00:02",
+      "a": "ai",
+      "id": "KAN-093-1WZ126",
+      "op": "move",
+      "w": "QS32V6",
+      "from": "doing",
+      "to": "review"
+    },
     {
       "seq": 378,
       "t": "2026-12-10T13:58",
@@ -2351,6 +2373,16 @@
       "reason": "GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다",
       "goal": "GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다",
       "memo": "근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다"
+    },
+    {
+      "seq": 378,
+      "t": "2026-12-09T23:19",
+      "a": "ai",
+      "id": "KAN-093-1WZ126",
+      "op": "move",
+      "w": "QS32V6",
+      "from": "backlog",
+      "to": "doing"
     },
     {
       "seq": 377,
@@ -2887,36 +2919,6 @@
       "t": "2026-11-25T15:50",
       "a": "ai",
       "id": "KAN-082.2-P4970X",
-      "op": "move",
-      "w": "9Z2X8X",
-      "from": "backlog",
-      "to": "doing"
-    },
-    {
-      "seq": 332,
-      "t": "2026-11-25T15:49",
-      "a": "ai",
-      "id": "KAN-082.1-ZFJJM6",
-      "op": "move",
-      "w": "9Z2X8X",
-      "from": "doing",
-      "to": "review"
-    },
-    {
-      "seq": 331,
-      "t": "2026-11-25T15:19",
-      "a": "ai",
-      "id": "KAN-082.1-ZFJJM6",
-      "op": "move",
-      "w": "9Z2X8X",
-      "from": "backlog",
-      "to": "doing"
-    },
-    {
-      "seq": 330,
-      "t": "2026-11-25T15:18",
-      "a": "ai",
-      "id": "KAN-082-MD50S0",
       "op": "move",
       "w": "9Z2X8X",
       "from": "backlog",

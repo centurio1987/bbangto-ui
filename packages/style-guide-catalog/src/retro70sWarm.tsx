@@ -49,6 +49,10 @@ const foundations = makeFoundations({
     primaryActive: '#963F23',
     primarySubtle: 'rgba(199,93,58,0.16)',
     primaryFg: '#000000',
+    primaryText: '#93452B',
+    error: { text: '#C3291D' },
+    success: { text: '#067745' },
+    warning: { text: '#A54E02' },
     accent: MUSTARD,
     accent2: OLIVE,
     accent3: TERRACOTTA,
@@ -77,7 +81,7 @@ const darkFoundations = makeColorway(foundations, {
     bg: '#241A10', bgElevated: '#2F2416', bgSunken: '#1A120A', overlay: 'rgba(0,0,0,0.55)',
     fg: '#F2E6CE', fgMuted: 'rgba(242,230,206,0.74)', fgSubtle: 'rgba(242,230,206,0.55)', fgInverse: '#241A10',
     border: 'rgba(242,230,206,0.24)', borderMuted: 'rgba(242,230,206,0.14)', borderStrong: 'rgba(242,230,206,0.40)', focus: '#5FD6BC',
-    primaryBase: '#E07A52', primaryHover: '#EC8A63', primaryActive: '#F29A75', primarySubtle: 'rgba(224,122,82,0.20)', primaryFg: '#241A10',
+    primaryBase: '#E07A52', primaryHover: '#EC8A63', primaryActive: '#F29A75', primarySubtle: 'rgba(224,122,82,0.20)', primaryFg: '#241A10', primaryText: '#E69271',
     accent: '#F0C05A', accent2: '#9FA85C', accent3: '#E07A52',
   }),
 });
@@ -98,7 +102,7 @@ const oliveFoundations = makeColorway(foundations, {
     bg: '#F5ECD6', bgElevated: '#FCF5E4', bgSunken: '#EADCBE', overlay: 'rgba(46,42,22,0.50)',
     fg: '#2E2A16', fgMuted: 'rgba(46,42,22,0.74)', fgSubtle: 'rgba(46,42,22,0.55)', fgInverse: '#FCF5E4',
     border: 'rgba(46,42,22,0.26)', borderMuted: 'rgba(46,42,22,0.14)', borderStrong: 'rgba(46,42,22,0.42)', focus: '#B14D2D',
-    primaryBase: OLIVE, primaryHover: '#5A6029', primaryActive: '#4A4F1F', primarySubtle: 'rgba(107,114,51,0.18)', primaryFg: '#FCF5E4',
+    primaryBase: OLIVE, primaryHover: '#5A6029', primaryActive: '#4A4F1F', primarySubtle: 'rgba(107,114,51,0.18)', primaryFg: '#FCF5E4', primaryText: '#5A602B',
     accent: MUSTARD, accent2: TERRACOTTA, accent3: OLIVE,
   }),
 });

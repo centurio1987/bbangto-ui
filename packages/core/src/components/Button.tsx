@@ -1,5 +1,5 @@
 import React from 'react';
-import { cssVar, SOLID_FILL_TOKENS } from '@centurio1987/bbangto-ui-tokens';
+import { cssVar, PAGE_TEXT_TOKENS, SOLID_FILL_TOKENS } from '@centurio1987/bbangto-ui-tokens';
 import { Spinner } from '../motion/Spinner';
 import { FOCUS_RING, useFocusVisible } from '../a11y';
 
@@ -57,12 +57,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     let boxShadow: string | undefined;
     let textShadow: string | undefined;
     let textDecoration: string | undefined;
+    let textDecorationThickness: string | undefined;
+    let hoverDecorationThickness: string | undefined;
 
     const semanticPrefix = color === 'neutral' ? 'border' : color;
     const baseColor = color === 'neutral' ? cssVar('semantic', 'border', 'strong') : cssVar('semantic', semanticPrefix, 'base');
     const hoverColor = color === 'neutral' ? cssVar('semantic', 'border', 'focus') : cssVar('semantic', semanticPrefix, 'hover');
     const activeColor = color === 'neutral' ? cssVar('semantic', 'border', 'muted') : cssVar('semantic', semanticPrefix, 'active');
-    const subtleColor = color === 'neutral' ? cssVar('semantic', 'background', 'sunken') : cssVar('semantic', semanticPrefix, 'subtle');
+
+    // 바탕을 칠하지 않고 화면 위에 글자를 쓰는 네 버튼의 글자와 마우스 올림 바탕은 대비 게이트가 재는 토큰 이름 표
+    // 그대로다 — 네 색은 화면 위 글자 토큰 `<색>.text`, neutral 은 기본 글자색이다. 테두리와 neon 빛은 그 색의 base
+    // (neutral 은 border.strong) 그대로 둔다(KAN-093). soft 는 ghost 에 마우스를 올렸을 때와 같은 짝(subtle 위 화면 위
+    // 글자)이라 같은 줄을 읽는다 — 게이트가 그 짝을 이미 잰다(KAN-093 검토 2).
+    const pageText =
+      variant === 'outline' || variant === 'ghost' || variant === 'link' || variant === 'neon'
+        ? PAGE_TEXT_TOKENS[variant][color]
+        : variant === 'soft'
+          ? PAGE_TEXT_TOKENS.ghost[color]
+          : null;
+    const pageFg = pageText ? cssVar('semantic', ...pageText.fg) : fg;
+    const pageHoverBg = pageText?.hoverBg ? cssVar('semantic', ...pageText.hoverBg) : 'transparent';
 
     if (variant === 'solid') {
       // 바탕 · 마우스 올림 바탕 · 글자는 대비 게이트가 재는 토큰 이름 표 그대로다 — 게이트가 재는 짝과 여기서 그리는
@@ -75,22 +89,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       hoverFg = fg;
     } else if (variant === 'outline') {
       bg = 'transparent';
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
       border = disabled ? cssVar('semantic', 'disabled', 'border') : baseColor;
-      hoverBg = disabled ? bg : subtleColor;
+      hoverBg = disabled ? bg : pageHoverBg;
       hoverBorder = disabled ? border : hoverColor;
-      hoverFg = disabled ? fg : hoverColor;
+      // 마우스를 올려도 글자는 그대로다 — 깔리는 바탕과 테두리로 보인다(solid 와 같은 규칙, KAN-091 · KAN-093).
+      hoverFg = fg;
     } else if (variant === 'ghost') {
       bg = 'transparent';
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
-      hoverBg = disabled ? bg : subtleColor;
-      hoverFg = disabled ? fg : hoverColor;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
+      hoverBg = disabled ? bg : pageHoverBg;
+      hoverFg = fg;
     } else if (variant === 'soft') {
-      // Subtle background + colored foreground, reusing existing tokens.
-      bg = disabled ? cssVar('semantic', 'disabled', 'background') : subtleColor;
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
-      hoverBg = disabled ? bg : subtleColor;
-      hoverFg = disabled ? fg : hoverColor;
+      // subtle 바탕 위 화면 위 글자다(neutral 은 background.sunken 위 기본 글자색). 고치기 전에는 subtle 위 base 글자라
+      // 1160칸 가운데 836칸이 4.5 아래였다. 마우스를 올려도 글자는 그대로고 그 색 base 테두리로 보인다 — hover 글자색은
+      // subtle 위에서 415칸이 4.5 아래다(KAN-093 검토 2).
+      bg = disabled ? cssVar('semantic', 'disabled', 'background') : pageHoverBg;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
+      hoverBg = bg;
+      hoverBorder = disabled ? border : baseColor;
+      hoverFg = fg;
     } else if (variant === 'gradient') {
       // Multi-stop linear gradient fill (no visible border) with optional
       // elevation. A flat solid/soft fill cannot express this chrome, so the
@@ -111,15 +129,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       // Inline-link skeleton: no fill, no border, underlined text-color only.
       // Unlike ghost (which fills on hover), the chrome is the underline.
       bg = 'transparent';
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
       textDecoration = 'underline';
+      // 마우스를 올리면 글자색 대신 밑줄이 굵어진다(1px → 2px, KAN-093).
+      textDecorationThickness = '1px';
+      hoverDecorationThickness = disabled ? textDecorationThickness : '2px';
       hoverBg = 'transparent';
-      hoverFg = disabled ? fg : hoverColor;
+      hoverFg = fg;
     } else if (variant === 'neon') {
       // Transparent fill + saturated border + multi-spread outer glow and a
       // text-shadow glow. Pure CSS elevation that outline's flat border lacks.
       bg = 'transparent';
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
       border = disabled ? cssVar('semantic', 'disabled', 'border') : baseColor;
       boxShadow = disabled
         ? undefined
@@ -127,7 +148,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       textShadow = disabled ? undefined : `0 0 8px ${baseColor}`;
       hoverBg = 'transparent';
       hoverBorder = disabled ? border : hoverColor;
-      hoverFg = disabled ? fg : hoverColor;
+      hoverFg = fg;
     }
 
     // Determine sizes
@@ -150,6 +171,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       boxShadow,
       textShadow,
       textDecoration,
+      textDecorationThickness,
       color: fg,
       border: `1px solid ${border}`,
       borderRadius: shape === 'pill' ? cssVar('radius', 'full') : cssVar('radius', 'md'),
@@ -178,6 +200,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             e.currentTarget.style.backgroundColor = hoverBg;
             e.currentTarget.style.borderColor = hoverBorder;
             e.currentTarget.style.color = hoverFg;
+            if (hoverDecorationThickness) e.currentTarget.style.textDecorationThickness = hoverDecorationThickness;
           }
         }}
         onMouseLeave={(e) => {
@@ -185,6 +208,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             e.currentTarget.style.backgroundColor = bg;
             e.currentTarget.style.borderColor = border;
             e.currentTarget.style.color = fg;
+            if (textDecorationThickness) e.currentTarget.style.textDecorationThickness = textDecorationThickness;
           }
         }}
         {...props}

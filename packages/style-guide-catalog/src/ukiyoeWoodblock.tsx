@@ -80,7 +80,7 @@ const nightFoundations = makeColorway(foundations, {
     fg: '#F4EFE3', fgMuted: '#D8CFBC', fgSubtle: '#A89B82', fgInverse: '#1F1B16',
     border: '#C9BFA8', borderMuted: '#4A4135', borderStrong: '#F4EFE3', focus: '#8FA6D6',
     primaryBase: '#7C93C4', primaryHover: '#93A7D2', primaryActive: '#A9B9DC',
-    primarySubtle: '#2C3A5A', primaryFg: '#15120E',
+    primarySubtle: '#2C3A5A', primaryFg: '#15120E', primaryText: '#91A4CD',
     accent: '#D9736A', accent2: '#9FB072', accent3: '#D9AE5E',
   }),
 });

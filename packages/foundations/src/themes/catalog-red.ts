@@ -53,6 +53,7 @@ export const catalogRedFoundation: BbangtoFoundation = {
       active: '#007DB8',
       subtle: '#007DB822',
       foreground: '#ffffff',
+      text: '#006EA2',
     },
     error: {
       base: '#DC2626',
@@ -60,6 +61,7 @@ export const catalogRedFoundation: BbangtoFoundation = {
       active: '#991B1B',
       subtle: '#FEE2E2',
       foreground: '#ffffff',
+      text: '#CA2323',
     },
     success: {
       base: '#12863D',
@@ -67,6 +69,7 @@ export const catalogRedFoundation: BbangtoFoundation = {
       active: '#166534',
       subtle: '#DCFCE7',
       foreground: '#ffffff',
+      text: '#11813B',
     },
     warning: {
       base: '#B26205',
@@ -74,6 +77,7 @@ export const catalogRedFoundation: BbangtoFoundation = {
       active: '#92400E',
       subtle: '#FEF3C7',
       foreground: '#FFFFFF',
+      text: '#A75C05',
     },
     disabled: {
       background: '#F5F5F5',

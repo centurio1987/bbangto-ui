@@ -764,7 +764,24 @@ pnpm add @centurio1987/bbangto-ui-core @centurio1987/bbangto-ui-style-guide-cata
 
    흰 바탕에 흰 글자를 두면 1.00:1이라 `{ color: 'primary', state: 'rest', reason: 'below-threshold' }`가 나오고, 색을 못 읽으면 통과가 아니라 `unparseable`이 나옵니다. neutral은 따로 토큰을 두지 않고 기본 글자색 바탕 위에 반전 글자색을 씁니다. 마우스를 올리면 바탕이 흐린 글자색으로 바뀌어요. 그래서 `foreground.base`·`foreground.muted`가 `foreground.inverse`와 4.5 이상 떨어져 있어야 합니다.
 
-   고칠 때는 primary와 상태색의 방향이 다릅니다. primary는 브랜드 색이라 바탕을 두고 글자를 바꿉니다. 기본 글자색과 반전 글자색 가운데 바탕과 대비가 큰 쪽을 쓰고, 둘 다 모자라면 검정이나 흰색을 씁니다. 상태색은 글자를 반전 글자색으로 두고 바탕을 글자에서 먼 쪽으로 옮겨요. 반전 글자색은 화면 바탕과 가까운 색이라, 이렇게 옮긴 바탕은 outline·ghost 버튼처럼 그 색을 화면 위 글자로 쓰는 자리에서도 잘 읽힙니다. 마우스 올림 바탕을 옮길 때는 바탕과 붙지 않게 조금 더 옮겨, 마우스를 올렸을 때 바뀌는 것이 보이게 합니다. foundation을 새로 만들 때는 `packages/foundations/src/solidFillContrast.test.ts`가, 기본 셋 세 벌은 Storybook `Button`의 「Solid Text Contrast」가 브라우저에 그린 색으로 같은 기준을 잽니다.
+   고칠 때는 primary와 상태색의 방향이 다릅니다. primary는 브랜드 색이라 바탕을 두고 글자를 바꿉니다. 기본 글자색과 반전 글자색 가운데 바탕과 대비가 큰 쪽을 쓰고, 둘 다 모자라면 검정이나 흰색을 씁니다. 상태색은 글자를 반전 글자색으로 두고 바탕을 글자에서 먼 쪽으로 옮겨요. 반전 글자색은 화면 바탕과 가까운 색이라, 이렇게 옮긴 바탕은 화면 위에서도 대비가 오릅니다(화면 위 글자는 아래 `text` 토큰이 따로 맡습니다). 마우스 올림 바탕을 옮길 때는 바탕과 붙지 않게 조금 더 옮겨, 마우스를 올렸을 때 바뀌는 것이 보이게 합니다. foundation을 새로 만들 때는 `packages/foundations/src/solidFillContrast.test.ts`가, 기본 셋 세 벌은 Storybook `Button`의 「Solid Text Contrast」가 브라우저에 그린 색으로 같은 기준을 잽니다.
+
+   outline · ghost · link · neon 버튼의 글자도 같은 자리에서 잽니다. 이 네 변형은 바탕을 칠하지 않고 글자를 화면 위에 바로 올리니, 글자가 화면 바탕과 카드 바탕(`background.elevated`, 반투명이면 화면 바탕 위에 겹쳐서) 위에서 4.5:1 이상이어야 합니다. outline · ghost 는 마우스를 올리면 그 색의 `subtle`이 깔리므로 그 위에서도 잽니다. link · neon 은 마우스를 올려도 바탕이 그대로라 쉴 때만 잽니다. 이쪽도 `contrastIntent` 선언과 상관없이 모든 색 스킴을 봅니다.
+
+   이 글자는 새 토큰 `text`(primary · error · success · warning 묶음)가 맡습니다. `base`는 solid 버튼의 바탕이라 브랜드 색 그대로 두고, 화면 위에서 대비가 모자랄 때만 `text`를 따로 둡니다. `text`가 없으면 CSS 변수 `--bbangto-semantic-<색>-text`가 `base` 값으로 채워지니, 이미 통과하는 색 스킴은 손댈 것이 없어요. `mergeFoundation`으로 `base`만 덮어쓰면 옛 `text`는 지워지고 새 `base`로 채워집니다. 어느 토큰끼리 재는지는 `PAGE_TEXT_TOKENS` 한 표에 있고 `Button`도 같은 표를 읽습니다. soft 버튼은 `subtle` 바탕 위에 `text`를 쓰는데, ghost 에 마우스를 올렸을 때와 같은 짝이라 `PAGE_TEXT_TOKENS.ghost` 줄을 그대로 읽고 게이트도 따로 잴 것이 없어요.
+
+   ```ts
+   import { auditPageTextContrast } from '@centurio1987/bbangto-ui-style-guide-catalog';
+   import { pageTextContrast, PAGE_TEXT_CONTRAST_MIN, PAGE_TEXT_TOKENS } from '@centurio1987/bbangto-ui-tokens';
+
+   PAGE_TEXT_CONTRAST_MIN;                                         // 4.5
+   PAGE_TEXT_TOKENS.ghost.error;                                   // { fg: ['error', 'text'], hoverBg: ['error', 'subtle'] }
+   PAGE_TEXT_TOKENS.link.neutral;                                  // { fg: ['foreground', 'base'], hoverBg: null }
+   auditPageTextContrast([coastalGridStyleGuide]);                 // [] 이면 통과
+   pageTextContrast(coastalGridStyleGuide.foundations.semantic);   // { variant, color, state, surface, bg, fg, ratio } 예순 줄
+   ```
+
+   고칠 때는 `base`를 화면에서 먼 쪽(밝은 화면이면 검정, 어두운 화면이면 흰색)으로 조금씩 옮긴 색을 `text`에 둡니다. 통과하는 첫 자리에서 멈추면 브랜드 색조가 남아요. 스타일 가이드에서 `makeSemantic`을 쓰면 primary 는 `primaryText`로 넣습니다. 상태색은 화면 밝기에 따라 `subtle`과 `text` 기본값이 두 벌로 나뉘어 들어가고, 어두운 화면에서는 `subtle`도 짙은 색이 됩니다. 어두운 화면의 `subtle`이 중간 밝기면 그 위에서 4.5 를 넘기려고 `text`가 거의 흰색이 되니, 화면 바탕 쪽의 짙은 색으로 둡니다(기본 셋 dark 는 화면 바탕에 `base`를 30% 섞은 색입니다). 상태색의 `base`나 `subtle`을 파일에서 덮어쓰면 `text` 기본값이 빠지니 그때는 `text`도 함께 적습니다. foundation을 새로 만들 때는 `packages/foundations/src/pageTextContrast.test.ts`가, 기본 셋 세 벌은 Storybook `Button`의 「Page Text Contrast」가 같은 기준을 잽니다.
 
    ```bash
    pnpm --filter @centurio1987/bbangto-ui-style-guide-catalog test

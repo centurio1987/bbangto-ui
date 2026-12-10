@@ -14,6 +14,12 @@ import {
   solidFillContrast,
   SOLID_FILL_CONTRAST_MIN,
   SOLID_FILL_TOKENS,
+  pageTextContrast,
+  PAGE_TEXT_CONTRAST_MIN,
+  PAGE_TEXT_TOKENS,
+  foundationToStyleObject,
+  foundationToCSSString,
+  mergeFoundation,
   type SemanticColors,
 } from '@centurio1987/bbangto-ui-tokens';
 import { darkFoundation, highContrastFoundation, lightFoundation } from '@centurio1987/bbangto-ui-core';
@@ -24,6 +30,7 @@ import {
   auditFocusContrast,
   auditMotifFocusContrast,
   auditSolidFillContrast,
+  auditPageTextContrast,
   motifFocusDecls,
   CONTRAST_THRESHOLDS,
   type AuditableEntry,
@@ -438,6 +445,268 @@ describe('auditSolidFillContrast — 실 카탈로그 게이트', () => {
   });
 });
 
+// ── 화면 위 글자 대비 — outline · ghost · link · neon (KAN-093) ────────────────────
+
+type TextSwatch = { base: string; hover: string; subtle: string; foreground: string; text?: string };
+
+/** 다섯 색 모두 흰 화면과 카드 위 글자로 4.5 를 넘는 semantic 에서 고를 칸만 바꾼다. */
+function pageSemantic(over: {
+  primary?: Partial<TextSwatch>;
+  error?: Partial<TextSwatch>;
+  success?: Partial<TextSwatch>;
+  warning?: Partial<TextSwatch>;
+  background?: Partial<{ base: string; elevated: string; sunken: string }>;
+  foreground?: Partial<{ base: string }>;
+} = {}): SemanticColors {
+  const pass: TextSwatch = { base: '#1D4ED8', hover: '#1E40AF', subtle: '#EFF6FF', foreground: '#FFFFFF' };
+  return {
+    primary: { ...pass, ...over.primary },
+    error: { ...pass, ...over.error },
+    success: { ...pass, ...over.success },
+    warning: { ...pass, ...over.warning },
+    background: { base: '#FFFFFF', elevated: '#FFFFFF', sunken: '#F3F4F6', overlay: 'rgba(0,0,0,0.5)', ...over.background },
+    foreground: { base: '#111111', muted: '#333333', subtle: '#666666', inverse: '#FFFFFF', ...over.foreground },
+    border: { base: '#E5E7EB', muted: '#F3F4F6', strong: '#D1D5DB', focus: '#1D4ED8' },
+  } as unknown as SemanticColors;
+}
+
+const pick = (
+  rows: ReturnType<typeof pageTextContrast>,
+  variant: string,
+  color: string,
+  state: 'rest' | 'hover',
+  surface: 'base' | 'elevated' = 'base',
+) => rows.find((r) => r.variant === variant && r.color === color && r.state === state && r.surface === surface)!;
+
+describe('pageTextContrast (tokens)', () => {
+  it('하한은 solid 와 같은 4.5:1', () => {
+    expect(PAGE_TEXT_CONTRAST_MIN).toBe(4.5);
+  });
+
+  it('토큰 이름 표 — 네 색은 화면 위 글자 text, neutral 은 기본 글자색. outline · ghost 만 마우스 올림 바탕이 있다', () => {
+    for (const v of ['outline', 'ghost'] as const) {
+      for (const c of ['primary', 'error', 'success', 'warning'] as const) {
+        expect(PAGE_TEXT_TOKENS[v][c]).toEqual({ fg: [c, 'text'], hoverBg: [c, 'subtle'] });
+      }
+      expect(PAGE_TEXT_TOKENS[v].neutral).toEqual({ fg: ['foreground', 'base'], hoverBg: ['background', 'sunken'] });
+    }
+    for (const v of ['link', 'neon'] as const) {
+      for (const c of ['primary', 'error', 'success', 'warning'] as const) {
+        expect(PAGE_TEXT_TOKENS[v][c]).toEqual({ fg: [c, 'text'], hoverBg: null });
+      }
+      expect(PAGE_TEXT_TOKENS[v].neutral).toEqual({ fg: ['foreground', 'base'], hoverBg: null });
+    }
+  });
+
+  it('줄 수 — outline · ghost 는 쉴 때 · 마우스 올림, link · neon 은 쉴 때만, 모두 화면 바탕과 카드 바탕에서', () => {
+    const rows = pageTextContrast(pageSemantic());
+    // (outline·ghost 5색 × 2상태 + link·neon 5색 × 1상태) × 2바탕
+    expect(rows).toHaveLength((2 * 5 * 2 + 2 * 5) * 2);
+    expect(rows.filter((r) => r.variant === 'link' && r.state === 'hover')).toEqual([]);
+  });
+
+  it('흰 화면 위 흰 글자는 1.00 으로 잡힌다', () => {
+    const rows = pageTextContrast(pageSemantic({ primary: { text: '#FFFFFF' } }));
+    expect(pick(rows, 'outline', 'primary', 'rest').ratio).toBeCloseTo(1, 5);
+    expect(pick(rows, 'link', 'primary', 'rest').ratio).toBeCloseTo(1, 5);
+  });
+
+  it('text 가 없으면 base 를 잰다', () => {
+    const rows = pageTextContrast(pageSemantic({ warning: { base: '#FDE68A' } }));
+    expect(pick(rows, 'ghost', 'warning', 'rest').fg).toBe('#FDE68A');
+    expect(pick(rows, 'ghost', 'warning', 'rest').ratio!).toBeLessThan(PAGE_TEXT_CONTRAST_MIN);
+  });
+
+  it('text 가 있으면 base 가 아니라 text 를 잰다', () => {
+    const rows = pageTextContrast(pageSemantic({ warning: { base: '#FDE68A', text: '#92400E' } }));
+    expect(pick(rows, 'ghost', 'warning', 'rest')).toMatchObject({ fg: '#92400E' });
+    expect(pick(rows, 'ghost', 'warning', 'rest').ratio!).toBeGreaterThanOrEqual(PAGE_TEXT_CONTRAST_MIN);
+  });
+
+  it('어두운 화면에서 통과하는 밝은 글자가 밝은 subtle 위 마우스 올림에서 걸린다', () => {
+    const rows = pageTextContrast(
+      pageSemantic({
+        background: { base: '#111111', elevated: '#1F1F1F', sunken: '#000000' },
+        foreground: { base: '#F5F5F5' },
+        error: { text: '#FCA5A5', subtle: '#FEE4E2' },
+      }),
+    );
+    expect(pick(rows, 'outline', 'error', 'rest').ratio!).toBeGreaterThanOrEqual(PAGE_TEXT_CONTRAST_MIN);
+    const hover = pick(rows, 'outline', 'error', 'hover');
+    expect(hover).toMatchObject({ fg: '#FCA5A5', bg: '#FEE4E2' });
+    expect(hover.ratio!).toBeLessThan(PAGE_TEXT_CONTRAST_MIN);
+  });
+
+  it('마우스 올림 바탕이 반투명이면 그 화면 바탕 위에 합성해 잰다', () => {
+    const rows = pageTextContrast(pageSemantic({ primary: { text: '#1D4ED8', subtle: 'rgba(29,78,216,0.12)' } }));
+    const expected = contrastRatio('#1D4ED8', compositeOver(parseColor('rgba(29,78,216,0.12)')!, parseColor('#FFFFFF')!))!;
+    expect(pick(rows, 'outline', 'primary', 'hover').ratio).toBeCloseTo(expected, 5);
+  });
+
+  it('neutral 은 기본 글자색을 화면 바탕과 background.sunken 위에서 잰다', () => {
+    const rows = pageTextContrast(pageSemantic({ background: { sunken: '#111111' } }));
+    expect(pick(rows, 'outline', 'neutral', 'rest')).toMatchObject({ fg: '#111111', bg: '#FFFFFF' });
+    expect(pick(rows, 'ghost', 'neutral', 'hover')).toMatchObject({ fg: '#111111', bg: '#111111' });
+    expect(pick(rows, 'ghost', 'neutral', 'hover').ratio).toBeCloseTo(1, 5);
+  });
+
+  it('카드 바탕(elevated)도 잰다 — 화면 바탕은 통과해도 카드 바탕에서 걸린다', () => {
+    const rows = pageTextContrast(pageSemantic({ background: { elevated: '#1D4ED8' }, primary: { text: '#1D4ED8' } }));
+    expect(pick(rows, 'link', 'primary', 'rest', 'base').ratio!).toBeGreaterThanOrEqual(PAGE_TEXT_CONTRAST_MIN);
+    expect(pick(rows, 'link', 'primary', 'rest', 'elevated').ratio).toBeCloseTo(1, 5);
+  });
+
+  it('반투명 카드 바탕은 흰색이 아니라 화면 바탕 위에 합성한다', () => {
+    const rows = pageTextContrast(
+      pageSemantic({ background: { base: '#000000', elevated: 'rgba(255,255,255,0.08)' }, primary: { text: '#93C5FD' } }),
+    );
+    const card = compositeOver(parseColor('rgba(255,255,255,0.08)')!, parseColor('#000000')!);
+    expect(pick(rows, 'link', 'primary', 'rest', 'elevated').ratio).toBeCloseTo(contrastRatio('#93C5FD', card)!, 5);
+  });
+
+  it('색을 못 읽으면 통과가 아니라 null(측정 불가)', () => {
+    const rows = pageTextContrast(pageSemantic({ success: { text: 'var(--brand)' }, error: { subtle: 'currentColor' } }));
+    expect(pick(rows, 'outline', 'success', 'rest').ratio).toBeNull();
+    expect(pick(rows, 'outline', 'error', 'rest').ratio).not.toBeNull();
+    expect(pick(rows, 'outline', 'error', 'hover').ratio).toBeNull();
+  });
+});
+
+describe('화면 위 글자 토큰의 CSS 변수 (tokens)', () => {
+  const textVars = (vars: Record<string, string>) =>
+    Object.fromEntries(Object.entries(vars).filter(([k]) => /^--bbangto-semantic-[a-z]+-text$/.test(k)));
+
+  it('text 가 없으면 네 색 모두 base 값으로 --bbangto-semantic-<색>-text 를 낸다', () => {
+    const vars = foundationToStyleObject(lightFoundation);
+    for (const c of ['primary', 'error', 'success', 'warning'] as const) {
+      const sem = lightFoundation.semantic[c] as { base: string; text?: string };
+      expect(vars[`--bbangto-semantic-${c}-text`]).toBe(sem.text ?? sem.base);
+    }
+    expect(Object.keys(textVars(vars)).sort()).toEqual([
+      '--bbangto-semantic-error-text',
+      '--bbangto-semantic-primary-text',
+      '--bbangto-semantic-success-text',
+      '--bbangto-semantic-warning-text',
+    ]);
+  });
+
+  it('text 가 있으면 그 값을 낸다', () => {
+    const f = { ...lightFoundation, semantic: { ...lightFoundation.semantic, primary: { ...lightFoundation.semantic.primary, text: '#123456' } } };
+    expect(foundationToStyleObject(f)['--bbangto-semantic-primary-text']).toBe('#123456');
+  });
+
+  it('정적 CSS 문자열도 같은 변수를 낸다', () => {
+    const css = foundationToCSSString(lightFoundation);
+    for (const c of ['primary', 'error', 'success', 'warning'] as const) {
+      expect(css).toContain(`--bbangto-semantic-${c}-text: `);
+    }
+  });
+
+  it('일반 함수 flattenToCSSVars 는 채우지 않는다(시각화 토큰이 함께 쓴다)', () => {
+    const plain = { semantic: { primary: { base: '#000000' } } };
+    expect(flattenToCSSVars(plain)).toEqual({ '--bbangto-semantic-primary-base': '#000000' });
+  });
+
+  it('덮어쓰기로 base 만 바꾸면 text 도 그 base 를 따른다 — 바탕 foundation 의 text 가 남지 않는다', () => {
+    const baseF = { ...lightFoundation, semantic: { ...lightFoundation.semantic, primary: { ...lightFoundation.semantic.primary, text: '#123456' } } };
+    const merged = mergeFoundation(baseF, { semantic: { primary: { base: '#FF0000' } } });
+    expect(foundationToStyleObject(merged)['--bbangto-semantic-primary-text']).toBe('#FF0000');
+    const both = mergeFoundation(baseF, { semantic: { primary: { base: '#FF0000', text: '#AA0000' } } });
+    expect(foundationToStyleObject(both)['--bbangto-semantic-primary-text']).toBe('#AA0000');
+    const other = mergeFoundation(baseF, { semantic: { primary: { hover: '#00FF00' } } });
+    expect(foundationToStyleObject(other)['--bbangto-semantic-primary-text']).toBe('#123456');
+  });
+});
+
+/** 화면 위 글자 미달 목록을 고칠 사람이 바로 읽는 한 줄씩으로. 같은 짝이 여러 버튼에서 걸리면 버튼 이름을 한 줄에 모은다. */
+function describePageText(v: ReturnType<typeof auditPageTextContrast>): string[] {
+  const where = { base: '화면', elevated: '카드' } as const;
+  const lines = new Map<string, string[]>();
+  for (const x of v) {
+    const key = `${x.name}/${x.presetKey}: ${x.color} ${x.state} ${where[x.surface]} 글자 ${x.fg} / 바탕 ${x.bg} — ${x.measured ?? '측정 불가'}:1`;
+    lines.set(key, [...(lines.get(key) ?? []), x.variant]);
+  }
+  return [...lines].map(([key, variants]) => `${variants.join('·')} ${key}`);
+}
+
+describe('auditPageTextContrast — 미달 감지 (fixture)', () => {
+  it('(a) 흰 화면 위 흰 글자 → 네 버튼 · 두 바탕에서 below-threshold', () => {
+    const v = auditPageTextContrast([solidEntry('x', pageSemantic({ primary: { text: '#FFFFFF' } }))]);
+    expect(v.filter((x) => x.state === 'rest').map((x) => `${x.variant} ${x.surface}`)).toEqual([
+      'outline base', 'outline elevated', 'ghost base', 'ghost elevated', 'link base', 'link elevated', 'neon base', 'neon elevated',
+    ]);
+    expect(v[0]).toMatchObject({ name: 'x', presetKey: 'default', color: 'primary', reason: 'below-threshold', required: 4.5, measured: 1 });
+  });
+
+  it('(b) 모든 짝이 짙으면 위반 없음', () => {
+    expect(auditPageTextContrast([solidEntry('x', pageSemantic())])).toEqual([]);
+  });
+
+  it('(c) 색을 못 읽으면 조용히 통과하지 않고 unparseable', () => {
+    const v = auditPageTextContrast([solidEntry('x', pageSemantic({ error: { subtle: 'var(--danger-soft)' } }))]);
+    expect(v.map((x) => `${x.variant} ${x.color} ${x.state} ${x.surface} ${x.reason}`)).toEqual([
+      'outline error hover base unparseable', 'outline error hover elevated unparseable',
+      'ghost error hover base unparseable', 'ghost error hover elevated unparseable',
+    ]);
+  });
+
+  it('(d) 색 스킴(foundationPreset)마다 따로 잰다', () => {
+    const v = auditPageTextContrast([
+      solidEntry('sg', pageSemantic(), [
+        { key: 'light', semantic: pageSemantic() },
+        { key: 'dark', semantic: pageSemantic({ background: { base: '#111111', elevated: '#1F1F1F' } }) },
+      ]),
+    ]);
+    expect(new Set(v.map((x) => x.presetKey))).toEqual(new Set(['dark']));
+  });
+
+  it('(e) contrastIntent 선언과 무관하게 본다(low 도 감사 대상)', () => {
+    const e = { ...solidEntry('x', pageSemantic({ warning: { base: '#FDE68A' } })), meta: { accessibility: { contrastIntent: 'low' } } };
+    expect(auditPageTextContrast([e as AuditableEntry]).length).toBeGreaterThan(0);
+  });
+});
+
+describe('auditPageTextContrast — 실 카탈로그 게이트', () => {
+  it('모든 style guide 색 스킴에서 outline · ghost · link · neon 다섯 색이 화면 · 카드 바탕과 마우스 올림 바탕 위에서 4.5 이상이다', () => {
+    const violations = auditPageTextContrast(styleGuideCatalog);
+    expect(violations, describePageText(violations).join('\n')).toEqual([]);
+  });
+
+  it('core base foundation 3종(light·dark·high-contrast)도 4.5 이상이다', () => {
+    const base: AuditableEntry[] = [
+      { name: 'core-light', foundations: lightFoundation },
+      { name: 'core-dark', foundations: darkFoundation },
+      { name: 'core-high-contrast', foundations: highContrastFoundation },
+    ];
+    const violations = auditPageTextContrast(base);
+    expect(violations, describePageText(violations).join('\n')).toEqual([]);
+  });
+});
+
+/**
+ * KAN-093 검토 1 — core dark 의 상태색 subtle 은 화면 바탕 쪽(화면 바탕에 base 30%)이라, 그 위에서도 4.5 를 넘기는 화면 위
+ * 글자가 base 에서 흰색 쪽으로 10% 넘게 옮겨지지 않는다. 고치기 전에는 subtle 이 중간 밝기(error #A84B4B · warning #8A6313)라
+ * 글자를 error 74% · warning 62% · success 42% 옮겨 빨강 · 주황 · 초록 느낌이 거의 남지 않았다.
+ */
+describe('core dark 상태색 — 화면 위 글자가 base 가까이 남는다', () => {
+  const sem = darkFoundation.semantic as unknown as Record<string, { base: string; subtle: string; text?: string }>;
+
+  it.each(['error', 'success', 'warning'])('%s 글자는 base 를 흰색 쪽으로 10% 섞은 색(16진수 반올림)보다 밝지 않다', (c) => {
+    const b = parseColor(sem[c].base)!;
+    const t = parseColor(sem[c].text ?? sem[c].base)!;
+    for (const k of ['r', 'g', 'b'] as const) {
+      expect(t[k], `${c} ${k}`).toBeLessThanOrEqual(Math.round(b[k] + 0.1 * (255 - b[k])));
+    }
+  });
+
+  it.each(['error', 'success', 'warning'])('%s subtle 은 화면 바탕 · 카드 바탕과 1.05 이상 떨어진다 — 마우스 올림이 보인다', (c) => {
+    const bg = darkFoundation.semantic.background;
+    for (const ground of [bg.base, bg.elevated]) {
+      expect(contrastRatio(sem[c].subtle, ground)!).toBeGreaterThanOrEqual(1.05);
+    }
+  });
+});
+
 // ── 없는 semantic 변수 (KAN-060 검토 항목 3 → KAN-065 에서 모든 줄로) ───────────
 
 /**
@@ -461,8 +730,8 @@ function undefinedSemanticVars(
   return out;
 }
 
-/** 모든 foundation 이 같은 semantic 구조라 변수 이름은 하나만 펼쳐도 같다. */
-const definedVars = new Set(Object.keys(flattenToCSSVars(lightFoundation as unknown as Record<string, unknown>)));
+/** 모든 foundation 이 같은 semantic 구조라 변수 이름은 하나만 펼쳐도 같다. Provider 가 내는 그대로 펼친다(`text` 를 채운다, KAN-093). */
+const definedVars = new Set(Object.keys(foundationToStyleObject(lightFoundation)));
 
 describe('없는 semantic 변수 — fixture', () => {
   const run = (text: string) => undefinedSemanticVars([{ path: 'x.tsx', text }], definedVars);

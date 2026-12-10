@@ -55,6 +55,7 @@ const foundations = makeFoundations({
     primaryActive: '#1238C0',
     primarySubtle: '#1A2240',
     primaryFg: '#FFFFFF',
+    primaryText: '#5F82FF',
     accent: COBALT,
     accent2: '#3FCF6A',
     accent3: '#FF4D4D',
@@ -85,7 +86,7 @@ const arcadePaperFoundations = makeColorway(foundations, {
     fg: '#1A1710', fgMuted: '#4A4535', fgSubtle: '#7A7460', fgInverse: '#F4F1E8',
     border: '#C7BFA8', borderMuted: '#DED7C4', borderStrong: '#8A836B', focus: '#FB494A',
     primaryBase: COBALT, primaryHover: '#1A47E6', primaryActive: '#1238C0',
-    primarySubtle: '#D6DEFF', primaryFg: '#FFFFFF',
+    primarySubtle: '#D6DEFF', primaryFg: '#FFFFFF', primaryText: '#2952E6',
     accent: COBALT, accent2: '#2E9E52', accent3: '#E23B3B',
   }),
 });

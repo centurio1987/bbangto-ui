@@ -35,7 +35,14 @@ export type {
   FoundationAccessibility,
 } from './foundationMeta';
 
-export { flattenToCSSVars, foundationToCSSString, foundationToStyleObject, cssVar } from './contract';
+export {
+  flattenToCSSVars,
+  foundationToCSSString,
+  foundationToStyleObject,
+  cssVar,
+  withTextTokens,
+  TEXT_TOKEN_COLORS,
+} from './contract';
 export {
   parseColor,
   extractColors,
@@ -51,6 +58,10 @@ export {
   SOLID_FILL_TOKENS,
   SOLID_FILL_COLORS,
   solidFillContrast,
+  PAGE_TEXT_CONTRAST_MIN,
+  PAGE_TEXT_VARIANTS,
+  PAGE_TEXT_TOKENS,
+  pageTextContrast,
 } from './contrast';
 export type {
   RGBA,
@@ -60,6 +71,9 @@ export type {
   SemanticTokenPath,
   SolidFillTokens,
   SolidFillContrast,
+  PageTextVariant,
+  PageTextTokens,
+  PageTextContrast,
 } from './contrast';
 export { mergeFoundation } from './utils';
 export { breakpoints, up, down } from './breakpoints';

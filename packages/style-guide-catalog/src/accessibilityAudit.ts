@@ -18,11 +18,19 @@ import {
   FOCUS_CONTRAST_MIN,
   focusContrast,
   surfaceColors,
-  flattenToCSSVars,
+  foundationToStyleObject,
   solidFillContrast,
   SOLID_FILL_CONTRAST_MIN,
+  pageTextContrast,
+  PAGE_TEXT_CONTRAST_MIN,
 } from '@centurio1987/bbangto-ui-tokens';
-import type { BbangtoFoundation, FoundationPreset, SolidFillColor, StyleGuideMeta } from '@centurio1987/bbangto-ui-tokens';
+import type {
+  BbangtoFoundation,
+  FoundationPreset,
+  PageTextVariant,
+  SolidFillColor,
+  StyleGuideMeta,
+} from '@centurio1987/bbangto-ui-tokens';
 
 /** contrastIntent → 본문 텍스트 WCAG 대비 하한. tokens/contrast.ts로 승격(UI/viz 공유), 하위호환 re-export. */
 export { CONTRAST_THRESHOLDS };
@@ -177,6 +185,51 @@ export function auditSolidFillContrast(catalog: readonly AuditableEntry[]): Soli
   return out;
 }
 
+// ── 화면 위 글자 대비 — outline · ghost · link · neon (KAN-093) ───────────────────
+
+/** 화면 위 글자 대비 미달 1건. `measured:null` 은 글자나 바탕 색을 못 읽은 것이다. */
+export interface PageTextViolation {
+  readonly name: string;
+  readonly presetKey: string;
+  readonly variant: PageTextVariant;
+  readonly color: SolidFillColor;
+  readonly state: 'rest' | 'hover';
+  /** 버튼이 놓인 바탕 — 화면 바탕 · 카드 바탕. */
+  readonly surface: 'base' | 'elevated';
+  readonly bg: string;
+  readonly fg: string;
+  readonly required: number;
+  readonly measured: number | null;
+  readonly reason: 'below-threshold' | 'unparseable';
+}
+
+/**
+ * 화면 위 글자 대비 감사 — 모든 색 스킴(foundationPreset)에서 outline · ghost · link · neon 다섯 색의 글자가 화면 바탕 ·
+ * 카드 바탕과, outline · ghost 가 마우스를 올렸을 때 그 위에 깔리는 바탕과 4.5:1(WCAG 1.4.3 본문 글자 AA) 이상인지 본다.
+ * 짝은 tokens 의 `PAGE_TEXT_TOKENS` 이고 Button 의 네 버튼도 같은 표를 읽는다. `contrastIntent` 선언과 무관하게 전부
+ * 본다. 색을 못 읽으면 통과로 두지 않고 `unparseable` 이다. 빈 배열 = 미달 없음.
+ */
+export function auditPageTextContrast(catalog: readonly AuditableEntry[]): PageTextViolation[] {
+  const out: PageTextViolation[] = [];
+  for (const sg of catalog) {
+    const presets: readonly { key: string; foundations: BbangtoFoundation }[] =
+      sg.foundationPresets?.length
+        ? sg.foundationPresets
+        : [{ key: 'default', foundations: sg.foundations }];
+    for (const p of presets) {
+      for (const r of pageTextContrast(p.foundations.semantic)) {
+        const base = {
+          name: sg.name, presetKey: p.key, variant: r.variant, color: r.color, state: r.state, surface: r.surface,
+          bg: r.bg, fg: r.fg, required: PAGE_TEXT_CONTRAST_MIN,
+        };
+        if (r.ratio == null) out.push({ ...base, measured: null, reason: 'unparseable' });
+        else if (r.ratio + 1e-6 < PAGE_TEXT_CONTRAST_MIN) out.push({ ...base, measured: round(r.ratio), reason: 'below-threshold' });
+      }
+    }
+  }
+  return out;
+}
+
 // ── 모티프 포커스 테두리 (KAN-065) ──────────────────────────────────────────────
 
 /** 모티프 CSS 에서 꺼낸 포커스 선언 하나 — 선택자에 `:focus` 가 든 규칙의 테두리·고리 선언. */
@@ -277,7 +330,8 @@ export function auditMotifFocusContrast(entries: readonly MotifAuditEntry[]): Mo
         : [{ key: 'default', foundations: sg.foundations, extendedFoundations: sg.extendedFoundations }];
     for (const p of presets) {
       const vars = {
-        ...flattenToCSSVars(p.foundations as unknown as Record<string, unknown>),
+        // Provider 가 내는 변수 그대로 — 화면 위 글자 토큰 `text` 를 채운 값까지(KAN-093).
+        ...foundationToStyleObject(p.foundations),
         ...(p.extendedFoundations ?? {}),
       };
       const surfaces = surfaceColors(p.foundations.semantic.background);

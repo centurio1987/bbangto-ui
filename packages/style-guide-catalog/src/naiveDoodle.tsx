@@ -58,6 +58,7 @@ const foundations = makeFoundations({
     primaryActive: '#9A1818',
     primarySubtle: '#FCE8E8',
     primaryFg: '#FFFFFF',
+    primaryText: '#CD2626',
     accent: MARKER_BLUE,
     accent2: MARKER_YELLOW,
     accent3: MARKER_GREEN,
@@ -108,7 +109,7 @@ const blueFoundations = makeColorway(foundations, {
     fg: NAVY, fgMuted: '#46536B', fgSubtle: '#78829A', fgInverse: '#FFFFFF',
     border: NAVY, borderMuted: '#BFCBDD', borderStrong: '#0C1526', focus: '#E5559B',
     primaryBase: '#2D6FE0', primaryHover: '#205BC4', primaryActive: '#184AA0',
-    primarySubtle: '#DCEAFC', primaryFg: '#FFFFFF',
+    primarySubtle: '#DCEAFC', primaryFg: '#FFFFFF', primaryText: '#2964CA',
     accent: '#E5559B', accent2: '#F2B705', accent3: '#2E9E5B',
   }),
 });

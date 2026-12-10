@@ -59,6 +59,7 @@ const foundations = makeFoundations({
     primaryActive: '#5E1612',
     primarySubtle: '#2A1614',
     primaryFg: BONE,
+    primaryText: '#AF7471',
     accent: GOLD_TEXT,
     accent2: NEON,
     accent3: '#B9BCC4',
@@ -91,7 +92,7 @@ const vellumFoundations = makeColorway(foundations, {
     fg: '#241C15', fgMuted: '#4A3D2E', fgSubtle: '#7A6A52', fgInverse: BONE,
     border: '#C9B892', borderMuted: '#DED0AF', borderStrong: GOLD, focus: '#3E5A00',
     primaryBase: OXBLOOD, primaryHover: '#9A2A22', primaryActive: '#5E1612',
-    primarySubtle: '#E8D2CC', primaryFg: BONE,
+    primarySubtle: '#E8D2CC', primaryFg: BONE, error: { text: '#C3291D' }, success: { text: '#067745' }, warning: { text: '#A54E02' },
     accent: '#8A6E2E', accent2: '#3E5A00', accent3: '#6B5B45',
   }),
 });
@@ -115,7 +116,7 @@ const amethystFoundations = makeColorway(foundations, {
     fg: '#ECE6F5', fgMuted: '#C4BAD6', fgSubtle: '#857A9C', fgInverse: '#0C0A12',
     border: '#2E2440', borderMuted: '#1E1830', borderStrong: '#8A78C0', focus: '#3DE6FF',
     primaryBase: '#5A2E8C', primaryHover: '#6E3AA8', primaryActive: '#431F6E',
-    primarySubtle: '#241636', primaryFg: '#ECE6F5',
+    primarySubtle: '#241636', primaryFg: '#ECE6F5', primaryText: '#9579B5',
     accent: '#C9B8F0', accent2: '#3DE6FF', accent3: '#B9BCC4',
   }),
 });

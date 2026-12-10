@@ -64,10 +64,10 @@ const foundations = makeFoundations({
     primaryBase: NEO.ink, primaryHover: NEO.inkHover, primaryActive: NEO.inkActive,
     primarySubtle: NEO.gold, primaryFg: NEO.cream,
     accent: NEO.gold, accent2: NEO.green, accent3: NEO.pink,
-    error: { base: '#C0392B', hover: '#A93226', active: '#922B21', subtle: '#F5D8D3', foreground: NEO.cream },
+    error: { base: '#C0392B', hover: '#A93226', active: '#922B21', subtle: '#F5D8D3', foreground: NEO.cream, text: '#B13428' },
     // solid 버튼 글자 대비 4.5 — 바탕을 크림 글자에서 먼 쪽으로 옮기고, warning 글자를 반전 글자색(크림)으로(KAN-092).
-    success: { base: '#587547', hover: '#4D673E', active: '#3F5534', subtle: NEO.green, foreground: NEO.cream },
-    warning: { base: '#8C6608', hover: '#7B5A07', active: '#8A6508', subtle: NEO.gold, foreground: NEO.cream },
+    success: { base: '#587547', hover: '#4D673E', active: '#3F5534', subtle: NEO.green, foreground: NEO.cream, text: '#465E39' },
+    warning: { base: '#8C6608', hover: '#7B5A07', active: '#8A6508', subtle: NEO.gold, foreground: NEO.cream, text: '#6D5006' },
     disabled: { background: NEO.creamSunken, foreground: NEO.faint, border: '#C9BFA3' },
     category: {
       planning: '#5C7A4A', architecture: NEO.ink, strategy: '#C0392B', tech: '#B8860B',

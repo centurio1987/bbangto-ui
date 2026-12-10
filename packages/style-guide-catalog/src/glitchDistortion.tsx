@@ -87,7 +87,7 @@ const lightFoundations = makeColorway(foundations, {
     fg: '#0E0E14', fgMuted: '#3A3A44', fgSubtle: '#6A6A78', fgInverse: '#F4F4F7',
     border: '#C8C8D2', borderMuted: '#DEDEE6', borderStrong: '#9A9AA6', focus: LIGHT_CYAN,
     primaryBase: LIGHT_MAGENTA, primaryHover: '#A80083', primaryActive: '#8A006C',
-    primarySubtle: '#FBD9F1', primaryFg: '#FFFFFF',
+    primarySubtle: '#FBD9F1', primaryFg: '#FFFFFF', primaryText: '#BE0094',
     accent: LIGHT_MAGENTA, accent2: LIGHT_CYAN, accent3: '#B38F00',
   }),
 });

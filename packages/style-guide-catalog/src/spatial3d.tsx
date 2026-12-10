@@ -52,6 +52,7 @@ const foundations = makeFoundations({
     primaryActive: '#2A63C8',
     primarySubtle: 'rgba(59,130,246,0.16)',
     primaryFg: '#0E1117',
+    primaryText: '#5391F7',
     accent: BLUE,
     accent2: VIOLET,
     accent3: '#9AA7B4',
@@ -75,7 +76,7 @@ const lightFoundations = makeColorway(foundations, {
     fg: '#0E1117', fgMuted: '#475569', fgSubtle: '#64748B', fgInverse: '#FFFFFF',
     border: '#CBD5E1', borderMuted: '#E2E8F0', borderStrong: '#94A3B8', focus: '#2563EB',
     primaryBase: '#2563EB', primaryHover: '#1D4ED8', primaryActive: '#1E40AF',
-    primarySubtle: 'rgba(37,99,235,0.14)', primaryFg: '#FFFFFF',
+    primarySubtle: 'rgba(37,99,235,0.14)', primaryFg: '#FFFFFF', primaryText: '#225BD8',
     accent: '#2563EB', accent2: '#7C3AED', accent3: '#64748B',
   }),
 });
@@ -94,7 +95,7 @@ const violetFoundations = makeColorway(foundations, {
     fg: '#EDE9F4', fgMuted: '#ADA3BE', fgSubtle: '#7C7290', fgInverse: '#12101A',
     border: '#322B41', borderMuted: '#241F30', borderStrong: '#453B58', focus: '#A855F7',
     primaryBase: '#8B5CF6', primaryHover: '#9970F7', primaryActive: '#6D28D9',
-    primarySubtle: 'rgba(139,92,246,0.18)', primaryFg: '#000000',
+    primarySubtle: 'rgba(139,92,246,0.18)', primaryFg: '#000000', primaryText: '#A27DF8',
     accent: '#8B5CF6', accent2: '#EC4899', accent3: '#ADA3BE',
   }),
 });

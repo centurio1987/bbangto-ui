@@ -1,4 +1,4 @@
-import { contrastRatio } from '@centurio1987/bbangto-ui-tokens';
+import { contrastRatio, relativeLuminance, surfaceColors } from '@centurio1987/bbangto-ui-tokens';
 import type {
   BbangtoFoundation,
   ColorScale,
@@ -86,13 +86,53 @@ const DEFAULT_ERROR = { base: '#D92D20', hover: '#B42318', active: '#912018', su
  * (예: blueprint 의 짙은 파랑)은 이 기본값에 맞추지 않고 그 파일에서 덮어쓴다. (KAN-092)
  */
 const STATUS_UNDER_LIGHT_TEXT = {
-  success: { base: '#067946', hover: '#056A3E', active: '#05603A', subtle: '#DCFAE6' },
-  warning: { base: '#AC5102', hover: '#974702', active: '#93370D', subtle: '#FEF0C7' },
+  success: { base: '#067946', hover: '#056A3E', active: '#05603A' },
+  warning: { base: '#AC5102', hover: '#974702', active: '#93370D' },
 } as const;
 const STATUS_UNDER_DARK_TEXT = {
-  success: { base: '#209F66', hover: '#44AE7E', active: '#05603A', subtle: '#DCFAE6' },
-  warning: { base: '#DD6B08', hover: '#E28330', active: '#93370D', subtle: '#FEF0C7' },
+  success: { base: '#209F66', hover: '#44AE7E', active: '#05603A' },
+  warning: { base: '#DD6B08', hover: '#E28330', active: '#93370D' },
 } as const;
+
+/**
+ * 상태색 subtle 기본값 두 벌 — 화면이 밝은 색 스킴과 어두운 색 스킴. subtle 은 outline · ghost 버튼에 마우스를 올렸을 때
+ * 깔리는 바탕이라, 어두운 화면에 밝은 subtle 이 깔리면 그 위의 화면 위 글자가 4.5:1 을 넘을 수 없다. 어두운 화면용은 그
+ * 상태색 base 를 짙은 무채색(#1E1E1E)에 30% 섞은 색이다 — 화면 바탕 · 카드 바탕과 대비 1.05 이상 떨어져 마우스 올림이 보인다.
+ * 기본값이 바탕에 붙는 색 스킴은 그 파일에서 덮어쓴다. 값은 KANBAN/docs/page-text-contrast/compute.mts 가 계산했다. (KAN-093)
+ */
+const STATUS_SUBTLE = {
+  light: { error: '#FEE4E2', success: '#DCFAE6', warning: '#FEF0C7' },
+  dark: { error: '#56231F', success: '#1F4534', warning: '#573517' },
+} as const;
+
+/**
+ * 상태색 화면 위 글자(`text`) 기본값 — 화면 밝기 · 상태색 벌(반전 글자 밝기)마다. base 를 화면에서 먼 쪽(밝은 화면이면 검정,
+ * 어두운 화면이면 흰색)으로 옮겨 화면 바탕 · 카드 바탕 · subtle 위에서 4.5:1 이상이 되는 값을 색 스킴마다 구하고, 그 쪽 색 스킴의
+ * 가운데 값을 기본값으로 둔다. 그보다 더 옮겨야 하는 색 스킴은 그 파일에서 덮어쓴다. base 나 subtle 을 파일에서 덮어쓴 색 스킴에는
+ * 쓰지 않는다(그 값으로 다시 계산해야 한다). 짝이 없는 칸은 base 를 쓴다 — 밝은 화면 success · warning 은 대부분 base 가 이미
+ * 통과해 기본값이 없다. (KAN-093)
+ */
+const STATUS_TEXT: Record<'light' | 'dark', Record<'underLightText' | 'underDarkText', Partial<Record<StatusKey, string>>>> = {
+  light: {
+    underLightText: { error: '#C8291D' },
+    underDarkText: { error: '#C8291D' },
+  },
+  dark: {
+    underLightText: { error: '#E77D75' },
+    underDarkText: { error: '#E77D75', success: '#5EBA91', warning: '#E7944D' },
+  },
+};
+type StatusKey = 'error' | 'success' | 'warning';
+
+/**
+ * 어두운 화면인가 — 화면 바탕과 카드 바탕 색(그라디언트면 스톱마다, 반투명 카드는 화면 바탕 위에 합성)의 평균 상대휘도가
+ * 0.18 이하면 어둡다. 값 표를 계산한 스크립트와 같은 규칙이다. 색을 못 읽으면 밝은 화면으로 본다. (KAN-093)
+ */
+const isDarkPage = (bg: string, bgElevated: string): boolean => {
+  const s = surfaceColors({ base: bg, elevated: bgElevated });
+  const all = [...s.base, ...s.elevated];
+  return all.length > 0 && all.reduce((n, c) => n + relativeLuminance(c), 0) / all.length <= 0.18;
+};
 
 /** 어두운 글자인가 — 검정보다 흰색과 대비가 크면 어둡다. 못 읽으면 밝은 글자로 본다. */
 const isDarkText = (c: string): boolean => (contrastRatio(c, '#FFFFFF') ?? 0) > (contrastRatio(c, '#000000') ?? 0);
@@ -103,6 +143,8 @@ export interface SemanticInput {
   fg: string; fgMuted: string; fgSubtle: string; fgInverse: string;
   border: string; borderMuted: string; borderStrong: string; focus: string;
   primaryBase: string; primaryHover: string; primaryActive: string; primarySubtle: string; primaryFg: string;
+  /** primary 의 화면 위 글자(outline · ghost · link · neon). primaryBase 가 화면 위 글자로 4.5:1 에 못 미칠 때만 둔다. (KAN-093) */
+  primaryText?: string;
   /** 카테고리/태그 강조 색(없으면 primaryBase로 폴백). */
   accent?: string; accent2?: string; accent3?: string;
   /** 상태색 부분 덮어쓰기(다크 테마 등). */
@@ -118,7 +160,15 @@ export function makeSemantic(i: SemanticInput): SemanticColors {
   const a1 = i.accent ?? i.primaryBase;
   const a2 = i.accent2 ?? a1;
   const a3 = i.accent3 ?? i.primaryBase;
-  const status = isDarkText(i.fgInverse) ? STATUS_UNDER_DARK_TEXT : STATUS_UNDER_LIGHT_TEXT;
+  const set = isDarkText(i.fgInverse) ? 'underDarkText' : 'underLightText';
+  const status = set === 'underDarkText' ? STATUS_UNDER_DARK_TEXT : STATUS_UNDER_LIGHT_TEXT;
+  const page = isDarkPage(i.bg, i.bgElevated) ? 'dark' : 'light';
+  /** 상태색 하나 — 기본값 위에 화면 밝기의 subtle 과 text 기본값, 그 위에 파일의 덮어쓰기. */
+  const statusOf = <T extends object>(k: StatusKey, def: T, over?: Partial<SemanticColors[StatusKey]>) => {
+    const own = over?.base !== undefined || over?.subtle !== undefined;
+    const text = own ? undefined : STATUS_TEXT[page][set][k];
+    return { ...def, subtle: STATUS_SUBTLE[page][k], ...(text ? { text } : {}), ...over };
+  };
   return {
     background: { base: i.bg, elevated: i.bgElevated, sunken: i.bgSunken, overlay: i.overlay },
     foreground: { base: i.fg, muted: i.fgMuted, subtle: i.fgSubtle, inverse: i.fgInverse },
@@ -126,10 +176,11 @@ export function makeSemantic(i: SemanticInput): SemanticColors {
     primary: {
       base: i.primaryBase, hover: i.primaryHover, active: i.primaryActive,
       subtle: i.primarySubtle, foreground: i.primaryFg,
+      ...(i.primaryText ? { text: i.primaryText } : {}),
     },
-    error: { ...DEFAULT_ERROR, ...i.error },
-    success: { ...status.success, foreground: i.fgInverse, ...i.success },
-    warning: { ...status.warning, foreground: i.fgInverse, ...i.warning },
+    error: statusOf('error', DEFAULT_ERROR, i.error),
+    success: statusOf('success', { ...status.success, foreground: i.fgInverse }, i.success),
+    warning: statusOf('warning', { ...status.warning, foreground: i.fgInverse }, i.warning),
     disabled: {
       background: i.bgSunken, foreground: i.fgSubtle, border: i.borderMuted,
       ...i.disabled,

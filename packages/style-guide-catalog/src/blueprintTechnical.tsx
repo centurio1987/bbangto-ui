@@ -50,12 +50,13 @@ const foundations = makeFoundations({
     primaryActive: '#D9E2F5',
     primarySubtle: 'rgba(245,248,255,0.10)',
     primaryFg: BOARD,
+    error: { text: '#ED9A94' },
     accent: VERMILION,
     accent2: AMBER,
     accent3: '#93A6CC',
     // 반전 글자(BOARD)가 짙은 파랑이라 상태색 기본값으로는 4.5 가 안 된다 — 이 색 스킴만 밝은 바탕으로 덮어쓴다(KAN-092).
-    success: { base: '#6ABF99', hover: '#8BCDAF', foreground: BOARD },
-    warning: { base: '#E99E5E', hover: '#EEB585', foreground: BOARD },
+    success: { base: '#6ABF99', hover: '#8BCDAF', foreground: BOARD, subtle: '#195192', text: '#91D0B4' },
+    warning: { base: '#E99E5E', hover: '#EEB585', foreground: BOARD, subtle: '#2C4C89', text: '#EEB381' },
   }),
 });
 

@@ -49,6 +49,7 @@ const foundations = makeFoundations({
     primaryActive: '#C81272',
     primarySubtle: 'rgba(255,46,151,0.16)',
     primaryFg: '#141018',
+    primaryText: '#B8216D',
     accent: CYAN,
     accent2: VIOLET,
     accent3: YELLOW,
@@ -75,7 +76,7 @@ const darkFoundations = makeColorway(foundations, {
     fg: '#FDF3E7', fgMuted: 'rgba(253,243,231,0.72)', fgSubtle: 'rgba(253,243,231,0.50)', fgInverse: '#120A16',
     border: '#FDF3E7', borderMuted: 'rgba(253,243,231,0.28)', borderStrong: '#FFFFFF', focus: '#C4A0FF',
     primaryBase: '#FF4FA8', primaryHover: '#FF6BB6', primaryActive: '#FF2E97',
-    primarySubtle: 'rgba(255,79,168,0.22)', primaryFg: '#120A16',
+    primarySubtle: 'rgba(255,79,168,0.22)', primaryFg: '#120A16', primaryText: '#FF56AB',
     accent: CYAN, accent2: '#C4A0FF', accent3: YELLOW,
   }),
 });
@@ -97,7 +98,7 @@ const voltageFoundations = makeColorway(foundations, {
     fg: '#16101F', fgMuted: 'rgba(22,16,31,0.72)', fgSubtle: 'rgba(22,16,31,0.52)', fgInverse: '#FFFFFF',
     border: '#16101F', borderMuted: 'rgba(22,16,31,0.28)', borderStrong: '#000000', focus: MAGENTA,
     primaryBase: VIOLET, primaryHover: '#6A3FE6', primaryActive: '#5A32C8',
-    primarySubtle: 'rgba(122,77,255,0.16)', primaryFg: '#FFFFFF',
+    primarySubtle: 'rgba(122,77,255,0.16)', primaryFg: '#FFFFFF', primaryText: '#6641D6',
     accent: MAGENTA, accent2: CYAN, accent3: YELLOW,
   }),
 });

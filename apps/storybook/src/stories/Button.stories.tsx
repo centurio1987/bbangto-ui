@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from '@centurio1987/bbangto-ui-core';
-import { contrastRatio, SOLID_FILL_CONTRAST_MIN } from '@centurio1987/bbangto-ui-tokens';
+import { Button, FoundationProvider, darkFoundation, lightFoundation } from '@centurio1987/bbangto-ui-core';
+import {
+  compositeOver,
+  contrastRatio,
+  cssVar,
+  parseColor,
+  PAGE_TEXT_CONTRAST_MIN,
+  SOLID_FILL_CONTRAST_MIN,
+  type RGBA,
+} from '@centurio1987/bbangto-ui-tokens';
 import { expect, userEvent, within } from 'storybook/test';
 
 const meta = {
@@ -314,4 +322,182 @@ export const SolidTextContrastHighContrast: Story = {
   ...SolidTextContrast,
   name: 'Solid Text Contrast (high-contrast)',
   globals: { foundation: 'high-contrast' },
+};
+
+/**
+ * KAN-093 — 바탕을 칠하지 않고 화면 위에 그 색으로 글자를 쓰는 네 버튼(outline · ghost · link · neon)과, ghost 의 마우스
+ * 올림과 같은 짝(subtle 위 화면 위 글자)을 그리는 soft(검토 2). 화면 바탕 위 한 줄과 카드 바탕 위 한 줄을 그린다.
+ */
+const PAGE_TEXT_VARIANTS = ['outline', 'ghost', 'link', 'neon', 'soft'] as const;
+const PAGE_SURFACES = [
+  { key: 'page', label: '', bg: cssVar('semantic', 'background', 'base') },
+  { key: 'card', label: 'card ', bg: cssVar('semantic', 'background', 'elevated') },
+] as const;
+
+const PageTextGrid = () => (
+  <div style={{ display: 'grid', gap: 12 }}>
+    {PAGE_SURFACES.map((s) => (
+      <div key={s.key} data-surface={s.key} style={{ background: s.bg, padding: 12, display: 'grid', gap: 8 }}>
+        {PAGE_TEXT_VARIANTS.map((v) => (
+          <div key={v} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {SOLID_COLORS.map((c) => (
+              <Button key={c} variant={v} color={c}>{`${s.label}${v} ${c}`}</Button>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+/** 요소 아래로 실제 칠해진 바탕 — 조상의 바탕색을 위에서부터 겹쳐, 처음 만나는 불투명 바탕 위에 합성한다. */
+const paintedBg = (el: HTMLElement): RGBA | null => {
+  const layers: RGBA[] = [];
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+    const c = parseColor(getComputedStyle(n).backgroundColor);
+    if (!c || c.a === 0) continue;
+    layers.push(c);
+    if (c.a >= 1) break;
+  }
+  if (!layers.length || layers[layers.length - 1].a < 1) return null;
+  return layers.reduceRight<RGBA | null>((under, top) => (under ? compositeOver(top, under) : top), null);
+};
+
+const rgbText = (c: RGBA | null) => (c ? `rgb(${Math.round(c.r)}, ${Math.round(c.g)}, ${Math.round(c.b)})` : '읽지 못함');
+
+/**
+ * KAN-093 — 네 버튼 다섯 색의 글자가 화면 바탕 · 카드 바탕 위에서, 그리고 마우스를 올려 바탕이 깔린 뒤에도
+ * 4.5:1(WCAG 1.4.3 본문 글자 AA) 이상이다. 버튼 바탕은 투명이므로 조상까지 겹친 실제 바탕과 브라우저가 계산한 글자색을
+ * 잰다. 고치기 전에는 세 테마의 neutral(테두리 색 글자)과 light 의 primary · warning, 마우스를 올렸을 때의 짝이 걸렸다.
+ * soft 는 제 바탕(subtle) 위 글자를 잰다 — 고치기 전에는 subtle 위 base 글자라 dark 의 error 가 2.49 였다(검토 2).
+ */
+export const PageTextContrast: Story = {
+  name: 'Page Text Contrast',
+  args: { children: 'Button', variant: 'outline' },
+  render: () => <PageTextGrid />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const below: string[] = [];
+    const measure = (name: string, state: string, el: HTMLElement) => {
+      const { color } = getComputedStyle(el);
+      const bg = paintedBg(el);
+      const ratio = bg ? contrastRatio(color, bg) : null;
+      if (ratio == null || ratio + 1e-6 < PAGE_TEXT_CONTRAST_MIN) {
+        below.push(`${name} ${state}: 글자 ${color} / 바탕 ${rgbText(bg)} — ${ratio == null ? '측정 불가' : ratio.toFixed(2)}:1`);
+      }
+    };
+    for (const s of PAGE_SURFACES) {
+      for (const v of PAGE_TEXT_VARIANTS) {
+        for (const c of SOLID_COLORS) {
+          const name = `${s.label}${v} ${c}`;
+          const button = await canvas.findByRole('button', { name });
+          await settle(button);
+          measure(name, 'rest', button);
+          await userEvent.hover(button);
+          await settle(button);
+          measure(name, 'hover', button);
+          await userEvent.unhover(button);
+          await settle(button);
+        }
+      }
+    }
+    await expect(below).toEqual([]);
+  },
+};
+
+export const PageTextContrastDark: Story = {
+  ...PageTextContrast,
+  name: 'Page Text Contrast (dark)',
+  globals: { foundation: 'dark' },
+};
+
+export const PageTextContrastHighContrast: Story = {
+  ...PageTextContrast,
+  name: 'Page Text Contrast (high-contrast)',
+  globals: { foundation: 'high-contrast' },
+};
+
+/**
+ * KAN-093 — 네 버튼과 soft 는 마우스를 올려도 글자색이 그대로다(solid 와 같은 규칙, KAN-091). 마우스를 올린 것은 outline ·
+ * ghost 의 깔리는 바탕과 테두리, link 의 밑줄(1px → 2px), neon 의 테두리, soft 의 테두리(쉴 때 투명 → 그 색 base)로
+ * 보인다. 고치기 전에는 글자가 hover 토큰으로 바뀌었고 link 밑줄 굵기와 soft 테두리는 그대로였다.
+ */
+export const PageTextHoverKeepsForeground: Story = {
+  name: 'Page Text Hover Keeps Foreground',
+  args: { children: 'Button', variant: 'outline' },
+  render: () => <PageTextGrid />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const changed: string[] = [];
+    for (const v of PAGE_TEXT_VARIANTS) {
+      for (const c of SOLID_COLORS) {
+        const name = `${v} ${c}`;
+        const button = await canvas.findByRole('button', { name });
+        await settle(button);
+        const rest = getComputedStyle(button);
+        const restColor = rest.color;
+        const restThickness = rest.textDecorationThickness;
+        const restBorder = rest.borderTopColor;
+        await userEvent.hover(button);
+        await settle(button);
+        const hover = getComputedStyle(button);
+        if (hover.color !== restColor) changed.push(`${name}: 글자 ${restColor} → ${hover.color}`);
+        if (v === 'link') {
+          await expect(restThickness, `${name} 쉴 때 밑줄`).not.toBe('2px');
+          await expect(hover.textDecorationThickness, `${name} 마우스 올림 밑줄`).toBe('2px');
+        }
+        if (v === 'soft') {
+          await expect(restBorder, `${name} 쉴 때 테두리`).toBe('rgba(0, 0, 0, 0)');
+          await expect(hover.borderTopColor, `${name} 마우스 올림 테두리`).not.toBe('rgba(0, 0, 0, 0)');
+        }
+        await userEvent.unhover(button);
+        await settle(button);
+      }
+    }
+    await expect(changed).toEqual([]);
+  },
+};
+
+export const PageTextHoverKeepsForegroundDark: Story = {
+  ...PageTextHoverKeepsForeground,
+  name: 'Page Text Hover Keeps Foreground (dark)',
+  globals: { foundation: 'dark' },
+};
+
+/**
+ * KAN-093 — 화면 위 글자 토큰 `text` 는 선택 키라, 없으면 Provider 가 CSS 변수를 낼 때 base 로 채운다. 그래서 바깥
+ * Provider 가 `primary.text` 를 두고 안쪽 Provider 가 두지 않아도 안쪽 버튼은 바깥 값이 아니라 안쪽 base 로 그려진다.
+ * 채우지 않으면 `--bbangto-semantic-primary-text` 가 바깥에서 상속돼 다른 테마의 글자색이 새어 든다.
+ */
+const OUTER_TEXT = '#123456';
+const outerWithText = {
+  ...lightFoundation,
+  semantic: { ...lightFoundation.semantic, primary: { ...lightFoundation.semantic.primary, text: OUTER_TEXT } },
+};
+
+export const PageTextNestedProvider: Story = {
+  name: 'Page Text Nested Provider',
+  args: { children: 'Button', variant: 'outline' },
+  render: () => (
+    <FoundationProvider foundation={outerWithText} fonts="none">
+      <Button variant="outline" color="primary">outer outline primary</Button>
+      <FoundationProvider foundation={darkFoundation} fonts="none">
+        <Button variant="outline" color="primary">inner outline primary</Button>
+      </FoundationProvider>
+    </FoundationProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const rgb = (hex: string) => {
+      const c = parseColor(hex)!;
+      return `rgb(${c.r}, ${c.g}, ${c.b})`;
+    };
+    const outer = await canvas.findByRole('button', { name: 'outer outline primary' });
+    const inner = await canvas.findByRole('button', { name: 'inner outline primary' });
+    await settle(outer);
+    await settle(inner);
+    await expect(getComputedStyle(outer).color).toBe(rgb(OUTER_TEXT));
+    const innerPrimary = darkFoundation.semantic.primary as { base: string; text?: string };
+    await expect(getComputedStyle(inner).color).toBe(rgb(innerPrimary.text ?? innerPrimary.base));
+  },
 };
