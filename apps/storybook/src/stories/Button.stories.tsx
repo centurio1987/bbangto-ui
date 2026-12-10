@@ -325,10 +325,10 @@ export const SolidTextContrastHighContrast: Story = {
 };
 
 /**
- * KAN-093 — 바탕을 칠하지 않고 화면 위에 그 색으로 글자를 쓰는 네 버튼(outline · ghost · link · neon).
- * 화면 바탕 위 한 줄과 카드 바탕 위 한 줄을 그린다.
+ * KAN-093 — 바탕을 칠하지 않고 화면 위에 그 색으로 글자를 쓰는 네 버튼(outline · ghost · link · neon)과, ghost 의 마우스
+ * 올림과 같은 짝(subtle 위 화면 위 글자)을 그리는 soft(검토 2). 화면 바탕 위 한 줄과 카드 바탕 위 한 줄을 그린다.
  */
-const PAGE_TEXT_VARIANTS = ['outline', 'ghost', 'link', 'neon'] as const;
+const PAGE_TEXT_VARIANTS = ['outline', 'ghost', 'link', 'neon', 'soft'] as const;
 const PAGE_SURFACES = [
   { key: 'page', label: '', bg: cssVar('semantic', 'background', 'base') },
   { key: 'card', label: 'card ', bg: cssVar('semantic', 'background', 'elevated') },
@@ -369,6 +369,7 @@ const rgbText = (c: RGBA | null) => (c ? `rgb(${Math.round(c.r)}, ${Math.round(c
  * KAN-093 — 네 버튼 다섯 색의 글자가 화면 바탕 · 카드 바탕 위에서, 그리고 마우스를 올려 바탕이 깔린 뒤에도
  * 4.5:1(WCAG 1.4.3 본문 글자 AA) 이상이다. 버튼 바탕은 투명이므로 조상까지 겹친 실제 바탕과 브라우저가 계산한 글자색을
  * 잰다. 고치기 전에는 세 테마의 neutral(테두리 색 글자)과 light 의 primary · warning, 마우스를 올렸을 때의 짝이 걸렸다.
+ * soft 는 제 바탕(subtle) 위 글자를 잰다 — 고치기 전에는 subtle 위 base 글자라 dark 의 error 가 2.49 였다(검토 2).
  */
 export const PageTextContrast: Story = {
   name: 'Page Text Contrast',
@@ -417,9 +418,9 @@ export const PageTextContrastHighContrast: Story = {
 };
 
 /**
- * KAN-093 — 네 버튼은 마우스를 올려도 글자색이 그대로다(solid 와 같은 규칙, KAN-091). 마우스를 올린 것은 outline ·
- * ghost 의 깔리는 바탕과 테두리, link 의 밑줄(1px → 2px), neon 의 테두리로 보인다. 고치기 전에는 글자가 hover 토큰으로
- * 바뀌었고 link 밑줄 굵기는 그대로였다.
+ * KAN-093 — 네 버튼과 soft 는 마우스를 올려도 글자색이 그대로다(solid 와 같은 규칙, KAN-091). 마우스를 올린 것은 outline ·
+ * ghost 의 깔리는 바탕과 테두리, link 의 밑줄(1px → 2px), neon 의 테두리, soft 의 테두리(쉴 때 투명 → 그 색 base)로
+ * 보인다. 고치기 전에는 글자가 hover 토큰으로 바뀌었고 link 밑줄 굵기와 soft 테두리는 그대로였다.
  */
 export const PageTextHoverKeepsForeground: Story = {
   name: 'Page Text Hover Keeps Foreground',
@@ -436,6 +437,7 @@ export const PageTextHoverKeepsForeground: Story = {
         const rest = getComputedStyle(button);
         const restColor = rest.color;
         const restThickness = rest.textDecorationThickness;
+        const restBorder = rest.borderTopColor;
         await userEvent.hover(button);
         await settle(button);
         const hover = getComputedStyle(button);
@@ -443,6 +445,10 @@ export const PageTextHoverKeepsForeground: Story = {
         if (v === 'link') {
           await expect(restThickness, `${name} 쉴 때 밑줄`).not.toBe('2px');
           await expect(hover.textDecorationThickness, `${name} 마우스 올림 밑줄`).toBe('2px');
+        }
+        if (v === 'soft') {
+          await expect(restBorder, `${name} 쉴 때 테두리`).toBe('rgba(0, 0, 0, 0)');
+          await expect(hover.borderTopColor, `${name} 마우스 올림 테두리`).not.toBe('rgba(0, 0, 0, 0)');
         }
         await userEvent.unhover(button);
         await settle(button);

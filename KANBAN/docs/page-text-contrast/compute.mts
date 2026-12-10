@@ -20,6 +20,9 @@
  *   그 값이 화면 바탕이나 카드 바탕과 GAP_MIN 보다 가까우면 화면에서 먼 쪽(어두운 화면이면 흰색)으로 2% 씩 옮긴 값을 그 파일에서
  *   덮어쓴다.
  *   core 기본 셋과 foundations 확장은 subtle 을 고치지 않는다(반대쪽인 칸이 없다 — 이 스크립트가 다시 확인한다).
+ *   다만 core dark 의 상태색(error · success · warning) subtle 은 그 화면 바탕에 base 를 CORE_DARK_MIX(30%) 섞은 색으로 바꾼다
+ *   (검토 1, 2026-12-10 고름) — 반대쪽은 아니지만 중간 밝기(error #A84B4B · warning #8A6313)라, 그 위에서 4.5 를 넘기려면
+ *   글자가 거의 흰색(error 74% · warning 62%)이 됐다.
  * - text(정할 것 1): base 가 모든 짝에서 통과하면 넣지 않는다. 걸리면 base 를 화면에서 먼 쪽(밝은 화면이면 검정, 어두운 화면이면
  *   흰색)으로 2% 씩 섞어, 16진수로 반올림한 값이 모든 짝에서 4.5 를 넘는 첫 자리에서 멈춘다.
  * - 스타일 가이드의 상태색(error · success · warning)이 base 와 subtle 을 기본값 그대로 쓰는 칸은 text 도 기본값 하나로 둔다 —
@@ -64,6 +67,9 @@ const DARK_MIX = 0.3;
  * (232벌 638칸, 가운데값 1.07 — S4 에서 잼).
  */
 const GAP_MIN = 1.05;
+/** core dark 상태색 subtle — 화면 바탕에 base 를 섞는 몫(검토 1). */
+const CORE_DARK_MIX = 0.3;
+const CORE_DARK_WHY = 'core dark 화면 바탕에 base 30%(검토 1)';
 const OUTLIER_EXTRA = 0;
 const DARK_LUM = 0.18;
 
@@ -157,6 +163,10 @@ const plans = sets
       const cur = s.sem[c].subtle ?? '';
       const over = layerOver(cur, g);
       const subDark = over.length > 0 && isDark(over);
+      if (s.id === 'core:dark' && (STATUS as string[]).includes(c)) {
+        subtle[c] = { after: hex(mix(g[0], P(s.sem[c].base ?? ''), CORE_DARK_MIX)), why: CORE_DARK_WHY };
+        continue;
+      }
       if (!s.sg || subDark === dark) continue;
       const grp = sgDefaultGroup(s.sem, c);
       const start = grp && dark ? DARK_PAGE_SUBTLE[c as 'error'] : hex(mix(g[0], P(s.sem[c].base ?? ''), 0.15));
@@ -275,7 +285,7 @@ const before = sets.map((s) => ({ id: s.id, rows: pageTextContrast(s.sem) }));
 const belowBefore = before.reduce((n, s) => n + s.rows.filter((r: { ratio: number | null }) => r.ratio == null || r.ratio + 1e-6 < MIN).length, 0);
 const values = {
   card: 'KAN-093-1WZ126',
-  rule: { min: MIN, darkLum: DARK_LUM, step: 0.02, outlierExtra: OUTLIER_EXTRA, darkPageSubtle: DARK_PAGE_SUBTLE },
+  rule: { min: MIN, darkLum: DARK_LUM, step: 0.02, outlierExtra: OUTLIER_EXTRA, darkPageSubtle: DARK_PAGE_SUBTLE, coreDarkMix: CORE_DARK_MIX },
   sgDefaultText: Object.fromEntries([...groupT].map(([k, e]) => [k, { t: Math.round(e.t * 100) / 100, hex: groupHex(k, k.startsWith('dark')), members: e.members.length }])),
   results: results.map((r) => {
     const sem = applied(sets.find((s) => s.id === r.id)!.sem, r);
@@ -299,7 +309,7 @@ lines.push(`- 벌 수: ${results.length} (core 기본 셋 3 · foundations 확�
 lines.push(`- 고치기 전 4.5 아래였던 줄(버튼 종류 × 색 × 상태 × 바탕): ${belowBefore}`);
 lines.push(`- 칸마다 둔 text: ${count((c) => c.key === 'text')} (primary ${count((c) => c.key === 'text' && c.color === 'primary')} · error ${count((c) => c.key === 'text' && c.color === 'error')} · success ${count((c) => c.key === 'text' && c.color === 'success')} · warning ${count((c) => c.key === 'text' && c.color === 'warning')})`);
 lines.push(`- 스타일 가이드 상태색 text 기본값을 받는 칸: ${defaultCount} · 기본값에서 빼고 파일에서 덮어쓰는 칸: ${count((c) => c.why === '기본값에서 뺀 칸')}`);
-lines.push(`- subtle 을 바꾼 칸: ${count((c) => c.key === 'subtle')} (기본값 ${count((c) => c.why === '어두운 화면용 기본값')} · 기본값을 바탕에서 떼어 파일에서 덮어씀 ${count((c) => c.why === '기본값을 바탕에서 뗌')} · 파일 ${count((c) => c.why === '그 화면 바탕에 base 15%')}) · 바뀐 subtle 과 화면 바탕 사이 최저 대비 ${hoverGap.length ? Math.min(...hoverGap).toFixed(2) : '-'}`);
+lines.push(`- subtle 을 바꾼 칸: ${count((c) => c.key === 'subtle')} (기본값 ${count((c) => c.why === '어두운 화면용 기본값')} · 기본값을 바탕에서 떼어 파일에서 덮어씀 ${count((c) => c.why === '기본값을 바탕에서 뗌')} · 파일 ${count((c) => c.why === '그 화면 바탕에 base 15%')} · core dark ${count((c) => c.why === CORE_DARK_WHY)}) · 바뀐 subtle 과 화면 바탕 사이 최저 대비 ${hoverGap.length ? Math.min(...hoverGap).toFixed(2) : '-'}`);
 lines.push(`- 고친 뒤 4.5 아래로 남은 줄: ${failures.length}`, '');
 lines.push('## 스타일 가이드 상태색 기본값', '');
 lines.push('| 화면 · 벌 | base | text 기본값 | 옮긴 정도 | 색 스킴 수 |', '|---|---|---|---|---|');

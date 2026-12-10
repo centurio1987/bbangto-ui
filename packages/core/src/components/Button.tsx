@@ -64,15 +64,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const baseColor = color === 'neutral' ? cssVar('semantic', 'border', 'strong') : cssVar('semantic', semanticPrefix, 'base');
     const hoverColor = color === 'neutral' ? cssVar('semantic', 'border', 'focus') : cssVar('semantic', semanticPrefix, 'hover');
     const activeColor = color === 'neutral' ? cssVar('semantic', 'border', 'muted') : cssVar('semantic', semanticPrefix, 'active');
-    const subtleColor = color === 'neutral' ? cssVar('semantic', 'background', 'sunken') : cssVar('semantic', semanticPrefix, 'subtle');
 
     // 바탕을 칠하지 않고 화면 위에 글자를 쓰는 네 버튼의 글자와 마우스 올림 바탕은 대비 게이트가 재는 토큰 이름 표
     // 그대로다 — 네 색은 화면 위 글자 토큰 `<색>.text`, neutral 은 기본 글자색이다. 테두리와 neon 빛은 그 색의 base
-    // (neutral 은 border.strong) 그대로 둔다(KAN-093).
+    // (neutral 은 border.strong) 그대로 둔다(KAN-093). soft 는 ghost 에 마우스를 올렸을 때와 같은 짝(subtle 위 화면 위
+    // 글자)이라 같은 줄을 읽는다 — 게이트가 그 짝을 이미 잰다(KAN-093 검토 2).
     const pageText =
       variant === 'outline' || variant === 'ghost' || variant === 'link' || variant === 'neon'
         ? PAGE_TEXT_TOKENS[variant][color]
-        : null;
+        : variant === 'soft'
+          ? PAGE_TEXT_TOKENS.ghost[color]
+          : null;
     const pageFg = pageText ? cssVar('semantic', ...pageText.fg) : fg;
     const pageHoverBg = pageText?.hoverBg ? cssVar('semantic', ...pageText.hoverBg) : 'transparent';
 
@@ -99,11 +101,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       hoverBg = disabled ? bg : pageHoverBg;
       hoverFg = fg;
     } else if (variant === 'soft') {
-      // Subtle background + colored foreground, reusing existing tokens.
-      bg = disabled ? cssVar('semantic', 'disabled', 'background') : subtleColor;
-      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : baseColor;
-      hoverBg = disabled ? bg : subtleColor;
-      hoverFg = disabled ? fg : hoverColor;
+      // subtle 바탕 위 화면 위 글자다(neutral 은 background.sunken 위 기본 글자색). 고치기 전에는 subtle 위 base 글자라
+      // 1160칸 가운데 829칸이 4.5 아래였다. 마우스를 올려도 글자는 그대로고 그 색 base 테두리로 보인다 — hover 글자색은
+      // subtle 위에서 415칸이 4.5 아래다(KAN-093 검토 2).
+      bg = disabled ? cssVar('semantic', 'disabled', 'background') : pageHoverBg;
+      fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;
+      hoverBg = bg;
+      hoverBorder = disabled ? border : baseColor;
+      hoverFg = fg;
     } else if (variant === 'gradient') {
       // Multi-stop linear gradient fill (no visible border) with optional
       // elevation. A flat solid/soft fill cannot express this chrome, so the

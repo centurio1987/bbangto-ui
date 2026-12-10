@@ -683,6 +683,30 @@ describe('auditPageTextContrast — 실 카탈로그 게이트', () => {
   });
 });
 
+/**
+ * KAN-093 검토 1 — core dark 의 상태색 subtle 은 화면 바탕 쪽(화면 바탕에 base 30%)이라, 그 위에서도 4.5 를 넘기는 화면 위
+ * 글자가 base 에서 흰색 쪽으로 10% 넘게 옮겨지지 않는다. 고치기 전에는 subtle 이 중간 밝기(error #A84B4B · warning #8A6313)라
+ * 글자를 error 74% · warning 62% · success 42% 옮겨 빨강 · 주황 · 초록 느낌이 거의 남지 않았다.
+ */
+describe('core dark 상태색 — 화면 위 글자가 base 가까이 남는다', () => {
+  const sem = darkFoundation.semantic as unknown as Record<string, { base: string; subtle: string; text?: string }>;
+
+  it.each(['error', 'success', 'warning'])('%s 글자는 base 를 흰색 쪽으로 10% 섞은 색(16진수 반올림)보다 밝지 않다', (c) => {
+    const b = parseColor(sem[c].base)!;
+    const t = parseColor(sem[c].text ?? sem[c].base)!;
+    for (const k of ['r', 'g', 'b'] as const) {
+      expect(t[k], `${c} ${k}`).toBeLessThanOrEqual(Math.round(b[k] + 0.1 * (255 - b[k])));
+    }
+  });
+
+  it.each(['error', 'success', 'warning'])('%s subtle 은 화면 바탕 · 카드 바탕과 1.05 이상 떨어진다 — 마우스 올림이 보인다', (c) => {
+    const bg = darkFoundation.semantic.background;
+    for (const ground of [bg.base, bg.elevated]) {
+      expect(contrastRatio(sem[c].subtle, ground)!).toBeGreaterThanOrEqual(1.05);
+    }
+  });
+});
+
 // ── 없는 semantic 변수 (KAN-060 검토 항목 3 → KAN-065 에서 모든 줄로) ───────────
 
 /**
