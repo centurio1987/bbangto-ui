@@ -102,7 +102,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       hoverFg = fg;
     } else if (variant === 'soft') {
       // subtle 바탕 위 화면 위 글자다(neutral 은 background.sunken 위 기본 글자색). 고치기 전에는 subtle 위 base 글자라
-      // 1160칸 가운데 829칸이 4.5 아래였다. 마우스를 올려도 글자는 그대로고 그 색 base 테두리로 보인다 — hover 글자색은
+      // 1160칸 가운데 836칸이 4.5 아래였다. 마우스를 올려도 글자는 그대로고 그 색 base 테두리로 보인다 — hover 글자색은
       // subtle 위에서 415칸이 4.5 아래다(KAN-093 검토 2).
       bg = disabled ? cssVar('semantic', 'disabled', 'background') : pageHoverBg;
       fg = disabled ? cssVar('semantic', 'disabled', 'foreground') : pageFg;

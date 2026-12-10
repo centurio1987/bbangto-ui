@@ -4,9 +4,9 @@
 
 - 벌 수: 232 (core 기본 셋 3 · foundations 확장 76 · 스타일 가이드 색 스킴 153)
 - 고치기 전 4.5 아래였던 줄(버튼 종류 × 색 × 상태 × 바탕): 5040
-- 칸마다 둔 text: 421 (primary 136 · error 96 · success 93 · warning 96)
+- 칸마다 둔 text: 419 (primary 136 · error 96 · success 92 · warning 95)
 - 스타일 가이드 상태색 text 기본값을 받는 칸: 259 · 기본값에서 빼고 파일에서 덮어쓰는 칸: 49
-- subtle 을 바꾼 칸: 205 (기본값 193 · 기본값을 바탕에서 떼어 파일에서 덮어씀 8 · 파일 4) · 바뀐 subtle 과 화면 바탕 사이 최저 대비 1.05
+- subtle 을 바꾼 칸: 208 (기본값 193 · 기본값을 바탕에서 떼어 파일에서 덮어씀 8 · 파일 4 · core dark 3) · 바뀐 subtle 과 화면 바탕 사이 최저 대비 1.05
 - 고친 뒤 4.5 아래로 남은 줄: 0
 
 ## 스타일 가이드 상태색 기본값
@@ -30,9 +30,10 @@
 | core:light | error | text | (없음 — base #A84B4B) | #9B4545 | 칸마다 |
 | core:light | warning | text | (없음 — base #D8A33F) | #795B23 | 칸마다 |
 | core:dark | primary | text | (없음 — base #68a4ff) | #77ADFF | 칸마다 |
-| core:dark | error | text | (없음 — base #ff8c8c) | #FFE1E1 | 칸마다 |
-| core:dark | success | text | (없음 — base #49e57d) | #95F0B4 | 칸마다 |
-| core:dark | warning | text | (없음 — base #ffc06d) | #FFE7C8 | 칸마다 |
+| core:dark | error | subtle | #A84B4B | #603D3B | core dark 화면 바탕에 base 30%(검토 1) |
+| core:dark | error | text | (없음 — base #ff8c8c) | #FF9898 | 칸마다 |
+| core:dark | success | subtle | #3E6B4F | #2A5836 | core dark 화면 바탕에 base 30%(검토 1) |
+| core:dark | warning | subtle | #8A6313 | #604D32 | core dark 화면 바탕에 base 30%(검토 1) |
 | foundations:amber-dark | error | text | (없음 — base #f6465d) | #F8677A | 칸마다 |
 | foundations:amber-light | primary | text | (없음 — base #fcd535) | #836F1C | 칸마다 |
 | foundations:amber-light | error | text | (없음 — base #d43c50) | #C7384B | 칸마다 |

@@ -9,7 +9,8 @@
    "error": "#56231F",
    "success": "#1F4534",
    "warning": "#573517"
-  }
+  },
+  "coreDarkMix": 0.3
  },
  "sgDefaultText": {
   "dark|error": {
@@ -107,26 +108,34 @@
     },
     {
      "color": "error",
+     "key": "subtle",
+     "before": "#A84B4B",
+     "after": "#603D3B",
+     "why": "core dark 화면 바탕에 base 30%(검토 1)",
+     "base": "#ff8c8c"
+    },
+    {
+     "color": "error",
      "key": "text",
      "before": null,
-     "after": "#FFE1E1",
+     "after": "#FF9898",
      "why": "칸마다",
      "base": "#ff8c8c"
     },
     {
      "color": "success",
-     "key": "text",
-     "before": null,
-     "after": "#95F0B4",
-     "why": "칸마다",
+     "key": "subtle",
+     "before": "#3E6B4F",
+     "after": "#2A5836",
+     "why": "core dark 화면 바탕에 base 30%(검토 1)",
      "base": "#49e57d"
     },
     {
      "color": "warning",
-     "key": "text",
-     "before": null,
-     "after": "#FFE7C8",
-     "why": "칸마다",
+     "key": "subtle",
+     "before": "#8A6313",
+     "after": "#604D32",
+     "why": "core dark 화면 바탕에 base 30%(검토 1)",
      "base": "#ffc06d"
     }
    ],
@@ -137,16 +146,16 @@
      "subtle": "#27406E"
     },
     "error": {
-     "text": "#FFE1E1",
-     "subtle": "#A84B4B"
+     "text": "#FF9898",
+     "subtle": "#603D3B"
     },
     "success": {
-     "text": "#95F0B4",
-     "subtle": "#3E6B4F"
+     "text": null,
+     "subtle": "#2A5836"
     },
     "warning": {
-     "text": "#FFE7C8",
-     "subtle": "#8A6313"
+     "text": null,
+     "subtle": "#604D32"
     }
    }
   },
