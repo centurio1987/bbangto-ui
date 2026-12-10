@@ -1,6 +1,6 @@
 {
-  "next_id": 96,
-  "next_seq": 383,
+  "next_id": 97,
+  "next_seq": 384,
   "cards": {
     "KAN-076-NHP81Z": {
       "col": "backlog",
@@ -2233,6 +2233,26 @@
         "KANBAN/docs/page-text-contrast/**",
         ".changeset/**"
       ]
+    },
+    "KAN-096-03ZXBD": {
+      "col": "backlog",
+      "title": "칸반 앱 n1 「오늘」 테마를 스타일 가이드 카탈로그에 더한다 — 칸반 계획 리포트가 칸반 화면과 같은 값으로 그려지게",
+      "verbatim": "(칸반 저장소 KAN-009 계획의 정한 것 2 「계획 리포트를 리디자인에 넣고, 새 스타일 가이드를 bbangto-ui 에 테마로 더하는 카드를 bbangto-ui 보드에 따로 낸다」에 대한 답, 2026-12-01)\n추천대로",
+      "생성": "ai",
+      "최종": "ai",
+      "갱신": "2026-12-11",
+      "title_hash": "b9d1f57cd051b761de1f6256225fcf931841ea70",
+      "verbatim_hash": "0820c4c2cf45f9c9461d33429ef1326127198882",
+      "short": "칸반 n1 테마",
+      "short_hash": "b722cfe215c6f272e838e08ce828f6d5fd4463fb",
+      "purpose": "칸반 앱의 새 스타일(n1 「오늘」, Gothic A1 한 벌, 라이트 · 다크)을 style-guide-catalog 테마로 더한다",
+      "purpose_hash": "9ce164fca0a5a0abbed0489117510a26322e7eff",
+      "reason": "칸반 계획 리포트는 publish-report 가 카탈로그 테마로 만드는데, 지금 쓰는 neobrutalism-editorial 은 새 칸반 화면과 값이 달라 두 화면 모양이 갈린다",
+      "reason_hash": "3975743c7e250f75a7d2cb0e62bdb2045cd165aa",
+      "goal": "카탈로그에 칸반 n1 테마가 있고, 라이트 · 다크 값이 칸반 FigCraft 변수 내보내기와 같으며, 글자 스타일 여섯이 h1 · h2 · h3 · body · meta 칸에 맞는다",
+      "goal_hash": "afbc956e1f74578ecb6e0763f068b357290344cc",
+      "memo": "칸반 저장소(비공개) KAN-009-FZFYNR S11 에서 냄. 값의 원본은 그 카드의 FigCraft 변수 내보내기와 맞춤 문서 6절이고, KAN-009 병합 뒤 옮긴다",
+      "memo_hash": "76e970f4610660f402de8591c569dfa5906306e3"
     }
   },
   "order": [
@@ -2334,9 +2354,27 @@
     "KAN-090-5W7X42",
     "KAN-091-YJN3AN",
     "KAN-092-NMGTAK",
-    "KAN-093-1WZ126"
+    "KAN-093-1WZ126",
+    "KAN-096-03ZXBD"
   ],
   "recent": [
+    {
+      "seq": 383,
+      "t": "2026-12-11T00:44",
+      "a": "ai",
+      "id": "KAN-096-03ZXBD",
+      "op": "create",
+      "w": "CN8DDC",
+      "col": "backlog",
+      "title": "칸반 앱 n1 「오늘」 테마를 스타일 가이드 카탈로그에 더한다 — 칸반 계획 리포트가 칸반 화면과 같은 값으로 그려지게",
+      "verbatim": "(칸반 저장소 KAN-009 계획의 정한 것 2 「계획 리포트를 리디자인에 넣고, 새 스타일 가이드를 bbangto-ui 에 테마로 더하는 카드를 bbangto-ui 보드에 따로 낸다」에 대한 답, 2026-12-01)\n추천대로",
+      "parent": null,
+      "short": "칸반 n1 테마",
+      "purpose": "칸반 앱의 새 스타일(n1 「오늘」, Gothic A1 한 벌, 라이트 · 다크)을 style-guide-catalog 테마로 더한다",
+      "reason": "칸반 계획 리포트는 publish-report 가 카탈로그 테마로 만드는데, 지금 쓰는 neobrutalism-editorial 은 새 칸반 화면과 값이 달라 두 화면 모양이 갈린다",
+      "goal": "카탈로그에 칸반 n1 테마가 있고, 라이트 · 다크 값이 칸반 FigCraft 변수 내보내기와 같으며, 글자 스타일 여섯이 h1 · h2 · h3 · body · meta 칸에 맞는다",
+      "memo": "칸반 저장소(비공개) KAN-009-FZFYNR S11 에서 냄. 값의 원본은 그 카드의 FigCraft 변수 내보내기와 맞춤 문서 6절이고, KAN-009 병합 뒤 옮긴다"
+    },
     {
       "seq": 382,
       "t": "2026-12-10T14:01",
@@ -2924,16 +2962,6 @@
       "w": "9Z2X8X",
       "from": "doing",
       "to": "review"
-    },
-    {
-      "seq": 335,
-      "t": "2026-11-25T16:09",
-      "a": "ai",
-      "id": "KAN-082.3-TJ665Y",
-      "op": "move",
-      "w": "9Z2X8X",
-      "from": "backlog",
-      "to": "doing"
     }
   ],
   "waivers": [

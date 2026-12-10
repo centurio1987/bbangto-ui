@@ -470,3 +470,4 @@
 {"seq": 332, "t": "2026-11-25T15:49", "a": "ai", "id": "KAN-082.1-ZFJJM6", "op": "move", "w": "9Z2X8X", "from": "doing", "to": "review"}
 {"seq": 333, "t": "2026-11-25T15:50", "a": "ai", "id": "KAN-082.2-P4970X", "op": "move", "w": "9Z2X8X", "from": "backlog", "to": "doing"}
 {"seq": 334, "t": "2026-11-25T16:07", "a": "ai", "id": "KAN-082.2-P4970X", "op": "move", "w": "9Z2X8X", "from": "doing", "to": "review"}
+{"seq": 335, "t": "2026-11-25T16:09", "a": "ai", "id": "KAN-082.3-TJ665Y", "op": "move", "w": "9Z2X8X", "from": "backlog", "to": "doing"}
