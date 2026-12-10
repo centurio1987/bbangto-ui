@@ -92,7 +92,7 @@
   - 메모: 수치와 근거는 KANBAN/reviews/KAN-092-NMGTAK.review.md 3번 · KANBAN/docs/solid-fill-contrast/outline-probe.mts 에 있다
   - 실행 문서: KANBAN/cards/KAN-093-1WZ126.md (7/7 · 최근 12-10)
   - 계획 리포트: KANBAN/reports/KAN-093-1WZ126.report.html (최신 아님)
-  - 검토 문서: KANBAN/reviews/KAN-093-1WZ126.review.md (승인 0/4 · 검토 대기)
+  - 검토 문서: KANBAN/reviews/KAN-093-1WZ126.review.md (승인 4/4 · 승인)
   - 원문:
     ```text
     KAN-092-NMGTAK 검토 3번 「outline · ghost · link 버튼의 글자 대비는 이번에 재지 않았습니다 — 따로 새 카드로 올릴까요」에서 고른 선택지(2026-12-09, 화면): 새 카드로 올린다 — 화면 위 글자 대비 게이트와 걸리는 토큰
