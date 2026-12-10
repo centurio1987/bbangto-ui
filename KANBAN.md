@@ -81,9 +81,9 @@
 - `KAN-095-F1H0K4` GlobalBanner 글자 대비 — subtle 바탕 위 글자를 기본 글자색으로 — 생성:ai · 최종:ai · 갱신:2026-12-10
   - 짧은 제목: GlobalBanner 글자 대비
   - 목적: GlobalBanner 가 subtle 바탕 위에 쓰는 글자색을 solid 버튼용 <색>.foreground 에서 바탕과 짝이 맞는 글자색으로 바꾸고, 그 대비를 재는 테스트를 둔다
-  - 이유: GlobalBanner 글자가 light error 1.40 · high-contrast 1.00 · dark error 1.83(KAN-093 뒤)으로 거의 보이지 않는다 — solid 바탕용 글자를 옅은 subtle 위에 쓰기 때문이다
+  - 이유: 옅은 subtle 위에 solid 버튼용 글자를 써서 light error 1.40 · high-contrast 1.00 으로 거의 안 보인다
   - 목표: GlobalBanner 네 색이 light · dark · high-contrast 에서 글자 대비 4.5 이상이고, 스토리 테스트가 그것을 지킨다
-  - 메모: 근거는 KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/result-figs.mts(7-global-banner) 에 있다(KAN-093 병합 뒤 main 에 들어온다). 기본 글자색으로 바꾸면 세 테마 모두 6.64 이상이다
+  - 메모: 근거: KANBAN/reviews/KAN-093-1WZ126.review.md 1번 · KANBAN/docs/page-text-contrast/review/7-global-banner.png
   - 원문:
     ```text
     KAN-093-1WZ126 검토 1번 「core dark 상태색 subtle 을 화면 바탕 쪽으로 바꾸고 글자를 다시 맞췄습니다 — 버튼 글자는 base 가까이 남고, GlobalBanner 만 대비가 내려갔습니다」에서 고른 선택지(2026-12-10, 화면): 이대로 두고 GlobalBanner 는 따로 카드로 뺀다
