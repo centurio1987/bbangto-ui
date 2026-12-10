@@ -467,3 +467,4 @@
 {"seq": 329, "t": "2026-11-25T15:18", "a": "ai", "id": "KAN-080-RN47PY", "op": "serialize", "w": "S7030N", "with_": "KAN-082-MD50S0", "reason": "같은 viz 템플릿 파일(P7·P8·P9·P11)을 고친다 — 2026-11-24 유저 결정 「KAN-082 먼저」. KAN-082 시작 때 기록"}
 {"seq": 330, "t": "2026-11-25T15:18", "a": "ai", "id": "KAN-082-MD50S0", "op": "move", "w": "9Z2X8X", "from": "backlog", "to": "doing"}
 {"seq": 331, "t": "2026-11-25T15:19", "a": "ai", "id": "KAN-082.1-ZFJJM6", "op": "move", "w": "9Z2X8X", "from": "backlog", "to": "doing"}
+{"seq": 332, "t": "2026-11-25T15:49", "a": "ai", "id": "KAN-082.1-ZFJJM6", "op": "move", "w": "9Z2X8X", "from": "doing", "to": "review"}
