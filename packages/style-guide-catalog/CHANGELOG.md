@@ -1,5 +1,34 @@
 # @centurio1987/bbangto-ui-style-guide-catalog
 
+## 1.1.1
+
+### Patch Changes
+
+- 87ce7cb: 스타일 가이드 색 스킴 153개의 solid 버튼 글자 대비를 쉴 때와 마우스를 올렸을 때 모두 4.5 이상으로 맞추고, 같은 기준의 감사를 더한다(KAN-092).
+
+  - `auditSolidFillContrast(catalog)` · 타입 `SolidFillViolation` — 모든 색 스킴에서 solid 다섯 색이 4.5 이상인지 쉴 때와 마우스 올림으로 본다. `contrastIntent` 선언과 상관없이 전부 보고, 색을 못 읽으면 `unparseable` 이다.
+  - `makeSemantic` 의 success · warning 기본값을 두 벌로 나눈다. 글자는 그 색 스킴의 반전 글자색(`fgInverse`)이고, 반전 글자가 밝으면 짙은 바탕(success `#067946` · `#056A3E`, warning `#AC5102` · `#974702`), 어두우면 밝은 바탕(success `#209F66` · `#44AE7E`, warning `#DD6B08` · `#E28330`)을 받는다. 고치기 전 기본값(success `#079455` 위 흰 글자 3.91, warning `#DC6803` 위 흰 글자 3.49) 때문에 success 는 153개 모두, warning 은 152개에서 4.5 아래였다. error 기본값은 그대로다.
+  - primary 가 4.5 아래이던 33개 색 스킴은 바탕(브랜드 색)을 두고 글자와 마우스 올림 바탕을 고친다. 상태색을 파일에서 덮어쓴 neobrutalism-editorial · terminal-mono · blueprint-technical 은 그 파일에서 고친다.
+  - 바뀌는 그림: 상태색을 쓰는 다른 부품도 함께 바뀐다. primary 글자가 밝은 색에서 어두운 색으로 바뀐 색 스킴 8곳은 마우스 올림 바탕이 밝아져서, 그 색을 outline 버튼의 마우스 올림 글자로 쓸 때 4.5 아래로 내려간다(이 변경은 outline 대비를 재지 않는다).
+
+- 5f276cb: 스타일 가이드 색 스킴 153개의 outline · ghost · link · neon 버튼 글자를 화면 바탕 · 카드 바탕 · 마우스 올림 바탕 위에서 모두 4.5 이상으로 맞추고, 같은 기준의 감사를 더한다(KAN-093).
+
+  - `auditPageTextContrast(catalog)` · 타입 `PageTextViolation` — 모든 색 스킴에서 네 변형 × 다섯 색을 화면 바탕 · 카드 바탕 위에서, outline · ghost 는 마우스 올림 바탕 위에서도 본다. `contrastIntent` 선언과 상관없이 전부 보고, 색을 못 읽으면 `unparseable` 이다.
+  - 고치기 전에는 153개 가운데 152개가 한 곳 이상 4.5 아래였다(error 152 · primary 83 · warning 81 · success 80).
+  - `makeSemantic` 이 화면 밝기를 본다(화면 · 카드 바탕의 평균 상대휘도 0.18 이하면 어두운 화면). 상태색 `subtle` 기본값이 두 벌이 된다 — 밝은 화면은 지금 그대로, 어두운 화면은 error `#56231F` · success `#1F4534` · warning `#573517`. 지금까지는 어두운 화면에도 밝은 subtle 이 깔려, 그 위의 상태색 글자가 4.5 를 넘을 수 없었다.
+  - 상태색 `text` 기본값 — 밝은 화면 error `#C8291D`, 어두운 화면 error `#E77D75` · success `#5EBA91` · warning `#E7944D`(반전 글자 밝기에 맞는 벌만). 같은 쪽 색 스킴이 따로 맞춘 값의 가운데 값이고, 그보다 더 옮겨야 하는 색 스킴은 그 파일에서 덮어쓴다. 밝은 화면 success · warning 은 대부분 base 가 이미 통과해 기본값이 없다. 상태색의 `base` 나 `subtle` 을 파일에서 덮어쓴 색 스킴에는 기본값이 들어가지 않는다.
+  - 새 입력 `primaryText` — 81개 색 스킴이 primary 의 화면 위 글자를 따로 둔다. 상태색 `text` · `subtle` 을 파일에서 덮어쓴 곳은 54곳, swiss-international 의 `primarySubtle` 두 곳은 화면 바탕에 가까운 회색으로 바꿨다.
+  - 바뀌는 그림: 상태색 `subtle` 을 바탕으로 쓰는 soft 버튼과 다른 부품도 어두운 색 스킴에서 짙은 바탕이 된다. soft 버튼 글자는 core 에서 `text` 로 바뀌어 232벌 1160칸 모두 4.5 이상이다.
+
+- Updated dependencies [56e0f1c]
+- Updated dependencies [53594d1]
+- Updated dependencies [87ce7cb]
+- Updated dependencies [87ce7cb]
+- Updated dependencies [5f276cb]
+- Updated dependencies [5f276cb]
+  - @centurio1987/bbangto-ui-tokens@2.1.0
+  - @centurio1987/bbangto-ui-core@1.3.1
+
 ## 1.1.0
 
 ### Minor Changes
