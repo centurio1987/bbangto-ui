@@ -1,5 +1,35 @@
 # @centurio1987/bbangto-ui-tokens
 
+## 2.1.0
+
+### Minor Changes
+
+- 56e0f1c: 진한 면(도형 선 색 `shape.stroke` 로 칠한 면) 위 글자색을 낸다 — `--bbangto-viz-on-shape-stroke`(KAN-083).
+
+  - tokens — `VisualizationFoundation.on.shape.stroke`(선택). 가이드가 진한 면 위 글자색을 직접 적는 칸이다.
+  - visualization — `deriveOnInk` 가 `shape.stroke` 면의 글자색을 계산해 `--bbangto-viz-on-shape-stroke` 로 낸다. 면 위 글자는 `vvar('on', 'shape', 'stroke')` 를 쓴다. 계산 규칙은 다른 면과 같다(`on.ink` → 가이드 글자색 넷 → 검정 · 흰색, 4.5:1).
+  - visualization-style-guide-catalog — terminal-ascii · neon-gradient-dark 의 Node 래퍼가 넘겨받은 `fill` 을 따른다. 넘기지 않으면 지금처럼 무채움 · 그라디언트다. neon 은 node 종류 면(`vvar('node', kind, 'fill')` 이나 그 대표 hex)을 넘겨도 그라디언트다. 템플릿은 래퍼를 거치지 않고 쇼케이스는 node 대표색만 넘기므로 카탈로그 그림은 바뀌지 않는다.
+
+  Storybook `VISUALIZATION/Templates/Node Wrapper Fill Gate` 가 가이드 30종의 Node 래퍼에 fill · stroke 를 넘겨 계산값을 재고, 진한 면 글자의 대비를 preset 전부에서 잰다.
+
+- 87ce7cb: solid 버튼 글자 대비를 재는 함수와 토큰 이름 표를 더한다(KAN-092).
+
+  - `SOLID_FILL_CONTRAST_MIN` — solid 버튼 글자가 바탕과 가져야 하는 대비 하한 4.5(WCAG 1.4.3 본문 글자 AA). 버튼 크기와 `contrastIntent` 와 상관없이 하나다.
+  - `SOLID_FILL_TOKENS` · `SOLID_FILL_COLORS` — 다섯 색(primary · error · success · warning · neutral)마다 solid 버튼이 칠하는 바탕 · 마우스를 올렸을 때 바탕 · 글자 토큰의 자리(`[묶음, 이름]`). 네 색은 제 묶음의 `base` · `hover` · `foreground`, neutral 은 `foreground.base` · `foreground.muted` · `foreground.inverse` 다. core 의 `Button` 이 같은 표를 읽는다.
+  - `solidFillContrast(semantic)` — 그 표대로 다섯 색 × 쉴 때 · 마우스 올림 열 줄의 `{ color, state, bg, fg, ratio }` 를 낸다. 바탕이 그라디언트면 가장 낮은 스톱으로 재고, 색을 못 읽으면 `ratio` 가 `null` 이다.
+  - 타입 `SolidFillColor` · `SemanticTokenPath` · `SolidFillTokens` · `SolidFillContrast`.
+
+- 5f276cb: 화면 위 글자 토큰 `text` 와, outline · ghost · link · neon 버튼의 글자 대비를 재는 함수와 토큰 이름 표를 더한다(KAN-093).
+
+  - `SemanticColors` 의 primary · error · success · warning 에 `text?` — 바탕을 칠하지 않는 버튼이 화면 위에 쓰는 글자색이다. `base` 는 solid 버튼의 바탕(브랜드 색)이라 그대로 두고, 화면 위에서 대비가 모자랄 때만 `text` 를 둔다.
+  - `text` 가 없으면 `foundationToCSSString` · `foundationToStyleObject` 가 `--bbangto-semantic-<색>-text` 를 `base` 값으로 채운다(`withTextTokens` · `TEXT_TOKEN_COLORS`). 기존 foundation 은 고치지 않아도 지금까지와 같은 색을 그린다. `flattenToCSSVars` 는 그대로다.
+  - `mergeFoundation` 으로 `base` 만 덮어쓰고 `text` 를 주지 않으면 옛 `text` 를 지운다 — 새 `base` 로 채워져, 바꾼 브랜드 색과 옛 글자색이 섞이지 않는다.
+  - `PAGE_TEXT_CONTRAST_MIN` — 4.5(WCAG 1.4.3 본문 글자 AA).
+  - `PAGE_TEXT_TOKENS` · `PAGE_TEXT_VARIANTS` — 네 변형 × 다섯 색마다 글자와 마우스를 올렸을 때 깔리는 바탕의 토큰 자리. 네 색은 `<색>.text` 위 글자, outline · ghost 의 마우스 올림 바탕은 `<색>.subtle` 이다. neutral 은 `foreground.base` 글자와 `background.sunken` 바탕이다. link · neon 은 마우스를 올려도 바탕이 없다(`null`). core 의 `Button` 이 같은 표를 읽는다.
+  - `pageTextContrast(semantic)` — 그 표대로 글자를 화면 바탕 · 카드 바탕(`background.elevated`, 반투명이면 화면 바탕 위에 합성) 위에서 잰 예순 줄의 `{ variant, color, state, surface, bg, fg, ratio }`. outline · ghost 는 마우스를 올렸을 때 그 바탕 위에 `subtle` 을 겹쳐 잰다. 그라디언트면 가장 낮은 스톱, 색을 못 읽으면 `ratio` 가 `null` 이다.
+  - 타입 `PageTextVariant` · `PageTextTokens` · `PageTextContrast`.
+  - 번들 크기: tokens 전체 진입점 6,876 B → 8,437 B. `bundle-budget.json` 의 기준값을 다시 재서 고쳤고, 규칙대로 상한이 7,168 B 에서 10,240 B 가 된다.
+
 ## 2.0.0
 
 ### Major Changes

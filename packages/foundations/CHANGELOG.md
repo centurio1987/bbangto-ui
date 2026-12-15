@@ -1,5 +1,29 @@
 # @centurio1987/bbangto-ui-foundations
 
+## 2.0.2
+
+### Patch Changes
+
+- 87ce7cb: 확장 foundation 76개의 solid 버튼 글자 대비를 쉴 때와 마우스를 올렸을 때 모두 4.5 이상으로 맞춘다(KAN-092).
+
+  - 고치기 전에는 76개 모두 한 곳 이상 4.5 아래였다(success 76 · warning 74 · primary 32 · error 2).
+  - primary 는 바탕(브랜드 색)을 그대로 두고 글자를 바꾼다. 예: aurora-yellow 의 노랑 `#EFDF00` 위 흰 글자 1.38 → `#111111` 13.69, cosmonaut 의 흰 바탕 흰 글자 1.00 → `#111111` 18.88, acid-mint 의 `#FA2C2C` 위 흰 글자 3.85 → `#111111` 4.91. 마우스 올림 바탕이 모자라면 글자에서 먼 쪽으로 옮긴다.
+  - 상태색은 글자를 그 테마의 반전 글자색으로 두고 바탕을 옮긴다. 브랜드 프리셋 74종은 success `#16A34A` · `#15803D` → `#12863D` · `#107636`(쉴 때 3.30 → 4.66), warning `#D97706` · `#B45309` 와 `#111111` 글자 → `#B26205` · `#9D5604` 와 흰 글자(마우스 올림 3.76 → 5.58). amber 2 는 error · success 를 같은 방식으로.
+  - 바뀌는 그림: 위 색을 바탕이나 글자로 쓰는 다른 부품(배지 · 알림 · outline 버튼 글자 등)도 함께 바뀐다. 상태색 바탕은 화면 바탕에서 멀어지는 쪽이라 그 색을 화면 위 글자로 쓸 때도 대비가 오른다.
+  - 새 시험 `src/solidFillContrast.test.ts` 가 76개 전부를 잰다. 계산 스크립트와 값 표는 저장소의 `KANBAN/docs/solid-fill-contrast/` 에 있다.
+
+- 5f276cb: 확장 foundation 76개의 outline · ghost · link · neon 버튼 글자를 화면 바탕 · 카드 바탕 · 마우스 올림 바탕 위에서 모두 4.5 이상으로 맞춘다(KAN-093).
+
+  - 고치기 전에는 76개 모두 한 곳 이상 4.5 아래였다(error 76 · success 75 · warning 75 · primary 53).
+  - 바탕(`base`)은 그대로 두고 화면 위 글자 `text` 를 더한다. `base` 를 화면에서 먼 쪽(밝은 화면이면 검정, 어두운 화면이면 흰색)으로 조금씩 옮겨 통과하는 첫 값이다. 예: amber-light 의 노랑 `#fcd535` 글자 1.31 → `#836F1C` 4.53. 모두 `text` 279개다(브랜드 프리셋 74종 274 · amber 2종 5).
+  - `subtle` 은 바꾸지 않았다.
+  - 새 시험 `src/pageTextContrast.test.ts` 가 76개 전부를 잰다. 계산 스크립트와 값 표는 저장소의 `KANBAN/docs/page-text-contrast/` 에 있다.
+
+- Updated dependencies [56e0f1c]
+- Updated dependencies [87ce7cb]
+- Updated dependencies [5f276cb]
+  - @centurio1987/bbangto-ui-tokens@2.1.0
+
 ## 2.0.1
 
 ### Patch Changes
